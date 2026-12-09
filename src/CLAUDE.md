@@ -56,7 +56,7 @@ sidebar'da (logo altında) hem mobil header'da (hamburger'in solunda) var.
 Hero rozeti **"Games & Interactive Media"**. Eskiden "Next-Gen Mobile
 Gaming" yazıyordu; kullanıcı "sadece mobil oyun yapmıyoruz" diye
 değiştirtti ve haklıydı — yayındaki 4 projenin 3'ü web/masaüstü
-(Forza Orbit, Apex Shift, REVO) ve **REVO bir oyun bile değil** (sesli
+(Forza Orbit, Apex Shift, Ardio) ve **Ardio bir oyun bile değil** (sesli
 sohbet uygulaması, Web + Windows). Rozet ayrıca Viewport'un OYUN/UYGULAMA
 sekmeleriyle ve Hakkımızda'daki "Mobil oyun yapmak değil, deneyim
 tasarlamak için buradayız" cümlesiyle de çelişiyordu.
@@ -87,8 +87,8 @@ Site tarandı, etkilenen 20 metnin hepsi elden geçirildi. İki kalıp var:
 - **Saf İngilizce eleman → `lang="en"`**: hero rozeti, `Footer`'daki
   "Studios" logotipi, "Made with ♥ in Istanbul" ve telif satırındaki
   "Ardeko Studios" (span'e sarıldı), `Navbar`'ın masaüstü kenar
-  çubuğundaki `info@ardekostudios.com`, `RevoScene`'deki
-  `SignalR · WebRTC`.
+  çubuğundaki `info@ardekostudios.com`, `ArdioScene`'deki
+  `WebRTC · Opus`.
 - **Karışık TR+EN metin → İngilizce token'ı kaynakta zaten büyük yaz**
   (markup gerekmez, `Games.jsx`'teki `platforms: 'IOS · ANDROID'`
   deseniyle aynı): `'WINDOWS için indir'`,
@@ -152,9 +152,9 @@ geçti (kullanıcı "daha iyi örnekler" istedi):
   kancanın yarısını yiyordu. ⚠️ Lokomotif x=250'de başlar: son vagon x≥20
   sınırının içinde olmalı, yoksa sınıra kenetlenip kancayı ezer ve tren
   fırlar (ilk sürümde oldu).
-- **UYGULAMA → `RevoMini.jsx`** — yayındaki REVO'nun etkileşimli mini
+- **UYGULAMA → `ArdioMini.jsx`** — yayındaki Ardio'nun (eski adı REVO) etkileşimli mini
   odası: bas-konuş, gürültü engelleme anahtarı, kişi başı ses kaydırıcısı,
-  E2E/gecikme rozeti, "REVO'yu aç" (ardekostudios.xyz). Mikrofon izni
+  şifreli bağlantı/gecikme rozeti, "Ardio'yu aç" (ardio.space). Mikrofon izni
   istenmez, seviyeler benzetim. Diğer üç kişi açık takma ad (nova/hermes/
   rey) — gerçek kişi gibi durmasın.
 
@@ -398,7 +398,7 @@ bırakıldı. Yılı öğrenilince `journey.js` + iki i18n bloğuna bir satır.
 
 `Games.jsx` ve `About.jsx`'teki proje adları, tarihler ve linkler
 **gerçek** (eski canlı siteden): Switch Master: Railway (App Store +
-Google Play, 2026), REVO (ardekostudios.xyz + GitHub release), Forza
+Google Play, 2026), Ardio (ardio.space + GitHub release), Forza
 Orbit, Apex Shift (ardaguner.com), Kafa Kafaya ("yakında"). **Decoy**
 (yedi ulusun hileli savaşı, web/online, repo `~/Desktop/projects/decoy`)
 sitenin içinde `/decoy/` altında yayında.
@@ -409,7 +409,7 @@ sitenin içinde `/decoy/` altında yayında.
 `googlePlay` / `itch` alanlarında; butonlar `STORES` dizisinden, logolar
 `StoreIcons.jsx`'ten (Simple Icons yolları, elle çizme). Vitrin sırası
 kullanıcının seçimi: Torpidodan → LORE → Rushville → Skyline → Switch →
-REVO → Apex → Decoy → Forza, sonra Kafa Kafaya + gizli proje.
+Ardio → Apex → Decoy → Forza, sonra Kafa Kafaya + gizli proje.
 Hero'daki "Yayında" sayısı (`hero.stats`)
 elle yazılıyor — yeni oyun çıkınca onu da artır. Mağaza puanları
 **App Store 5★, Google Play 4,6★** (TR ve EN aynı; kullanıcı 2026-11-25'te
@@ -588,7 +588,7 @@ hedefi küçültmekten başka bir şey yapmıyordu ve dokunmatikte zaten hiç
 etmiyordu; export da kaldırıldı.
 
 **Bilerek KALAN**: `Folder.jsx`'in kâğıtları (tıklama hedefi değil).
-`Viewport`'un manyetik uygulama iskeleti 2026-11-25'te REVO Mini ile
+`Viewport`'un manyetik uygulama iskeleti 2026-11-25'te Ardio Mini ile
 değişti.
 
 ### Hero katman sayısı 7 → 5
@@ -684,7 +684,7 @@ denemek de reddedildi) — oradan bir şey alınmadı.
 | Dark Mode / OLED | Zemin `#05070F` (değişmedi) | Sitenin DNA'sı |
 | Aurora UI | Hero arkası (WebGL, vardı) + Contact altında statik "final ışığı" | Sayfayı aynı ışıkla açıp kapatıyor |
 | Liquid Glass | `.lg` / `.lg-primary`: sidebar, header, CTA, dil anahtarı, rozet, Viewport monitörü | Yalnızca KROM; içerik camın arkasında kalmaz |
-| Neumorphic Glass | `.well`: dil anahtarı rayı, form alanları, REVO gürültü anahtarı | Fiziksel "içine bir şey oturur" kontrolleri |
+| Neumorphic Glass | `.well`: dil anahtarı rayı, form alanları, Ardio gürültü anahtarı | Fiziksel "içine bir şey oturur" kontrolleri |
 | Glassmorphism (sade) | `.card-glass`: oyun / journey / bento / iletişim kartları | İçerik yüzeyi; halka yok, blur yok |
 | Spotlight rim | Spotlight'ın kenar halkası — oyun kartları + bento | Aynı ışığın kenara vurması (ayrı tepki değil) |
 | Kinetic Typography | Hero `KineticWord` + harf harf başlık; bölüm başlıkları `SplitWords`; footer'da dev ARDEKO | Stüdyonun sesi tipografide |
@@ -715,7 +715,7 @@ panjurların arasından yükseliyor, istatistikler sayarak doluyor
   silinmedi (OG görseli vb. için).
 - Typewriter → `KineticWord`: sabit yükseklikli yuva, kelime genişliğe
   sığdırılır (`scale`) — satır asla zıplamaz.
-- Viewport'un soyut mesh/iskelet çizimleri → Metroray Mini / REVO Mini.
+- Viewport'un soyut mesh/iskelet çizimleri → Metroray Mini / Ardio Mini.
 - Değer kartlarındaki emoji → Codex cam ikonları; iletişimdeki emoji → lucide.
 - Konum kartının `href="#"`'i (tıklayınca sayfanın başına zıplatıyordu).
 - Games başlığındaki "9 proje yayında" çipi (aynı sayı hero ve Journey'de
@@ -755,6 +755,25 @@ olarak bu klasöre kaydet" promptu. Kopyası `~/.codex/generated_images/`.
   renk kullanma. `.pixelated` ile BÜYÜTÜLEREK basılıyor; döşeme hiçbir
   ekranda görselden küçük değil (min-h ≥ 300px).
 Yeni görsel: önce `assets-src/`'e tam boyut, `public/`'e ≤1000px sürüm.
+
+## Ardio (eski adı REVO) — 2026-12-09
+
+REVO'nun adı **Ardio** oldu. Canlı: https://ardio.space · tanıtım:
+https://ardio.site · indirme `.../Ardio-Setup.exe` · GitHub deposu hâlâ
+`Ardeko/Revo`. `ardekostudios.xyz` hiçbir yerde kalmamalı. Görünen ad
+"Ardio"; logo küçük harf "ardio." (nokta mor→camgöbeği gradyan). CSS
+uppercase alanlarda kaynak zaten büyük yazılı (`ARDIO · YAYINDA`) — TR
+`i`→`İ` tuzağı.
+
+Palet (eski teal yok): siyah, gümüş-beyaz, aurora mor `#8f7dff`, mavi
+`#4f86ff`, camgöbeği `#3fe0d2`. İmleç rengi `data-cursor-color="ardio"`.
+Sahne `ArdioScene.jsx`: halkalı karanlık gezegen (halka arka+ön kopya,
+katılımcı noktaları halka düzleminde döner). Görseller `public/games/ardio/`
+(≤1000px), tam boyut `assets-src/games/ardio/`. Kart görseli
+`public/games/ardio.jpg` (og-image'den). **Metin doğruluğu**: "uçtan uca
+şifreli" YAZMA — yazılı sohbet sunucudan geçiyor; doğrusu "ses ve görüntü
+şifreli bağlantıyla, mümkün olduğunda doğrudan katılımcılar arasında,
+mesajlar saklanmaz".
 
 ## Yapılacak
 

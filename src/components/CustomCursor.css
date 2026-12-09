@@ -1,7 +1,7 @@
 /* CustomCursor.css
    Ardeko Studios — manyetik cursor stilleri.
    Renkler ekran görüntülerinden birebir örneklendi:
-   indigo-400 #818cf8 (glow/ring), indigo-600 #4f46e5 (solid dolgu), teal ~#14b8a6 (REVO)
+   indigo-400 #818cf8 (glow/ring), indigo-600 #4f46e5 (solid dolgu), aurora moru #8f7dff (Ardio)
 */
 
 .adk-cursor {
@@ -44,7 +44,7 @@
   border: 1.5px solid var(--adk-cursor-color, #818cf8);
 }
 
-/* Kartlar: oyun kartları, RevoScene */
+/* Kartlar: oyun kartları, ArdioScene */
 .adk-cursor.hover[data-flavor="soft"] {
   width: 92px;
   height: 92px;
@@ -53,7 +53,7 @@
   opacity: 0.16;
 }
 
-.adk-cursor[data-color="teal"] { --adk-cursor-color: #14b8a6; }
+.adk-cursor[data-color="ardio"] { --adk-cursor-color: #8f7dff; }
 .adk-cursor[data-color="indigo"] { --adk-cursor-color: #818cf8; }
 
 body.adk-cursor-active,

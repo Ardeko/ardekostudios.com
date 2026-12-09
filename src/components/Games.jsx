@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import RevoScene from './RevoScene';
+import ArdioScene from './ArdioScene';
 import { SplitWords } from './Reveal';
 import Spotlight from './Spotlight';
 import Folder from './Folder';
@@ -31,12 +31,12 @@ const REDACTED_SHEETS = [
   </div>
 ));
 
-// Kartın imleç ışığı, o projenin kendi vurgu rengini alsın — REVO'nun
-// teal'i, Decoy'un kırmızısı vs. Listede olmayan proje varsayılan indigoya
+// Kartın imleç ışığı, o projenin kendi vurgu rengini alsın — Ardio'nun
+// aurora moru, Decoy'un kırmızısı vs. Listede olmayan proje varsayılan indigoya
 // düşer. Buradaki alfa bilerek düşük: ışık camsı zemini aydınlatmalı,
 // kartı boyamamalı.
 const SPOTLIGHT_COLORS = {
-  revo: 'rgba(62, 207, 192, 0.42)',
+  ardio: 'rgba(143, 125, 255, 0.45)',
   decoy: 'rgba(244, 63, 94, 0.38)',
   lore: 'rgba(167, 139, 250, 0.45)',
   // Oyunun "galeri sarısı" (--sari #f7bd3f) — gece galerisinin sodyum lambası.
@@ -1662,7 +1662,7 @@ function GameCard({ game }) {
     >
       <div
         data-cursor="soft"
-        data-cursor-color={game.id === 'revo' ? 'teal' : undefined}
+        data-cursor-color={game.id === 'ardio' ? 'ardio' : undefined}
         className="group relative h-full"
       >
       <div
@@ -1700,7 +1700,7 @@ function GameCard({ game }) {
   {displayTitle}
 </h3>
           {words.subtitle && (
-            <p className="text-[11px] font-bold tracking-wide mb-3" style={{ color: game.accent || '#3ECFC0' }}>
+            <p className="text-[11px] font-bold tracking-wide mb-3" style={{ color: game.accent || '#A99CFF' }}>
               {words.subtitle}
             </p>
           )}
@@ -1714,7 +1714,7 @@ function GameCard({ game }) {
                 <motion.span
                   animate={{ scale: [1, 1.4, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="w-1.5 h-1.5 rounded-full bg-[#3ECFC0]"
+                  className="w-1.5 h-1.5 rounded-full bg-[#3fe0d2]"
                 />
                 <span className="text-[9px] font-bold tracking-widest text-gray-500 uppercase">
                   {game.links.secondary ? t.games.hintBrowser : t.games.hintOneClick}
@@ -1724,8 +1724,8 @@ function GameCard({ game }) {
                 href={game.links.primary}
                 target="_blank"
                 rel="noreferrer"
-                cursorColor="teal"
-                className="shine relative overflow-hidden w-full px-6 py-3.5 bg-[#3ECFC0] text-[#05070F] rounded-control text-[10px] font-black tracking-widest uppercase text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_0_25px_rgba(62,207,192,0.25)] block"
+                cursorColor="ardio"
+                className="shine relative overflow-hidden w-full px-6 py-3.5 bg-[linear-gradient(110deg,#8f7dff,#4f86ff_55%,#3fe0d2)] text-[#05070F] rounded-control text-[10px] font-black tracking-widest uppercase text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_0_25px_rgba(143,125,255,0.3)] block"
               >
                 {words.linkPrimary} →
               </ActionLink>
@@ -1736,8 +1736,8 @@ function GameCard({ game }) {
                     href={game.links.secondary}
                     target="_blank"
                     rel="noreferrer"
-                    cursorColor="teal"
-                    className="w-full px-6 py-3.5 border border-[#3ECFC0]/30 hover:border-[#3ECFC0]/70 rounded-control text-[10px] font-black tracking-widest text-[#3ECFC0] uppercase text-center transition-colors flex items-center justify-center gap-2"
+                    cursorColor="ardio"
+                    className="w-full px-6 py-3.5 border border-[#8f7dff]/35 hover:border-[#8f7dff]/75 rounded-control text-[10px] font-black tracking-widest text-[#b4a9ff] uppercase text-center transition-colors flex items-center justify-center gap-2"
                   >
                     <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 3v12" />
@@ -1885,16 +1885,17 @@ export default function Games() {
       googlePlay: 'https://play.google.com/store/apps/details?id=com.ardeko.switchmaster&pcampaignid=web_share',
     },
     {
-      id: 'revo',
+      id: 'ardio',
       status: 'live',
-      title: 'REVO',
+      title: 'Ardio',
+      accent: '#A99CFF',
       platforms: 'WEB · WINDOWS',
-      scene: RevoScene,
+      scene: ArdioScene,
       links: {
-        primary: 'https://ardekostudios.xyz',
+        primary: 'https://ardio.space',
         // Doğrudan indirme: kullanıcı sürüm sayfasına düşmez, tıklar tıklamaz
         // dosya inmeye başlar. Kalıcı adres — yeni sürümde değiştirmen gerekmez.
-        secondary: 'https://github.com/Ardeko/Revo/releases/latest/download/REVO-Setup.exe',
+        secondary: 'https://github.com/Ardeko/Revo/releases/latest/download/Ardio-Setup.exe',
       },
     },
     {

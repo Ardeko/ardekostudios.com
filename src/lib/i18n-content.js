@@ -42,20 +42,20 @@ export const CONTENT = {
         decimal: ',',
         aria: 'Metroray mini oyunu. Basılı tutarak treni sür, bırakınca yavaşlar. Tepelere hızlı girersen sandıklar düşer.',
       },
-      // REVO Mini (RevoMini.jsx)
+      // Ardio Mini (ArdioMini.jsx)
       app: {
-        caption: 'REVO · YAYINDA',
-        note: 'Uçtan uca şifreli sesli sohbet — bas, konuş, sesleri ayarla.',
+        caption: 'ARDIO · YAYINDA',
+        note: 'Şifreli bağlantılı sesli sohbet — bas, konuş, sesleri ayarla.',
         room: 'lobi',
-        e2e: 'Uçtan uca şifreli',
+        e2e: 'Şifreli bağlantı',
         latency: 'Gecikme',
         you: 'Sen',
         ptt: 'Konuşmak için basılı tut',
         talking: 'Konuşuyorsun',
         noise: 'Gürültü engelleme',
         volume: 'ses',
-        open: "REVO'yu aç",
-        openAria: "REVO'yu yeni sekmede aç (ardekostudios.xyz)",
+        open: "Ardio'yu aç",
+        openAria: "Ardio'yu yeni sekmede aç (ardio.space)",
       },
     },
 
@@ -146,9 +146,9 @@ export const CONTENT = {
           title: 'Stok Ekstresi Web Uygulaması',
           desc: 'MSSQL veritabanı ile çalışan, filtrelenebilir ASP.NET Core MVC tabanlı stok takibi uygulaması.',
         },
-        revo: {
-          title: 'REVO',
-          desc: 'SignalR ve WebRTC ile geliştirilen, tarayıcı üzerinden sesli ve yazılı iletişim sağlayan uygulama. Uçtan uca şifreli, düşük gecikmeli.',
+        ardio: {
+          title: 'Ardio',
+          desc: 'Tarayıcıda ve Windows’ta çalışan sesli sohbet uygulaması: Opus ses, gürültü engelleme, kamera ve ekran paylaşımı. Hesap gerekmez; ses ve görüntü şifreli bağlantıyla, mümkün olduğunda doğrudan katılımcılar arasında iletilir.',
         },
         nebula: {
           title: 'Nebula — Balon Patlatma',
@@ -206,9 +206,9 @@ export const CONTENT = {
           desc: 'Demiryolu makaslarını doğru zamanda değiştir, trenleri kazasız hedeflerine ulaştır. Refleks ve stratejiyi birleştiren minimalist bir bulmaca deneyimi.',
           rating: '5 · 10+',
         },
-        revo: {
+        ardio: {
           subtitle: 'Arkadaşlarınla aynı frekansta buluş',
-          desc: 'Uçtan uca şifreli, düşük gecikmeli sesli sohbet. Odanı saniyeler içinde kur ve linki paylaş; gürültü engelleme, ekran paylaşımı ve kişi başı ses kontrolü hazır gelir.',
+          desc: 'Hesap gerektirmeyen, düşük gecikmeli sesli sohbet. Odanı saniyeler içinde kur ve linki paylaş; Opus 48/64/128 kbps ses, RNNoise ve DeepFilterNet3 gürültü engelleme, otomatik ses dengesi, kamera, ekran paylaşımı ve şifreli odalar hazır gelir. Ses ve görüntü şifreli bağlantıyla, mümkün olduğunda doğrudan katılımcılar arasında iletilir; mesajlar saklanmaz.',
           linkPrimary: 'SOHBETE BAŞLA',
           linkSecondary: 'WINDOWS için indir',
           linkSecondaryNote: 'WINDOWS 10/11 · 64-BIT · Kurulum dosyası',
@@ -352,18 +352,18 @@ export const CONTENT = {
         aria: 'Metroray mini game. Hold to drive the train, release to slow down. Take the hills too fast and the crates fall off.',
       },
       app: {
-        caption: 'REVO · LIVE',
-        note: 'End-to-end encrypted voice chat — push to talk, tune every voice.',
+        caption: 'ARDIO · LIVE',
+        note: 'Encrypted-link voice chat — push to talk, tune every voice.',
         room: 'lobby',
-        e2e: 'End-to-end encrypted',
+        e2e: 'Encrypted link',
         latency: 'Latency',
         you: 'You',
         ptt: 'Hold to talk',
         talking: "You're talking",
         noise: 'Noise suppression',
         volume: 'volume',
-        open: 'Open REVO',
-        openAria: 'Open REVO in a new tab (ardekostudios.xyz)',
+        open: 'Open Ardio',
+        openAria: 'Open Ardio in a new tab (ardio.space)',
       },
     },
 
@@ -454,9 +454,9 @@ export const CONTENT = {
           title: 'Stock Statement Web App',
           desc: 'A filterable stock tracking application on ASP.NET Core MVC, backed by an MSSQL database.',
         },
-        revo: {
-          title: 'REVO',
-          desc: 'Browser-based voice and text communication built with SignalR and WebRTC. End-to-end encrypted, low latency.',
+        ardio: {
+          title: 'Ardio',
+          desc: 'Voice chat for the browser and Windows: Opus audio, noise suppression, camera and screen sharing. No account needed; audio and video travel over encrypted connections, directly between participants whenever possible.',
         },
         nebula: {
           title: 'Nebula — Bubble Shooter',
@@ -514,9 +514,9 @@ export const CONTENT = {
           desc: 'Flip railway switches at just the right moment and get every train to its destination without a crash. A minimalist puzzle that blends reflex and strategy.',
           rating: '5 · 10+',
         },
-        revo: {
+        ardio: {
           subtitle: 'Meet your friends on the same frequency',
-          desc: 'End-to-end encrypted, low-latency voice chat. Spin up a room in seconds and share the link — noise suppression, screen sharing, and per-person volume come built in.',
+          desc: 'No-account, low-latency voice chat. Spin up a room in seconds and share the link — Opus audio at 48/64/128 kbps, RNNoise and DeepFilterNet3 noise suppression, auto level balancing, camera, screen sharing and encrypted rooms come built in. Audio and video travel over encrypted connections, directly between participants whenever possible; messages are not stored.',
           linkPrimary: 'START CHATTING',
           linkSecondary: 'Download for Windows',
           linkSecondaryNote: 'Windows 10/11 · 64-bit · Installer',

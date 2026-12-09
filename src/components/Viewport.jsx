@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import GooeyTabs from './GooeyTabs';
 import MetrorayMini from './MetrorayMini';
-import RevoMini from './RevoMini';
+import ArdioMini from './ArdioMini';
 import { useLang } from '../lib/i18n';
 
 /* ------------------------------------------------------------------
@@ -16,15 +16,15 @@ import { useLang } from '../lib/i18n';
      · OYUN      → Metroray Mini (MetrorayMini.jsx): geliştirilmekte olan
                    yük treni oyunu Metroray'ın oynanabilir çekirdek
                    mekaniği. Tek tuş, ~25 sn'lik sefer.
-     · UYGULAMA  → REVO Mini (RevoMini.jsx): yayındaki sesli sohbet
-                   uygulaması REVO'nun etkileşimli küçük odası.
+     · UYGULAMA  → Ardio Mini (ArdioMini.jsx): yayındaki sesli sohbet
+                   uygulaması Ardio'nun etkileşimli küçük odası.
 
    Kabuk aynı: sıvı cam monitör, GooeyTabs, ilk görünüşte CRT açılışı,
    altta HUD şeridi. Bu bileşen Hero'da `lazy` yükleniyor (ilk bundle'a
    girmiyor), hero'nun altında kendi sahnesinde duruyor.
 ------------------------------------------------------------------- */
 
-const COLORS = { game: '#FF8A3D', app: '#3ECFC0' };
+const COLORS = { game: '#FF8A3D', app: '#8f7dff' };
 
 export default function Viewport() {
   const { t } = useLang();
@@ -97,7 +97,7 @@ export default function Viewport() {
           {mode === 'game' ? (
             <MetrorayMini labels={V.game} observeRef={stageRef} onFps={setFps} />
           ) : (
-            <RevoMini labels={V.app} observeRef={stageRef} />
+            <ArdioMini labels={V.app} observeRef={stageRef} />
           )}
           {/* Tarama çizgileri — sabit, animasyonsuz; ekranın "cam"
               olduğunu söyleyen tek ipucu. Tıklamayı yutmaz. */}

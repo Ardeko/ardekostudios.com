@@ -13,10 +13,10 @@ import './CustomCursor.css';
  *   2) Etkileşim vermek istediğin elemente data-cursor ekle:
  *        data-cursor="solid"  -> dolu daire, CTA butonları için (OYUNLARI KEŞFET, SOHBETE BAŞLA)
  *        data-cursor="ring"   -> sadece halka, linkler için (Navbar, "Projeleri Gör")
- *        data-cursor="soft"   -> geniş/yumuşak glow, kartlar için (oyun kartları, RevoScene)
+ *        data-cursor="soft"   -> geniş/yumuşak glow, kartlar için (oyun kartları, ArdioScene)
  *
  *      Opsiyonel renk override'ı (varsayılan indigo):
- *        data-cursor-color="teal"   -> REVO gibi teal temalı öğeler için
+ *        data-cursor-color="ardio"  -> Ardio'nun aurora moru temalı öğeler için
  *
  *   Elemanın kendisi de fareye doğru hafifçe kayar (manyetik çekim), bunun
  *   için ekstra bir şey yapmana gerek yok — otomatik.

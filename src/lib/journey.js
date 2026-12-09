@@ -96,12 +96,12 @@ export const MILESTONES = [
     links: { github: `${GH}/StokEkstresiApp` },
   },
   {
-    id: 'revo',
+    id: 'ardio',
     year: 2025,
     month: 7,
     category: 'app',
     tech: ['SignalR', 'WebRTC', 'React'],
-    links: { github: `${GH}/Revo`, live: 'https://ardekostudios.xyz' },
+    links: { github: `${GH}/Revo`, live: 'https://ardio.space' },
   },
   {
     id: 'nebula',

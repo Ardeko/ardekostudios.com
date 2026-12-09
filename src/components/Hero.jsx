@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import Aurora from './Aurora';
 import NumberTicker from './NumberTicker';
 
-// Viewport (Metroray Mini + REVO Mini + GooeyTabs) hero'nun ALTINDA —
+// Viewport (Metroray Mini + Ardio Mini + GooeyTabs) hero'nun ALTINDA —
 // ilk boyamaya gerekmiyor. Ayrı chunk: ilk bundle küçülür, Preloader
 // daha erken boyanır. Perde kalkınca boşta önceden indiriliyor.
 const loadViewport = () => import('./Viewport');

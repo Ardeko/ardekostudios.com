@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, AudioLines, Lock, Mic, MicOff, Signal } from 'lucide-react';
+import { ArrowUpRight, Mic, MicOff, ShieldCheck, Signal } from 'lucide-react';
 
 /* ------------------------------------------------------------------
-   REVO Mini — Viewport'un UYGULAMA sekmesi (2026-11-25).
+   Ardio Mini — Viewport'un UYGULAMA sekmesi (2026-11-25; Ardio adı ve
+   tutulma/aurora paleti 2026-12-09).
 
    Eskiden burada kendini kuran soyut bir arayüz iskeleti vardı. Artık
-   stüdyonun yayındaki uygulaması REVO'nun (ardekostudios.xyz — sesli
-   sohbet, SignalR + WebRTC) küçük, ETKİLEŞİMLİ bir odası. Gösterilen her
-   özellik ürünün gerçek özelliği (i18n `games.items.revo.desc`):
+   stüdyonun yayındaki uygulaması Ardio'nun (ardio.space — sesli
+   sohbet + ekran paylaşımı, WebRTC) küçük, ETKİLEŞİMLİ bir odası. Gösterilen her
+   özellik ürünün gerçek özelliği (i18n `games.items.ardio.desc`):
      · bas-konuş → kendi döşemende ses halkası,
      · gürültü engelleme → kapatınca arka plan gürültüsü ölçerde görünür,
      · kişi başı ses → kaydırıcı o kişinin halkasını gerçekten değiştirir,
-     · uçtan uca şifre + düşük gecikme rozeti.
+     · şifreli bağlantı + düşük gecikme rozeti (uçtan uca DEĞİL: yazılı
+       sohbet sunucudan geçiyor).
    Mikrofon izni İSTENMİYOR — ses seviyeleri benzetim. Diğer üç kişi
    (nova / hermes / rey) açıkça takma ad; gerçek kişi gibi durmasınlar.
 
@@ -20,18 +22,20 @@ import { ArrowUpRight, AudioLines, Lock, Mic, MicOff, Signal } from 'lucide-reac
    görünürken; reduced-motion'da yalnızca kullanıcı konuşurken döner.
 ------------------------------------------------------------------- */
 
-const TEAL = '#3ECFC0';
+const ACC = '#8f7dff';
+const CYAN = '#3fe0d2';
+const GRAD = 'linear-gradient(110deg,#8f7dff,#4f86ff 55%,#3fe0d2)';
 const PEOPLE = [
-  { id: 'you', hue: 248 },
-  { id: 'nova', name: 'nova', hue: 174 },
-  { id: 'hermes', name: 'hermes', hue: 28 },
+  { id: 'you', hue: 255 },
+  { id: 'nova', name: 'nova', hue: 218 },
+  { id: 'hermes', name: 'hermes', hue: 176 },
   { id: 'rey', name: 'rey', hue: 292 },
 ];
 
 // Yumuşak, tekrarsız görünen gürültü — iki sinüs çarpımı.
 const wobble = (t, p) => 0.5 + 0.5 * Math.sin(t * 9.7 + p) * Math.sin(t * 5.3 + p * 1.7);
 
-export default function RevoMini({ labels, observeRef }) {
+export default function ArdioMini({ labels, observeRef }) {
   const rings = useRef({});
   const bars = useRef({});
   const names = useRef({});
@@ -162,27 +166,27 @@ export default function RevoMini({ labels, observeRef }) {
       className="relative flex h-full w-full flex-col overflow-hidden"
       style={{
         background:
-          'radial-gradient(110% 80% at 15% 0%, rgba(62,207,192,0.12), transparent 60%), radial-gradient(80% 70% at 100% 100%, rgba(99,102,241,0.14), transparent 65%), #070B14',
+          'radial-gradient(110% 80% at 15% 0%, rgba(143,125,255,0.16), transparent 60%), radial-gradient(80% 70% at 100% 100%, rgba(63,224,210,0.10), transparent 65%), #03040b',
       }}
     >
       {/* Üst çubuk: oda + güvenlik + gecikme */}
       <div className="flex items-center justify-between gap-3 px-4 pt-3.5 sm:px-5 sm:pt-4">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-chip" style={{ background: 'rgba(62,207,192,0.14)', color: TEAL }}>
-            <AudioLines className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+          <img src="/games/ardio/mark.png" alt="" width="24" height="24" className="h-6 w-6 shrink-0 drop-shadow-[0_0_8px_rgba(143,125,255,0.55)]" />
+          <span className="text-sm font-extrabold tracking-tight text-white">
+            ardio<span style={{ background: 'linear-gradient(135deg,#8f7dff,#3fe0d2)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>.</span>
           </span>
-          <span className="text-sm font-black tracking-tight text-white">REVO</span>
           <span className="truncate rounded-full border border-white/10 px-2 py-0.5 text-[10px] font-bold text-gray-300">
             # {labels.room}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-3 text-[10px] font-bold text-gray-300">
           <span className="hidden items-center gap-1.5 sm:inline-flex">
-            <Lock className="h-3 w-3" style={{ color: TEAL }} strokeWidth={2.5} aria-hidden="true" />
+            <ShieldCheck className="h-3 w-3" style={{ color: CYAN }} strokeWidth={2.5} aria-hidden="true" />
             {labels.e2e}
           </span>
           <span className="inline-flex items-center gap-1.5 tabular-nums" aria-label={`${labels.latency}: ${ping} ms`}>
-            <Signal className="h-3 w-3" style={{ color: TEAL }} strokeWidth={2.5} aria-hidden="true" />
+            <Signal className="h-3 w-3" style={{ color: CYAN }} strokeWidth={2.5} aria-hidden="true" />
             {ping} ms
           </span>
         </div>
@@ -205,7 +209,7 @@ export default function RevoMini({ labels, observeRef }) {
                   }}
                   aria-hidden="true"
                   className="absolute -inset-1.5 rounded-full border-2 opacity-0"
-                  style={{ borderColor: TEAL, boxShadow: `0 0 18px ${TEAL}66` }}
+                  style={{ borderColor: ACC, boxShadow: `0 0 18px ${ACC}88` }}
                 />
                 <span
                   aria-hidden="true"
@@ -219,9 +223,9 @@ export default function RevoMini({ labels, observeRef }) {
                   {name.slice(0, 1)}
                 </span>
                 {isYou && (
-                  <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-white/15 bg-[#070B14] text-gray-300">
+                  <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-white/15 bg-[#03040b] text-gray-300">
                     {ptt ? (
-                      <Mic className="h-3 w-3" style={{ color: TEAL }} strokeWidth={2.5} aria-hidden="true" />
+                      <Mic className="h-3 w-3" style={{ color: CYAN }} strokeWidth={2.5} aria-hidden="true" />
                     ) : (
                       <MicOff className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
                     )}
@@ -233,7 +237,7 @@ export default function RevoMini({ labels, observeRef }) {
                     names.current[p.id] = el;
                   }}
                 data-speaking="false"
-                className="max-w-full truncate text-[10px] font-bold text-gray-300 transition-colors duration-300 data-[speaking=true]:text-[#3ECFC0]"
+                className="max-w-full truncate text-[10px] font-bold text-gray-300 transition-colors duration-300 data-[speaking=true]:text-[#3fe0d2]"
               >
                 {name}
               </span>
@@ -243,7 +247,7 @@ export default function RevoMini({ labels, observeRef }) {
                     bars.current[p.id] = el;
                   }}
                   className="block h-full w-full origin-left rounded-full"
-                  style={{ background: TEAL, transform: 'scaleX(0)' }}
+                  style={{ background: GRAD, transform: 'scaleX(0)' }}
                 />
               </span>
               {!isYou && (
@@ -260,7 +264,7 @@ export default function RevoMini({ labels, observeRef }) {
                     setVols((s) => ({ ...s, [p.id]: v }));
                   }}
                   className="hidden h-1 w-[80%] cursor-pointer sm:block"
-                  style={{ accentColor: TEAL }}
+                  style={{ accentColor: ACC }}
                 />
               )}
             </li>
@@ -293,11 +297,11 @@ export default function RevoMini({ labels, observeRef }) {
           }}
           onContextMenu={(e) => e.preventDefault()}
           data-cursor="soft"
-          data-cursor-color="teal"
+          data-cursor-color="ardio"
           className={`lg flex min-w-0 flex-1 touch-none select-none items-center justify-center gap-2 rounded-control px-3 py-2.5 text-[10px] font-black uppercase tracking-widest transition-colors duration-200 ${
-            ptt ? 'text-[#07131A]' : 'text-white'
+            ptt ? 'text-[#05070F]' : 'text-white'
           }`}
-          style={ptt ? { background: TEAL } : undefined}
+          style={ptt ? { background: GRAD } : undefined}
         >
           <Mic className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
           <span className="truncate">{ptt ? labels.talking : labels.ptt}</span>
@@ -309,29 +313,29 @@ export default function RevoMini({ labels, observeRef }) {
           aria-checked={noiseOn}
           onClick={toggleNoise}
           data-cursor="ring"
-          data-cursor-color="teal"
+          data-cursor-color="ardio"
           className="lg flex shrink-0 items-center gap-2 rounded-control px-3 py-2.5 text-[10px] font-black uppercase tracking-widest text-gray-200"
         >
           <span className="well relative h-4 w-7 rounded-full" aria-hidden="true">
             <span
               className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full transition-[left,background-color] duration-300 ease-out-expo"
-              style={{ left: noiseOn ? 14 : 2, background: noiseOn ? TEAL : '#6B7280' }}
+              style={{ left: noiseOn ? 14 : 2, background: noiseOn ? CYAN : '#6B7280' }}
             />
           </span>
           <span className="hidden sm:inline">{labels.noise}</span>
         </button>
 
         <a
-          href="https://ardekostudios.xyz"
+          href="https://ardio.space"
           target="_blank"
           rel="noreferrer"
           data-cursor="ring"
-          data-cursor-color="teal"
+          data-cursor-color="ardio"
           aria-label={labels.openAria}
           className="shine group relative flex shrink-0 items-center gap-1.5 overflow-hidden rounded-control px-3 py-2.5 text-[10px] font-black uppercase tracking-widest"
-          style={{ background: TEAL, color: '#07131A', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.45), 0 0 22px rgba(62,207,192,0.25)' }}
+          style={{ background: GRAD, color: '#05070F', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.45), 0 0 22px rgba(143,125,255,0.35)' }}
         >
-          <span className="hidden sm:inline">{labels.open}</span>
+          <span lang="en" className="hidden sm:inline">{labels.open}</span>
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2.5} aria-hidden="true" />
         </a>
       </div>

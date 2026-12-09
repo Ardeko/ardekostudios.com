@@ -10,7 +10,7 @@ import SmoothScroll from './components/SmoothScroll';
 import Preloader from './components/Preloader';
 import { LanguageProvider } from './lib/i18n';
 
-// Games ~1300 satır ve RevoScene'in elle çizilmiş SVG sahnesini de içine
+// Games ~1300 satır ve ArdioScene'in elle çizilmiş SVG sahnesini de içine
 // alıyor. Ayrı chunk'a çekilince ilk bundle küçülüyor, dolayısıyla preloader
 // daha erken boyanıyor. Ekranın altında kaldığı için kullanıcı chunk'ın
 // indiğini fark etmiyor; aşağıda intro biter bitmez ayrıca prefetch ediyoruz.

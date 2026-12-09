@@ -12,7 +12,7 @@ import './Folder.css';
 
    Sitenin geri kalanına yaymaya çalışma — diğer kartların hepsinde
    elle çizilmiş, projeye özel CSS/SVG sahneler var (TrainScene,
-   RevoScene, DecoyScene...). Genel amaçlı bir klasör ikonu onların
+   ArdioScene, DecoyScene...). Genel amaçlı bir klasör ikonu onların
    yanında yavan kalır. Gizli projede işe yaramasının sebebi zaten
    projeye ait bir görselin OLMAMASI.
 
