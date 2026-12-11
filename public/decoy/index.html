@@ -93,7 +93,7 @@ body[data-screen="game"] .world-fx.dragging { cursor: grabbing; }
     radial-gradient(120% 90% at 70% 50%, transparent 40%, rgba(3, 5, 10, 0.7) 100%);
   transition: opacity 0.9s var(--ease);
 }
-body[data-screen="setup"] .world-veil { background: rgba(3, 5, 10, 0.72); }
+body[data-screen="setup"] .world-veil, body[data-screen="online"] .world-veil { background: rgba(3, 5, 10, 0.72); }
 body[data-screen="game"] .world-veil { opacity: 0; }
 .danger-vignette {
   position: fixed; inset: 0; pointer-events: none; opacity: 0;
@@ -129,6 +129,7 @@ body[data-screen="game"] .world-veil { opacity: 0; }
 }
 body[data-screen="menu"] .screen.screen-menu,
 body[data-screen="setup"] .screen.screen-setup,
+body[data-screen="online"] .screen.screen-online,
 body[data-screen="game"] .screen.screen-game {
   opacity: 1; visibility: visible; pointer-events: auto;
   transition: opacity 0.55s var(--ease), visibility 0s;
@@ -295,6 +296,126 @@ input[type="range"]::-moz-range-track { height: 4px; border-radius: 4px; backgro
 input[type="range"]::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--gold); }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--gold-grad); box-shadow: 0 0 0 4px rgba(226, 190, 120, 0.15), 0 2px 6px rgba(0, 0, 0, 0.5); }
 input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--gold); }
+
+/* 5b · çevrimiçi -------------------------------------------------------- */
+.screen-online { display: grid; place-items: center; padding: 24px; overflow-y: auto; }
+.online-sheet { width: min(560px, 100%); transition: width 0.45s var(--ease); }
+.online-sheet:has(.ol-lobby:not([hidden])) { width: min(900px, 100%); }
+.online-sheet .sheet-head { margin-bottom: 20px; }
+.net-pill {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 11px; border-radius: 99px;
+  font: 700 10px/1 var(--ui); letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid var(--line); color: var(--text-3);
+}
+.net-pill:empty { display: none; }
+.net-pill .ico { width: 13px; height: 13px; }
+.net-pill.ok { color: var(--green); border-color: rgba(69, 224, 160, 0.28); }
+.net-pill.warn { color: var(--gold); border-color: var(--gold-line); animation: pulse 1.2s ease-in-out infinite; }
+.net-pill.bad { color: var(--red); border-color: rgba(255, 90, 100, 0.35); }
+@keyframes pulse { 50% { opacity: 0.45; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(8px); } }
+
+.ol-entry { display: flex; flex-direction: column; }
+.ol-entry .btn-hero.compact { margin-top: 0; }
+.btn-hero:disabled { opacity: 0.6; pointer-events: none; }
+.ol-or {
+  display: flex; align-items: center; gap: 14px; margin: 22px 0 14px;
+  font: 700 10px/1 var(--ui); letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-3);
+}
+.ol-or::before, .ol-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.ol-join { display: grid; grid-template-columns: 1fr 132px; gap: 10px; }
+.code-input {
+  width: 100%; min-width: 0; height: 58px; padding: 0 18px; border-radius: 14px; text-align: center;
+  background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line-2); color: var(--gold-hi);
+  font: 800 28px/1 var(--display); letter-spacing: 0.42em; text-transform: uppercase;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.code-input::placeholder { color: var(--text-3); opacity: 0.55; letter-spacing: 0.3em; }
+.code-input:focus { outline: none; border-color: var(--gold-line); box-shadow: 0 0 0 4px rgba(226, 190, 120, 0.1); }
+.ol-join .btn-wide { height: 58px; font-size: 14px; }
+.btn-wide:disabled { opacity: 0.55; pointer-events: none; }
+.ol-msg { min-height: 18px; margin: 12px 0 0; font: 600 12px/1.45 var(--ui); color: var(--text-2); text-align: center; }
+.ol-msg.bad { color: #ff8a93; }
+.ol-notes { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.ol-notes li { display: flex; align-items: center; gap: 12px; font: 500 12.5px/1.4 var(--ui); color: var(--text-2); }
+.ol-notes [data-icon] { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--gold); background: rgba(226, 190, 120, 0.07); border: 1px solid rgba(226, 190, 120, 0.13); }
+.ol-notes .ico { width: 15px; height: 15px; }
+
+.ol-lobby { display: flex; flex-direction: column; gap: 18px; animation: riseIn 0.6s var(--ease) both; }
+.ol-code {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 16px 18px; border-radius: 16px;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(226, 190, 120, 0.12), transparent 60%), rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--gold-line);
+}
+.code-big {
+  margin-top: 8px; font: 800 42px/1 var(--display); letter-spacing: 0.34em; margin-right: -0.34em;
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  user-select: all; -webkit-user-select: all;
+}
+.ol-share { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-btn.done { color: var(--green); border-color: rgba(69, 224, 160, 0.35); }
+
+.ol-cols { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: start; }
+.ol-left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ol-left .field-label output { font: 800 12px/1 var(--ui); color: var(--gold-hi); }
+.roster { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rs {
+  position: relative; display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 6px 10px 6px 8px;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line);
+  animation: riseIn 0.45s var(--ease) both;
+}
+.rs:not(.empty):not(.bots)::before {
+  content: ''; position: absolute; left: -1px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.rs.me { background: rgba(226, 190, 120, 0.06); border-color: var(--gold-line); }
+.rs.off { opacity: 0.5; }
+.rs-crest { width: 34px; height: 34px; flex: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); }
+.rs-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13.5px/1.2 var(--ui); }
+.rs-tag {
+  flex: none; padding: 3px 7px; border-radius: 6px; font: 800 9px/1 var(--ui); letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-2); border: 1px solid var(--line-2);
+}
+.rs-tag.host { color: var(--gold); border-color: var(--gold-line); }
+.rs-tag.me { color: #1a1206; background: var(--gold); border-color: transparent; }
+.rs-state { margin-left: auto; font: 600 11px/1 var(--ui); color: var(--text-3); white-space: nowrap; }
+.rs-kick { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--text-3); margin-left: 4px; }
+.rs-state:empty + .rs-kick, .rs-tag + .rs-kick { margin-left: auto; }
+.rs-kick:hover { color: var(--red); background: rgba(255, 90, 100, 0.1); }
+.rs-kick .ico { width: 14px; height: 14px; }
+.rs.empty, .rs.bots { border-style: dashed; background: transparent; color: var(--text-3); }
+.rs.empty { cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.rs.empty:hover { border-color: var(--gold-line); color: var(--text-2); }
+.rs.empty .rs-name, .rs.bots .rs-name { font-weight: 600; font-size: 12.5px; }
+.rs-slot { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px dashed var(--line-2); }
+.rs-slot .ico { width: 15px; height: 15px; }
+.rs.bots { border-style: solid; border-color: transparent; }
+
+.ol-chat { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.chat-log {
+  list-style: none; margin: 0; padding: 0; max-height: 108px; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 3px; font: 500 12.5px/1.4 var(--ui); color: var(--text-2);
+  user-select: text; -webkit-user-select: text;
+}
+.chat-log:empty { display: none; }
+.chat-log b { font-weight: 700; margin-right: 4px; }
+.chat-form { display: grid; grid-template-columns: 1fr 40px; gap: 6px; }
+.chat-form .text-input { height: 40px; user-select: text; -webkit-user-select: text; }
+.chat-form .hud-btn { width: 40px; height: 40px; }
+
+.ol-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; padding: 16px; border-radius: 16px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--line); }
+.ol-settings .field:nth-child(-n+2) { grid-column: 1 / -1; }
+.ol-settings.readonly .seg button:not(.on) { opacity: 0.45; }
+.ol-settings.readonly .seg button, .ol-settings.readonly input { cursor: default; }
+.ol-settings.readonly input[type="range"] { opacity: 0.55; }
+.seg button:disabled { cursor: default; }
+.ol-lobby .btn-hero.compact { margin-top: 0; }
+.ol-wait {
+  margin: 0; padding: 16px 18px; border-radius: 14px; text-align: center;
+  font: 600 13px/1.5 var(--ui); color: var(--text-2); background: rgba(255, 255, 255, 0.025); border: 1px dashed var(--line-2);
+}
+.ol-wait::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: var(--gold); vertical-align: 1px; animation: pulse 1.2s ease-in-out infinite; }
+.btn-tile.is-online .bt-ico { color: var(--green); background: rgba(69, 224, 160, 0.08); border-color: rgba(69, 224, 160, 0.2); }
 
 /* 6 · oyun arayüzü ------------------------------------------------------ */
 .screen-game > * { pointer-events: auto; }
@@ -619,7 +740,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 }
 @media (max-width: 860px) {
   .menu-grid { grid-template-columns: 1fr 1fr; }
-  .menu-grid .is-soon { grid-column: 1 / -1; }
+  .menu-grid .is-online { grid-column: 1 / -1; }
   .setup-grid { grid-template-columns: 1fr; }
   /* Üst sıra: ulus kartı ve saat yan yana, her biri ekranın yarısı. */
   .nation-card { left: 8px; top: 8px; width: calc(50vw - 12px); padding: 10px 12px; }
@@ -658,18 +779,39 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
+/* çevrimiçi oyun: hız yok (saat sunucunun), sohbet ve bağlantı şeridi var */
+body.online #speedCtl { display: none; }
+.net-status {
+  position: absolute; left: 50%; top: 92px; transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 99px;
+  background: rgba(40, 10, 14, 0.92); border: 1px solid rgba(255, 90, 100, 0.45); color: #ffc2c6;
+  font: 700 11px/1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; pointer-events: none;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.8);
+}
+.net-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 0.9s ease-in-out infinite; }
+.game-chat { position: absolute; left: 16px; bottom: calc(130px + var(--safe-b)); width: min(380px, calc(100vw - 32px)); z-index: 7; }
+.game-chat input {
+  width: 100%; height: 42px; padding: 0 14px; border-radius: 12px; color: var(--text);
+  background: rgba(8, 12, 21, 0.95); border: 1px solid var(--gold-line); box-shadow: var(--shadow), 0 0 0 4px rgba(226, 190, 120, 0.08);
+  font: 600 13px var(--ui); user-select: text; -webkit-user-select: text;
+}
+.game-chat input:focus { outline: none; }
+.feed-item.chat { border-color: rgba(226, 190, 120, 0.22); }
+.feed-item.chat .ico { color: var(--gold-hi); }
+@media (max-width: 860px) {
+  .ol-cols { grid-template-columns: 1fr; }
+  .ol-settings { grid-template-columns: 1fr; }
+  .code-big { font-size: 34px; }
+  .ol-join { grid-template-columns: 1fr 104px; }
+  .net-status { top: auto; bottom: calc(170px + var(--safe-b)); }
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='10' fill='%2305070d'/><path d='M24 6l4 14 14 4-14 4-4 14-4-14-14-4 14-4z' fill='%23e2be78'/></svg>">
 <script>
-  // Ardeko Studios / Decoy — Firebase web yapılandırması (çevrimiçi mod için ayrılmış).
-  window.FIREBASE_CONFIG = {
-    apiKey: "AIzaSyCnx3MEmZDADLib12BAJBaS-hu8Y4Tzt7Y",
-    authDomain: "decoy-a6eae.firebaseapp.com",
-    projectId: "decoy-a6eae",
-    storageBucket: "decoy-a6eae.firebasestorage.app",
-    messagingSenderId: "1094808167496",
-    appId: "1:1094808167496:web:ca3b9722b44e17f988647d"
-  };
+  // Çevrimiçi maç sunucusu (Cloudflare Durable Object — server/ dizini).
+  // localhost'ta açılırsa yerel sunucu kullanılır; ?server=… ile ezilebilir.
+  window.DECOY_SERVER = 'https://decoy-server.ardaguner2000.workers.dev';
 </script>
 </head>
 <body data-screen="menu">
@@ -721,10 +863,10 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
           <span class="bt-title">Nasıl Oynanır</span>
           <span class="bt-desc">60 saniyede öğren</span>
         </button>
-        <button class="btn-tile is-soon" id="onlineBtn" type="button">
-          <span class="bt-ico" data-icon="chart"></span>
+        <button class="btn-tile is-online" id="onlineBtn" type="button">
+          <span class="bt-ico" data-icon="users"></span>
           <span class="bt-title">Çevrimiçi</span>
-          <span class="bt-desc">Yakında · yeni cephe sistemi</span>
+          <span class="bt-desc">Arkadaşlarınla, tek kodla</span>
         </button>
       </div>
     </div>
@@ -808,6 +950,116 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
     </button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ ÇEVRİMİÇİ ═══ -->
+<section class="screen screen-online" id="screenOnline">
+  <div class="sheet online-sheet">
+    <header class="sheet-head">
+      <button class="icon-link" id="onlineBack" type="button" aria-label="Geri">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div>
+        <div class="eyebrow" id="onlineEyebrow">Kod ile birlikte oyna</div>
+        <h2 class="sheet-title" id="onlineTitle">Çevrimiçi Sefer</h2>
+      </div>
+      <span class="net-pill" id="lobbyNet"></span>
+    </header>
+
+    <!-- Giriş: kur ya da katıl -->
+    <div class="ol-entry" id="olEntry">
+      <button class="btn-hero compact" id="createLobbyBtn" type="button">
+        <span class="bh-label">LOBİ KUR</span>
+        <span class="bh-meta">Kodu arkadaşlarına gönder, aynı haritada buluşun</span>
+        <span class="bh-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <div class="ol-or"><span>ya da bir lobiye katıl</span></div>
+      <form class="ol-join" id="joinForm" autocomplete="off">
+        <input class="code-input" id="joinCode" maxlength="5" placeholder="KOD" spellcheck="false" autocapitalize="characters" aria-label="Lobi kodu">
+        <button class="btn-wide primary" id="joinBtn" type="submit">Katıl</button>
+      </form>
+      <p class="ol-msg" id="entryMsg" role="status"></p>
+      <ul class="ol-notes">
+        <li><span data-icon="users"></span>En fazla 7 kumandan. Boş cepheleri bot uluslar doldurur.</li>
+        <li><span data-icon="spy"></span>Blöfün gerçekten gizli: gerçek ordun yalnızca sunucuda durur.</li>
+        <li><span data-icon="signal"></span>Bağlantın koparsa otomatik döner, ulusun seni bekler.</li>
+      </ul>
+    </div>
+
+    <!-- Lobi -->
+    <div class="ol-lobby" id="olLobby" hidden>
+      <div class="ol-code">
+        <div>
+          <span class="field-label">Lobi kodu</span>
+          <div class="code-big" id="lobbyCode">·····</div>
+        </div>
+        <div class="ol-share">
+          <button class="chip-btn" id="copyLinkBtn" type="button"></button>
+          <button class="chip-btn" id="copyCodeBtn" type="button"></button>
+        </div>
+      </div>
+
+      <div class="ol-cols">
+        <div class="ol-left">
+          <span class="field-label">Kumandanlar <output id="lobbyCount">1/7</output></span>
+          <ul class="roster" id="lobbyRoster"></ul>
+          <div class="ol-chat">
+            <ul class="chat-log" id="chatLog"></ul>
+            <form class="chat-form" id="chatForm" autocomplete="off">
+              <input class="text-input" id="chatInput" maxlength="140" placeholder="Lobiye yaz…" spellcheck="false">
+              <button class="hud-btn" type="submit" aria-label="Gönder" data-icon="send"></button>
+            </form>
+          </div>
+        </div>
+
+        <div class="ol-settings" id="lobbySettings">
+          <div class="field">
+            <span class="field-label">Harita</span>
+            <div class="seg" data-key="size">
+              <button data-v="small">Küçük</button><button data-v="medium">Orta</button><button data-v="large">Büyük</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Bot zorluğu</span>
+            <div class="seg" data-key="difficulty">
+              <button data-v="easy">Kolay</button><button data-v="normal">Normal</button><button data-v="hard">Zor</button><button data-v="brutal">İmkânsız</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Bot uluslar <output id="olNationsOut">4</output></span>
+            <input type="range" id="olNations" min="0" max="8" value="4">
+          </div>
+          <div class="field">
+            <span class="field-label">Kabileler <output id="olTribesOut">30</output></span>
+            <input type="range" id="olTribes" min="0" max="60" value="30" step="5">
+          </div>
+          <div class="field">
+            <span class="field-label">Zafer eşiği</span>
+            <div class="seg" data-key="victory">
+              <button data-v="0.5">%50</button><button data-v="0.65">%65</button><button data-v="0.8">%80</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Süre</span>
+            <div class="seg" data-key="minutes">
+              <button data-v="10">10 dk</button><button data-v="15">15 dk</button><button data-v="25">25 dk</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-hero compact" id="lobbyStartBtn" type="button">
+        <span class="bh-label">MAÇI BAŞLAT</span>
+        <span class="bh-meta">Orta harita</span>
+        <span class="bh-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <p class="ol-wait" id="lobbyWait" hidden></p>
+    </div>
   </div>
 </section>
 
@@ -917,6 +1169,10 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   </div>
 
   <div class="alert" id="alert" hidden></div>
+  <div class="net-status" id="netStatus" hidden></div>
+  <form class="game-chat" id="gameChat" hidden autocomplete="off">
+    <input id="gameChatInput" maxlength="140" placeholder="Herkese yaz · Enter gönder · Esc kapat" spellcheck="false" aria-label="Sohbet">
+  </form>
   <div class="tooltip" id="tooltip" hidden></div>
   <div class="radial" id="radial" hidden></div>
   <div class="toast" id="toast"></div>
@@ -2167,7 +2423,13 @@ const ICON = {
   zoomIn:  'M11 4a7 7 0 1 0 .01 0z M20.5 20.5L16 16 M11 8v6 M8 11h6',
   zoomOut: 'M11 4a7 7 0 1 0 .01 0z M20.5 20.5L16 16 M8 11h6',
   shield:  'M12 3l7.5 3v5.5c0 4.7-3.1 8.4-7.5 10-4.4-1.6-7.5-5.3-7.5-10V6z',
-  bolt:    'M13 2.5L5 13.5h6l-1 8 8-11h-6z'
+  bolt:    'M13 2.5L5 13.5h6l-1 8 8-11h-6z',
+  users:   'M9 11a3.5 3.5 0 1 0 .01 0z M2.5 20a6.5 6.5 0 0 1 13 0 M16 4.6a3.5 3.5 0 0 1 0 6.8 M18 14.2a6.5 6.5 0 0 1 3.5 5.8',
+  link:    'M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2 M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2',
+  copy:    'M9 9h11v11H9z M5 15H4V4h11v1',
+  signal:  'M5 12.5a10 10 0 0 1 14 0 M8 15.5a5.6 5.6 0 0 1 8 0 M12 19h.01 M2 9.5a14.4 14.4 0 0 1 20 0',
+  send:    'M21 3L10 14 M21 3l-6.5 18-4.5-7-7-4.5z',
+  enter:   'M14 4h5v16h-5 M3 12h12 M11 8l4 4-4 4'
 };
 
 /** Satır içi SVG — arayüz düğmeleri için. */
@@ -3152,6 +3414,9 @@ function createStage(glCanvas, fxCanvas) {
       speed: opts.speed ?? 1,
       onEvents: opts.onEvents || null,
       onFrame: opts.onFrame || null,
+      // Çevrimiçi: tick'i sunucu ilerletir; saat son kareden bu yana geçen
+      // süreyle kesirli tick verir (füzeler ve cephe akıcı kalsın).
+      clock: opts.clock || null,
       sparks: opts.sparks !== false,
       hover: -1, hoverOwner: 0, mode: null, valid: false
     };
@@ -3221,7 +3486,7 @@ function createStage(glCanvas, fxCanvas) {
     if (!match) { renderer.render(camera.state, time, 0, t); return; }
     const g = match.game;
 
-    if (match.speed > 0 && g.state.phase !== 'over') {
+    if (!match.clock && match.speed > 0 && g.state.phase !== 'over') {
       acc += dt * 1000 * match.speed;
       let steps = 0;
       while (acc >= TICK_MS && steps < 10) {
@@ -3233,7 +3498,8 @@ function createStage(glCanvas, fxCanvas) {
       if (steps === 10) acc = 0;   // yetişemiyorsak geri kalanı bırak: donma yerine yavaşlama
     }
     flush();
-    const tickF = g.state.tick + (match.speed > 0 && g.state.phase !== 'over' ? acc / TICK_MS : 0);
+    const tickF = match.clock ? match.clock()
+      : g.state.tick + (match.speed > 0 && g.state.phase !== 'over' ? acc / TICK_MS : 0);
 
     if (paletteForce || t - paletteAt > 300) { refreshPalette(); paletteAt = t; paletteForce = false; }
 
@@ -3898,7 +4164,16 @@ const FOCUS_W_NEUTRAL = 0.07;
 const FOCUS_W_ENEMY = 0.1;
 function createGame(opts = {}) {
   const seed = (opts.seed >>> 0) || 1;
-  const world = generateWorld(seed, opts.size || 'medium');
+  // Çevrimiçi istemci dünyayı sunucudan alır (bkz. src/net/protocol.js);
+  // tek kişilik oyun ve sunucu tohumdan üretir.
+  const world = opts.world || generateWorld(seed, opts.size || 'medium');
+  /**
+   * AYNA kipi: çevrimiçi istemcinin oyunu. Kendi başına adım atmaz; durumu
+   * sunucudan gelen görünümle doldurulur (net.* yardımcıları). Sorgular
+   * (validate, canPlace, maliyetler…) aynı kodla çalışır, böylece arayüz iki
+   * kipte de birebir aynıdır.
+   */
+  const mirror = !!opts.mirror;
   const { w, h, n, terrain } = world;
   const rng = makeRng((seed ^ 0x2545f491) >>> 0);
   const diff = DIFFICULTY[opts.difficulty] || DIFFICULTY.normal;
@@ -3961,29 +4236,35 @@ function createGame(opts = {}) {
     return player;
   }
 
-  // İnsan(lar), uluslar, kabileler.
-  for (const hu of opts.humans || [{ name: 'Kumandan', color: '#f2c46b' }]) {
-    addPlayer({ name: hu.name, kind: 'human', color: hu.color, crest: 8 });
-  }
-  const nationCount = Math.max(0, Math.min(NATIONS.length, opts.nations ?? 6));
-  const nationPool = NATIONS.slice();
-  shuffleWith(nationPool);
-  // Oyuncunun sancağı bir ulusun rengine çok yakınsa o ulus yedek bir renk alır:
-  // haritada "hangisi benim?" sorusu hiç sorulmamalı.
-  const humanColors = (opts.humans || []).map(hu => hu.color);
-  const ALT_COLORS = ['#d65db1', '#9be15d', '#ff9671', '#00c9a7', '#c39bd3', '#f9f871'];
-  let altIdx = 0;
-  for (let i = 0; i < nationCount; i++) {
-    const nd = nationPool[i];
-    let color = nd.color;
-    if (humanColors.some(c => colorDist(c, color) < 90)) color = ALT_COLORS[altIdx++ % ALT_COLORS.length];
-    addPlayer({ name: nd.name, kind: 'nation', color, crest: nd.crest, persona: nd.persona, tag: nd.tag });
-  }
-  const tribeCount = Math.max(0, Math.min(TRIBE_NAMES.length, opts.tribes ?? 30));
-  const tribeNames = TRIBE_NAMES.slice();
-  shuffleWith(tribeNames);
-  for (let i = 0; i < tribeCount; i++) {
-    addPlayer({ name: tribeNames[i], kind: 'tribe', color: TRIBE_COLORS[i % TRIBE_COLORS.length] });
+  // İnsan(lar), uluslar, kabileler. Kadro hazır verildiyse (ayna) olduğu gibi kurulur.
+  if (opts.roster) {
+    for (const r of opts.roster) addPlayer(r);
+  } else buildRoster();
+
+  function buildRoster() {
+    for (const hu of opts.humans || [{ name: 'Kumandan', color: '#f2c46b' }]) {
+      addPlayer({ name: hu.name, kind: 'human', color: hu.color, crest: 8 });
+    }
+    const nationCount = Math.max(0, Math.min(NATIONS.length, opts.nations ?? 6));
+    const nationPool = NATIONS.slice();
+    shuffleWith(nationPool);
+    // Oyuncunun sancağı bir ulusun rengine çok yakınsa o ulus yedek bir renk alır:
+    // haritada "hangisi benim?" sorusu hiç sorulmamalı.
+    const humanColors = (opts.humans || []).map(hu => hu.color);
+    const ALT_COLORS = ['#d65db1', '#9be15d', '#ff9671', '#00c9a7', '#c39bd3', '#f9f871'];
+    let altIdx = 0;
+    for (let i = 0; i < nationCount; i++) {
+      const nd = nationPool[i];
+      let color = nd.color;
+      if (humanColors.some(c => colorDist(c, color) < 90)) color = ALT_COLORS[altIdx++ % ALT_COLORS.length];
+      addPlayer({ name: nd.name, kind: 'nation', color, crest: nd.crest, persona: nd.persona, tag: nd.tag });
+    }
+    const tribeCount = Math.max(0, Math.min(TRIBE_NAMES.length, opts.tribes ?? 30));
+    const tribeNames = TRIBE_NAMES.slice();
+    shuffleWith(tribeNames);
+    for (let i = 0; i < tribeCount; i++) {
+      addPlayer({ name: tribeNames[i], kind: 'tribe', color: TRIBE_COLORS[i % TRIBE_COLORS.length] });
+    }
   }
 
   function shuffleWith(arr) {
@@ -4057,7 +4338,7 @@ function createGame(opts = {}) {
     if (i >= w) updateBorder(i - w);
     if (i < n - w) updateBorder(i + w);
 
-    const b = buildingAt.get(i);
+    const b = mirror ? null : buildingAt.get(i);
     if (b) {
       if (pid) transferBuilding(b, pid);
       else destroyBuilding(b);
@@ -4248,9 +4529,11 @@ function createGame(opts = {}) {
   }
 
   // Botlar maç kurulurken yerleşir; insan doğuş evresinde seçer.
-  for (let k = 1; k < state.players.length; k++) {
-    const p = state.players[k];
-    if (p.kind !== 'human') randomSpawn(p);
+  if (!mirror) {
+    for (let k = 1; k < state.players.length; k++) {
+      const p = state.players[k];
+      if (p.kind !== 'human') randomSpawn(p);
+    }
   }
 
   // ---------------------------------------------------------------- saldırılar
@@ -4571,7 +4854,7 @@ function createGame(opts = {}) {
   }
 
   function step() {
-    if (state.phase === 'over') return;
+    if (mirror || state.phase === 'over') return;
 
     // 1 · komutlar
     while (pending.length) apply(pending.shift());
@@ -4683,6 +4966,33 @@ function createGame(opts = {}) {
     dist2, tx, ty,
     player: (id) => state.players[id] || null,
     landShare: (p) => p.tiles / world.land,
+    mirror,
+    /**
+     * Ağ katmanının yazma kapıları. Yalnızca src/net/protocol.js kullanır:
+     * sunucu tarafında değişen karoları ve yapıları okumak, istemci tarafında
+     * aynayı doldurmak için.
+     */
+    net: {
+      setOwner,
+      setScorch(i, until) { scorchUntil[i] = until; changed.push(i); },
+      setBuildings(list) {
+        buildingAt.clear();
+        state.buildings = [];
+        for (let k = 1; k < state.players.length; k++) {
+          const p = state.players[k];
+          p.builds = { city: [], fort: [], silo: [] };
+        }
+        for (const src of list) {
+          const b = { id: src.id, type: src.type, owner: src.owner, tile: src.tile, built: src.built };
+          const p = state.players[b.owner];
+          if (!p || !p.builds[b.type]) continue;
+          state.buildings.push(b);
+          buildingAt.set(b.tile, b);
+          p.builds[b.type].push(b);
+        }
+      },
+      pushEvents(list) { for (const e of list) events.push(e); }
+    },
     timeLeft() {
       if (state.phase === 'spawn') return state.spawnTicks - state.tick;
       return Math.max(0, state.spawnTicks + state.matchTicks - state.tick);
@@ -5511,7 +5821,13 @@ const PAN = {
 };
 const HOTKEYS = { c: 'city', k: 'fort', l: 'silo', f: 'missile', n: 'atom', g: 'strong', z: 'weak', x: 'spy' };
 function createSession(stage, host, settings) {
-  const game = createGame({
+  /**
+   * Çevrimiçi kip: settings.net = { game (ayna), pid, send(cmd), clock() }.
+   * Oyun sunucuda akar; burada yalnızca komut yollanır ve ayna çizilir. Hız ve
+   * duraklatma yoktur — saat sunucunun.
+   */
+  const net = settings.net || null;
+  const game = net ? net.game : createGame({
     seed: settings.seed >>> 0,
     size: settings.size,
     difficulty: settings.difficulty,
@@ -5521,7 +5837,7 @@ function createSession(stage, host, settings) {
     matchTicks: settings.minutes * 60 * TICKS_PER_SEC,
     humans: [{ name: settings.name, color: settings.color }]
   });
-  const you = 1;
+  const you = net ? net.pid : 1;
   const me = game.player(you);
   const cam = stage.camera;
   const fx = document.getElementById('worldFx');
@@ -5556,10 +5872,19 @@ function createSession(stage, host, settings) {
     skipTutorial: () => { tutorialStep = TUTORIAL.length; saveTutorial(); hud.objective(0, 0, null); }
   });
   hud.reset();
+  document.body.classList.toggle('online', !!net);
+  const pauseEyebrow = pauseModal.querySelector('.eyebrow');
+  const quitBtn = document.getElementById('quitBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  if (net) {
+    pauseEyebrow.textContent = 'Savaş sürüyor';
+    quitBtn.textContent = 'Maçtan Ayrıl';
+    restartBtn.hidden = true;
+  }
 
   const minimap = createMinimap(document.getElementById('minimap'), (x, y) => cam.focus(x, y));
 
-  stage.load(game, { you, speed: 1, onEvents, onFrame });
+  stage.load(game, { you, speed: net ? 0 : 1, clock: net ? net.clock : null, onEvents, onFrame });
   cam.fit(true);
 
   // ------------------------------------------------------------ rehber
@@ -5581,6 +5906,15 @@ function createSession(stage, host, settings) {
   // ------------------------------------------------------------ komutlar
   function act(cmd) {
     cmd.pid = you;
+    if (net) {
+      // Önce aynada doğrula (anında geri bildirim), sonra sunucuya yolla.
+      // Sunucu yine doğrular; arada durum değiştiyse 'rejected' olayı gelir.
+      const err = game.validate(cmd);
+      if (err) { hud.toast(err); sfx.deny(); return false; }
+      const { pid, ...wire } = cmd;
+      if (!net.send(wire)) { hud.toast('Bağlantı bekleniyor…'); sfx.deny(); return false; }
+      return true;
+    }
     const err = game.applyNow(cmd);
     if (err) { hud.toast(err); sfx.deny(); return false; }
     return true;
@@ -5596,6 +5930,7 @@ function createSession(stage, host, settings) {
   }
 
   function setSpeed(v) {
+    if (net) return;
     speed = v;
     stage.setSpeed(v);
     if (v > 0) speedBeforePause = v;
@@ -5909,7 +6244,8 @@ function createSession(stage, host, settings) {
       else togglePause();
       return;
     }
-    if (k === 'p') { togglePause(); return; }
+    if (k === 'p' && !net) { togglePause(); return; }
+    if (k === 'enter' && net) { ev.preventDefault(); openChat(); return; }
     if (/^[0-9]$/.test(k)) { setRatio(k === '0' ? 1 : Number(k) / 10); return; }
     if (k === ' ') { ev.preventDefault(); goHome(); return; }
     if (k === '+' || k === '=') { cam.zoomAt(cam.state.viewW / 2, cam.state.viewH / 2, 1.35); return; }
@@ -5943,12 +6279,13 @@ function createSession(stage, host, settings) {
   function openPause() {
     if (ended && !spectating) return;
     pauseModal.hidden = false;
+    if (net) return;                 // çevrimiçi maç kimse için durmaz
     if (speed > 0) speedBeforePause = speed;
     stage.setSpeed(0);
   }
   function closePause() {
     pauseModal.hidden = true;
-    setSpeed(speedBeforePause || 1);
+    if (!net) setSpeed(speedBeforePause || 1);
   }
   function togglePause() { if (pauseModal.hidden) openPause(); else closePause(); }
   document.getElementById('resumeBtn').onclick = closePause;
@@ -6043,6 +6380,10 @@ function createSession(stage, host, settings) {
         case 'win':
           onEnd(e.pid, e.reason);
           break;
+        case 'rejected':
+          // Yalnızca çevrimiçi: tek kişilikte reddi act() zaten gösterdi.
+          if (net && e.pid === you) { hud.toast(e.reason); sfx.deny(); }
+          break;
       }
     }
   }
@@ -6071,7 +6412,10 @@ function createSession(stage, host, settings) {
       win: false, eyebrow: 'Savaş raporu', title: 'YENİLGİ',
       sub: by && game.player(by) ? `${game.player(by).name} son toprağını da aldı.` : 'Toprakların tükendi.',
       stats: stats(), rank: standings(),
-      actions: [
+      actions: net ? [
+        { label: 'İzlemeye Devam', primary: true, onClick: () => { spectating = true; hud.hideEnd(); } },
+        { label: 'Lobiye Dön', onClick: () => host.toLobby() }
+      ] : [
         { label: 'Yeniden Oyna', primary: true, onClick: () => host.restart() },
         { label: 'İzlemeye Devam', onClick: () => { spectating = true; hud.hideEnd(); } },
         { label: 'Ana Menü', onClick: () => host.toMenu() }
@@ -6091,7 +6435,10 @@ function createSession(stage, host, settings) {
     hud.showEnd({
       win, eyebrow: win ? 'Zafer raporu' : 'Savaş raporu', title: win ? 'ZAFER' : me.alive ? 'MAÇ BİTTİ' : 'YENİLGİ', sub,
       stats: stats(), rank: standings(),
-      actions: [
+      actions: net ? [
+        { label: 'Lobiye Dön', primary: true, onClick: () => host.toLobby() },
+        { label: 'Ana Menü', onClick: () => host.toMenu() }
+      ] : [
         { label: 'Yeniden Oyna', primary: true, onClick: () => host.restart() },
         { label: 'Ana Menü', onClick: () => host.toMenu() }
       ]
@@ -6108,7 +6455,7 @@ function createSession(stage, host, settings) {
 
     if (now - hudAt > 120) {
       hudAt = now;
-      hud.update(game, you, { ratio, mode, speed: pauseModal.hidden ? speed : 0 });
+      hud.update(game, you, { ratio, mode, speed: net ? 1 : pauseModal.hidden ? speed : 0 });
       updateHover(false);
     }
     if (game.state.phase === 'spawn') stage.setMode('spawn', hoverValid);
@@ -6116,8 +6463,46 @@ function createSession(stage, host, settings) {
     minimap.draw(game, cam, you, now);
   }
 
+  // ------------------------------------------------------------ çevrimiçi
+  const chatForm = document.getElementById('gameChat');
+  const chatInput = document.getElementById('gameChatInput');
+  const netEl = document.getElementById('netStatus');
+  function openChat() {
+    if (!net) return;
+    chatForm.hidden = false;
+    chatInput.value = '';
+    chatInput.focus();
+  }
+  function closeChat() { chatForm.hidden = true; chatInput.blur(); }
+  function onChatSubmit(e) {
+    e.preventDefault();
+    const t = chatInput.value.trim();
+    if (t && net.chat) net.chat(t);
+    closeChat();
+  }
+  function onChatKey(e) { if (e.key === 'Escape') { e.stopPropagation(); closeChat(); } }
+  if (net) {
+    chatForm.addEventListener('submit', onChatSubmit);
+    chatInput.addEventListener('keydown', onChatKey);
+    chatInput.addEventListener('blur', closeChat);
+  }
+
   return {
     game,
+    net: !!net,
+    toast(text) { if (!destroyed) hud.toast(text); },
+    /** Sohbet mesajı akışa düşer: diplomasi, tehdit, blöf… */
+    chat(msg) {
+      if (destroyed) return;
+      hud.feed(`<b style="color:${msg.color}">${escapeHtml(msg.name)}</b> ${escapeHtml(msg.text)}`, 'chat', 'users');
+      if (net && msg.from !== net.memberId) sfx.tick();
+    },
+    /** Bağlantı durumu: yalnızca sorun varken görünür bir şerit. */
+    netStatus(s) {
+      if (destroyed || !net) return;
+      netEl.hidden = s === 'open';
+      netEl.innerHTML = s === 'closed' ? 'Bağlantı koptu' : '<i></i>Bağlantı koptu · yeniden bağlanılıyor';
+    },
     /** Tarayıcının geri tuşu: maçı öldürme, duraklat ve sor. */
     pause() { if (pauseModal.hidden) openPause(); },
     destroy() {
@@ -6136,6 +6521,17 @@ function createSession(stage, host, settings) {
       minimap.destroy();
       hud.reset();
       pauseModal.hidden = true;
+      if (net) {
+        chatForm.removeEventListener('submit', onChatSubmit);
+        chatInput.removeEventListener('keydown', onChatKey);
+        chatInput.removeEventListener('blur', closeChat);
+        chatForm.hidden = true;
+        netEl.hidden = true;
+        pauseEyebrow.textContent = 'Savaş durdu';
+        quitBtn.textContent = 'Ana Menüye Dön';
+        restartBtn.hidden = false;
+      }
+      document.body.classList.remove('online');
       stage.unload();
     }
   };
@@ -6222,6 +6618,873 @@ function createIdentity(refs) {
 return { createIdentity };
 })();
 
+const __m_src_net_protocol_js = (function(){
+/**
+ * Çevrimiçi protokol — sunucu ile istemcinin ortak dili.
+ *
+ * MODEL: SUNUCU OTORİTESİ. Maçı yalnızca sunucu (Cloudflare Durable Object)
+ * koşar. Her oyuncuya her tick, YALNIZCA görmeye hakkı olanı içeren bir görünüm
+ * gider. İstemci bu görünümle bir "ayna" oyunu doldurur (createGame mirror
+ * kipi); arayüz, çizici ve doğrulama o aynayı tek kişilik maç gibi okur.
+ *
+ * BLÖF NEDEN GERÇEKTEN GİZLİ: başka bir ulusun gerçek ordusu, blöf kipi ve
+ * casusluk durumu senin tarayıcına HİÇ gelmez. Yayınlanan sayı ne ise o gelir;
+ * casusladığın ulusun gerçeği yalnızca casus süresince gelir. Geliştirici
+ * konsolundan bakan biri de kandırılır.
+ *
+ * Neden kilit-adım (lockstep) değil: kilit-adımda herkes tüm gerçeği tutar
+ * (blöf konsoldan okunur) ve Math.pow gibi işlemler tarayıcılar arasında son
+ * basamakta ayrışabildiği için maçlar zamanla senkrondan kayar.
+ *
+ * Bu dosya saf: DOM yok, ağ yok. Sunucu da istemci de aynı kodu içe aktarır;
+ * test/net.test.js ikisini ağsız uç uca sınar.
+ */
+const { createGame } = __m_src_core_game_js;
+const { generateWorld } = __m_src_core_world_js;
+const { BANNERS } = __m_src_core_constants_js;
+const PROTOCOL = 1;
+/** Bir lobideki en fazla insan oyuncu (her birine ayrı sancak rengi). */
+const MAX_HUMANS = BANNERS.length;
+/** Çevrimiçi doğuş evresi biraz daha uzun: arkadaşlar yer seçerken konuşsun. */
+const ONLINE_SPAWN_TICKS = 200;
+/** Lobi kodu alfabesi: karıştırılan harfler (0/O, 1/I/L) yok. */
+const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const CODE_LENGTH = 5;
+function normalizeCode(s) {
+  const up = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  let out = '';
+  for (const ch of up) if (CODE_ALPHABET.includes(ch)) out += ch;
+  return out.slice(0, CODE_LENGTH);
+}
+function isValidCode(s) { return typeof s === 'string' && s.length === CODE_LENGTH && normalizeCode(s) === s; }
+
+/** Lobi ayarları — sunucu da istemci de aynı sınırlarla temizler. */
+const ONLINE_DEFAULTS = { size: 'medium', difficulty: 'normal', nations: 4, tribes: 30, victory: 0.65, minutes: 15 };
+function cleanSettings(s = {}) {
+  const pick = (v, ok, d) => (ok.includes(v) ? v : d);
+  const int = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.max(lo, Math.min(hi, Math.round(Number(v)))) : d);
+  return {
+    size: pick(s.size, ['small', 'medium', 'large'], ONLINE_DEFAULTS.size),
+    difficulty: pick(s.difficulty, ['easy', 'normal', 'hard', 'brutal'], ONLINE_DEFAULTS.difficulty),
+    nations: int(s.nations, 0, 8, ONLINE_DEFAULTS.nations),
+    tribes: int(s.tribes, 0, 60, ONLINE_DEFAULTS.tribes),
+    victory: pick(Number(s.victory), [0.5, 0.65, 0.8], ONLINE_DEFAULTS.victory),
+    minutes: pick(Number(s.minutes), [10, 15, 25], ONLINE_DEFAULTS.minutes)
+  };
+}
+
+/** Oyuncudan gelen komutu güvenli bir biçime indirger. Anlam denetimi game.validate'te. */
+const CMD_TYPES = new Set(['spawn', 'attack', 'retreat', 'build', 'launch', 'bluff', 'spy']);
+function cleanCommand(c) {
+  if (!c || typeof c !== 'object' || !CMD_TYPES.has(c.type)) return null;
+  const int = (v) => (Number.isInteger(v) ? v : -1);
+  const out = { type: c.type };
+  switch (c.type) {
+    case 'spawn': out.tile = int(c.tile); break;
+    case 'attack':
+      out.target = Number.isInteger(c.target) && c.target >= 0 ? c.target : -1;
+      out.ratio = typeof c.ratio === 'number' && Number.isFinite(c.ratio) ? c.ratio : 0;
+      out.focus = int(c.focus);
+      break;
+    case 'retreat': out.id = int(c.id); break;
+    case 'build': out.kind = String(c.kind); out.tile = int(c.tile); break;
+    case 'launch': out.kind = String(c.kind); out.tile = int(c.tile); break;
+    case 'bluff': out.mode = c.mode === null ? null : String(c.mode); break;
+    case 'spy': out.target = int(c.target); break;
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- RLE
+/** Düz dizi → [değer, adet, değer, adet, …]. Okyanus ve geniş topraklar çok iyi sıkışır. */
+function rleEncode(arr) {
+  const out = [];
+  let i = 0;
+  while (i < arr.length) {
+    const v = arr[i];
+    let j = i + 1;
+    while (j < arr.length && arr[j] === v) j++;
+    out.push(v, j - i);
+    i = j;
+  }
+  return out;
+}
+function rleDecode(flat, out) {
+  let k = 0;
+  for (let i = 0; i < flat.length; i += 2) {
+    const v = flat[i], c = flat[i + 1];
+    for (let j = 0; j < c && k < out.length; j++) out[k++] = v;
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- gizlilik
+/**
+ * Olayların kimin göreceği. Varsayılan: herkes. Buradakiler yalnızca ilgililere.
+ * Bir olayı yanlışlıkla herkese yollamak blöfü ifşa eder; yeni bir olay türü
+ * eklerken buraya bak.
+ */
+function eventAudience(e) {
+  switch (e.type) {
+    case 'rejected': case 'spy': case 'bluff': case 'bluffEnd': return [e.pid];
+    case 'attack': case 'attackEnd': return [e.attacker, e.target];
+    case 'clash': return [e.a, e.b];
+    default: return null;
+  }
+}
+/** Herkese giden olaylardan gizli sayıları ayıkla. */
+function publicCopy(e) {
+  if (e.type === 'impact') { const { killed, ...rest } = e; return rest; }
+  return e;
+}
+
+const round = (v) => Math.round(v);
+const bluffTuple = (b) => (b ? [b.mode, b.start, b.until] : 0);
+
+// ---------------------------------------------------------------- sunucu
+/**
+ * Sunucu tarafı yayıncı: bir maçı oyuncu başına görünümlere çevirir.
+ *   const bc = createBroadcaster(game);
+ *   bc.start(pid)            → maç açılış paketi (dünya + kadro + tam durum)
+ *   const sh = bc.collect()  → bu tick'in ortak parçası (bir kez)
+ *   bc.frame(sh, pid)        → o oyuncuya gidecek JSON metni
+ */
+function createBroadcaster(game) {
+  const s = game.state;
+  const flags = [];     // son yollanan [alive, spawned, spawnTile]
+  let lastMissiles = '';
+
+  function roster() {
+    return s.players.slice(1).map(p => ({ name: p.name, kind: p.kind, color: p.color, crest: p.crest, tag: p.tag }));
+  }
+
+  function buildingList() {
+    return s.buildings.map(b => [b.id, b.type, b.owner, b.tile, b.built]);
+  }
+  function missileList() {
+    return s.missiles.map(m => [m.id, m.kind, m.owner, m.from, m.to, m.launched, m.impact]);
+  }
+  function publicTroops() {
+    const out = [0];
+    for (let k = 1; k < s.players.length; k++) out.push(round(game.shownTroops(s.players[k])));
+    return out;
+  }
+  function flagChanges(all) {
+    const out = [];
+    for (let k = 1; k < s.players.length; k++) {
+      const p = s.players[k];
+      const f = flags[k];
+      if (all || !f || f[0] !== p.alive || f[1] !== p.spawned || f[2] !== p.spawnTile) {
+        flags[k] = [p.alive, p.spawned, p.spawnTile];
+        out.push([k, p.alive ? 1 : 0, p.spawned ? 1 : 0, p.spawnTile]);
+      }
+    }
+    return out;
+  }
+  function header() {
+    return { k: s.tick, ph: s.phase, wn: s.winner, er: s.endReason };
+  }
+
+  /** Bu tick'te üretilenleri topla — oyuncu sayısından bağımsız, bir kez. */
+  function collect() {
+    const changes = game.drainChanges();
+    const events = game.drainEvents();
+    const owner = game.owner;
+    const seen = new Set();
+    const c = [], sc = [];
+    for (const i of changes) {
+      if (seen.has(i)) continue;
+      seen.add(i);
+      c.push(i, owner[i]);
+      if (s.scorchUntil[i] > s.tick) sc.push(i, s.scorchUntil[i]);
+    }
+    let buildsDirty = false;
+    const pub = [], priv = [];
+    for (const e of events) {
+      if (e.type === 'build' || e.type === 'captureBuilding' || e.type === 'destroyBuilding') buildsDirty = true;
+      const aud = eventAudience(e);
+      if (aud) priv.push([aud, e]);
+      else pub.push(publicCopy(e));
+    }
+    const shared = { ...header(), c, tr: publicTroops() };
+    if (sc.length) shared.sc = sc;
+    const pf = flagChanges(false);
+    if (pf.length) shared.pf = pf;
+    if (buildsDirty) shared.b = buildingList();
+    const m = missileList();
+    const mj = JSON.stringify(m);
+    if (mj !== lastMissiles) { shared.m = m; lastMissiles = mj; }
+    return { json: JSON.stringify(shared), pub, priv };
+  }
+
+  /** Oyuncuya özel parça: kendi gerçeğin, casusladıkların, cephelerin. */
+  function viewerPart(pid) {
+    const p = s.players[pid];
+    if (!p) return {};
+    const spying = [];
+    const sp = [];
+    for (const [t, until] of p.spying) {
+      if (until <= s.tick) continue;
+      spying.push([t, until]);
+      const q = s.players[t];
+      if (q) sp.push([t, round(q.troops), bluffTuple(q.bluff && q.bluff.until > s.tick ? q.bluff : null)]);
+    }
+    const a = [];
+    for (const x of s.attacks) {
+      if (x.attacker !== pid && x.target !== pid) continue;
+      a.push([x.id, x.attacker, x.target, round(x.troops), x.focus, x.taken]);
+    }
+    return {
+      me: [round(p.troops), Math.floor(p.gold), bluffTuple(p.bluff), p.bluffReady, spying, p.stats],
+      sp, a
+    };
+  }
+
+  function frame(shared, pid) {
+    const e = shared.pub.slice();
+    for (const [aud, ev] of shared.priv) if (aud.includes(pid)) e.push(ev);
+    const v = viewerPart(pid);
+    v.e = e;
+    return '{"t":"d","s":' + shared.json + ',"v":' + JSON.stringify(v) + '}';
+  }
+
+  /** Tam durum — maç açılışı ve yeniden bağlanma için. */
+  function snapshot(pid) {
+    const sc = [];
+    for (let i = 0; i < s.scorchUntil.length; i++) if (s.scorchUntil[i] > s.tick) sc.push(i, s.scorchUntil[i]);
+    const shared = {
+      ...header(),
+      own: rleEncode(game.owner), sc,
+      tr: publicTroops(), pf: flagChanges(true),
+      b: buildingList(), m: missileList()
+    };
+    const v = viewerPart(pid);
+    v.e = [];
+    return { s: shared, v };
+  }
+
+  function start(pid) {
+    const w = game.world;
+    return {
+      t: 'start', v: PROTOCOL, pid,
+      world: { seed: w.seed, size: w.size, w: w.w, h: w.h, land: w.land, terrain: rleEncode(w.terrain) },
+      roster: roster(),
+      opts: { spawnTicks: s.spawnTicks, matchTicks: s.matchTicks, victoryShare: s.victoryShare, difficulty: s.difficulty },
+      snap: snapshot(pid)
+    };
+  }
+
+  return { collect, frame, snapshot, start, roster };
+}
+
+// ---------------------------------------------------------------- istemci
+/** Açılış paketinden ayna oyunu kurar ve ilk tam durumu uygular. */
+function createMirror(msg) {
+  const wd = msg.world;
+  let world;
+  try { world = generateWorld(wd.seed, wd.size); } catch (_) { world = null; }
+  if (!world || world.w !== wd.w || world.h !== wd.h) {
+    // Görüntü yüksekliği üretilemediyse düz bir yükseklik yeter: kural motoru bakmaz.
+    const n = wd.w * wd.h;
+    world = { seed: wd.seed, size: wd.size, w: wd.w, h: wd.h, n, terrain: new Uint8Array(n), height: new Uint8Array(n).fill(150), land: 0 };
+  }
+  // Arazi daima sunucudan: tarayıcılar arası kayan nokta farkı bir karoyu bile değiştiremesin.
+  rleDecode(wd.terrain, world.terrain);
+  world.land = wd.land;
+  const game = createGame({
+    mirror: true, world, seed: wd.seed,
+    roster: msg.roster,
+    spawnTicks: msg.opts.spawnTicks, matchTicks: msg.opts.matchTicks,
+    victoryShare: msg.opts.victoryShare, difficulty: msg.opts.difficulty
+  });
+  applyFrame(game, msg.pid, msg.snap, true);
+  return game;
+}
+
+/**
+ * Sunucu karesini aynaya uygular. Sıra önemli: önce durum, en son olaylar —
+ * olay dinleyicileri (akış, ses) güncel durumu okusun.
+ */
+function applyFrame(game, you, frame, full) {
+  const s = game.state;
+  const sh = frame.s, v = frame.v;
+  const P = s.players;
+
+  s.tick = sh.k;
+  s.phase = sh.ph;
+  s.winner = sh.wn;
+  s.endReason = sh.er;
+
+  if (sh.own) {
+    const own = rleDecode(sh.own, new Uint16Array(game.owner.length));
+    for (let i = 0; i < own.length; i++) if (game.owner[i] !== own[i]) game.net.setOwner(i, own[i]);
+  }
+  if (sh.c) {
+    const c = sh.c;
+    for (let k = 0; k < c.length; k += 2) game.net.setOwner(c[k], c[k + 1]);
+  }
+  if (full) game.state.scorchUntil.fill(0);
+  if (sh.sc) for (let k = 0; k < sh.sc.length; k += 2) game.net.setScorch(sh.sc[k], sh.sc[k + 1]);
+
+  if (sh.pf) {
+    for (const [id, alive, spawned, spawnTile] of sh.pf) {
+      const p = P[id];
+      if (!p) continue;
+      p.alive = !!alive; p.spawned = !!spawned; p.spawnTile = spawnTile;
+    }
+  }
+  if (sh.b) game.net.setBuildings(sh.b.map(([id, type, owner, tile, built]) => ({ id, type, owner, tile, built })));
+  if (sh.m) {
+    s.missiles = sh.m.map(([id, kind, owner, from, to, launched, impact]) => ({ id, kind, owner, from, to, launched, impact }));
+  }
+
+  // Ordular: herkes yayınladığı kadar; blöfü bilinmez.
+  if (sh.tr) {
+    for (let k = 1; k < P.length && k < sh.tr.length; k++) { P[k].troops = sh.tr[k]; P[k].bluff = null; }
+  }
+  if (v) {
+    // Casusladıkların: gerçek ordu ve varsa blöfü.
+    if (v.sp) {
+      for (const [id, troops, bl] of v.sp) {
+        const q = P[id];
+        if (!q) continue;
+        q.troops = troops;
+        q.bluff = bl ? { mode: bl[0], start: bl[1], until: bl[2] } : null;
+      }
+    }
+    const me = P[you];
+    if (me && v.me) {
+      const [troops, gold, bl, bluffReady, spying, stats] = v.me;
+      me.troops = troops;
+      me.gold = gold;
+      me.bluff = bl ? { mode: bl[0], start: bl[1], until: bl[2] } : null;
+      me.bluffReady = bluffReady;
+      me.spying = new Map(spying);
+      if (stats) me.stats = stats;
+    }
+    if (v.a) s.attacks = v.a.map(([id, attacker, target, troops, focus, taken]) => ({ id, attacker, target, troops, focus, taken }));
+    if (v.e && v.e.length) game.net.pushEvents(v.e);
+  }
+}
+
+return { PROTOCOL, MAX_HUMANS, ONLINE_SPAWN_TICKS, CODE_ALPHABET, CODE_LENGTH, normalizeCode, isValidCode, ONLINE_DEFAULTS, cleanSettings, cleanCommand, rleEncode, rleDecode, createBroadcaster, createMirror, applyFrame };
+})();
+
+const __m_src_client_net_js = (function(){
+/**
+ * Ağ bağlantısı — oda sunucusuyla tek WebSocket.
+ *
+ * Kopmalara dayanıklı: beklenmedik bir kapanmada artan aralıklarla yeniden
+ * bağlanır ve aynı belirteçle aynı koltuğa oturur; sunucu maçın tam durumunu
+ * yeniden yollar. Belirteç sekmeye özel (sessionStorage): sayfayı yenilemek
+ * koltuğu korur, aynı tarayıcıda ikinci sekme ise ayrı bir oyuncu olur.
+ */
+const { PROTOCOL } = __m_src_net_protocol_js;
+const TOKEN_KEY = 'decoy.online.token';
+const PING_MS = 4000;
+/** Bu kadar süre hiç mesaj gelmezse bağlantı ölü sayılır. */
+const DEAD_MS = 12000;
+const RETRY_MS = [400, 1000, 2000, 3500, 5000];
+const GIVE_UP_MS = 60000;
+
+/** Sunucu adresi: ?server= > yerel geliştirme > sayfadaki ayar (window.DECOY_SERVER). */
+function serverBase() {
+  try {
+    const q = new URLSearchParams(location.search).get('server');
+    if (q) return q.replace(/\/$/, '');
+  } catch (_) { /* önemsiz */ }
+  // Geliştirme sunucusunda yerel oda sunucusu (npm run server:dev).
+  const h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1') return 'http://127.0.0.1:8787';
+  return (window.DECOY_SERVER || '').replace(/\/$/, '');
+}
+
+function sessionToken() {
+  try {
+    let t = sessionStorage.getItem(TOKEN_KEY);
+    if (!t) {
+      t = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+      sessionStorage.setItem(TOKEN_KEY, t);
+    }
+    return t;
+  } catch (_) {
+    return [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+}
+
+/** Sunucudan boş bir lobi kodu ister. */
+async function requestCode() {
+  const base = serverBase();
+  if (!base) throw new Error('Çevrimiçi sunucu ayarlanmamış.');
+  const r = await fetch(base + '/new', { method: 'POST' });
+  if (!r.ok) throw new Error('Sunucu yanıt vermedi.');
+  const j = await r.json();
+  if (!j.code) throw new Error('Lobi kurulamadı.');
+  return j.code;
+}
+
+/**
+ * opts: { code, create, name, color, onMessage(msg), onStatus(status, info) }
+ * status: 'connecting' | 'open' | 'reconnecting' | 'closed'
+ */
+function connect(opts) {
+  const base = serverBase();
+  const token = sessionToken();
+  let ws = null;
+  let closed = false;
+  let attempt = 0;
+  let firstFail = 0;
+  let joined = false;
+  let pingTimer = 0, retryTimer = 0;
+  let lastMsg = 0;
+  let rtt = 0;
+  let create = !!opts.create;
+
+  function status(s, info) { if (opts.onStatus) opts.onStatus(s, info); }
+
+  function open() {
+    if (closed) return;
+    status(attempt ? 'reconnecting' : 'connecting');
+    const url = base.replace(/^http/, 'ws') + '/ws/' + opts.code;
+    try { ws = new WebSocket(url); } catch (err) { scheduleRetry(); return; }
+    const sock = ws;
+    sock.addEventListener('open', () => {
+      if (sock !== ws) return;
+      lastMsg = performance.now();
+      sock.send(JSON.stringify({ t: 'join', v: PROTOCOL, token, name: opts.name, color: opts.color, create }));
+      clearInterval(pingTimer);
+      pingTimer = setInterval(heartbeat, PING_MS);
+    });
+    sock.addEventListener('message', (ev) => {
+      if (sock !== ws) return;
+      lastMsg = performance.now();
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch (_) { return; }
+      if (msg.t === 'pong') { rtt = performance.now() - msg.c; return; }
+      if (msg.t === 'lobby' && !joined) {
+        joined = true;
+        create = false;          // yeniden bağlanırken asla yeni oda kurma
+        attempt = 0; firstFail = 0;
+        status('open');
+      } else if (msg.t === 'lobby' && attempt) {
+        attempt = 0; firstFail = 0;
+        status('open');
+      }
+      if (msg.t === 'err' && msg.fatal) closed = true;
+      opts.onMessage(msg);
+    });
+    const onEnd = (ev) => {
+      if (sock !== ws) return;
+      clearInterval(pingTimer);
+      ws = null;
+      if (closed) { status('closed', ev && ev.code); return; }
+      // Hiç katılamadıysak (yanlış kod, sunucu yok) tekrar denemenin anlamı yok.
+      if (!joined && attempt >= 2) { closed = true; status('closed', 'unreachable'); return; }
+      scheduleRetry();
+    };
+    sock.addEventListener('close', onEnd);
+    sock.addEventListener('error', () => { try { sock.close(); } catch (_) { /* önemsiz */ } });
+  }
+
+  function scheduleRetry() {
+    if (closed) return;
+    if (!firstFail) firstFail = performance.now();
+    if (performance.now() - firstFail > GIVE_UP_MS) { closed = true; status('closed', 'timeout'); return; }
+    const wait = RETRY_MS[Math.min(attempt, RETRY_MS.length - 1)];
+    attempt++;
+    status('reconnecting', { wait });
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(open, wait);
+  }
+
+  function heartbeat() {
+    if (!ws || ws.readyState !== 1) return;
+    if (performance.now() - lastMsg > DEAD_MS) {
+      // Sessizce ölmüş bağlantı (uyku, ağ değişimi): kapat, yeniden kur.
+      const s = ws; ws = null;
+      try { s.close(); } catch (_) { /* önemsiz */ }
+      clearInterval(pingTimer);
+      scheduleRetry();
+      return;
+    }
+    ws.send(JSON.stringify({ t: 'ping', c: performance.now() }));
+  }
+
+  // Sekme uykudan dönünce bağlantıyı hemen yokla.
+  function onVisible() {
+    if (document.visibilityState === 'visible' && !closed && (!ws || ws.readyState > 1)) {
+      clearTimeout(retryTimer);
+      open();
+    }
+  }
+  document.addEventListener('visibilitychange', onVisible);
+
+  open();
+
+  return {
+    get code() { return opts.code; },
+    get rtt() { return rtt; },
+    get connected() { return !!ws && ws.readyState === 1 && joined; },
+    send(obj) {
+      if (ws && ws.readyState === 1) { ws.send(JSON.stringify(obj)); return true; }
+      return false;
+    },
+    close() {
+      closed = true;
+      clearInterval(pingTimer); clearTimeout(retryTimer);
+      document.removeEventListener('visibilitychange', onVisible);
+      if (ws) {
+        try { ws.send(JSON.stringify({ t: 'leave' })); } catch (_) { /* önemsiz */ }
+        try { ws.close(1000, 'bye'); } catch (_) { /* önemsiz */ }
+      }
+      ws = null;
+    }
+  };
+}
+
+return { serverBase, requestCode, connect };
+})();
+
+const __m_src_client_online_js = (function(){
+/**
+ * Çevrimiçi ekranı — lobi kur, koda katıl, arkadaşlarını bekle, başlat.
+ *
+ * İki görünüm: GİRİŞ (kur / katıl) ve LOBİ (kod, kumandanlar, ayarlar,
+ * sohbet). Maç başlayınca bağlantı açık kalır; kare akışı oturuma devredilir
+ * (boot.js). Maç bitince aynı lobiye dönülür, aynı ekiple yeniden oynanır.
+ *
+ * Davet bağlantısı: …/decoy/?lobi=KOD — açan doğrudan lobiye düşer.
+ */
+const { connect, requestCode, serverBase } = __m_src_client_net_js;
+const { normalizeCode, isValidCode, cleanSettings, MAX_HUMANS, ONLINE_DEFAULTS } = __m_src_net_protocol_js;
+const { DIFFICULTY, MAP_SIZES } = __m_src_core_constants_js;
+const { crestUrl, svgIcon } = __m_src_client_icons_js;
+const { escapeHtml } = __m_src_client_hud_js;
+const { sfx } = __m_src_client_audio_js;
+const $ = (id) => document.getElementById(id);
+const SETTINGS_KEY = 'decoy.online.settings';
+function createOnline(host) {
+  let conn = null;
+  let lobby = null;          // sunucudan son lobi durumu
+  let busy = false;
+  let inMatch = false;
+  let chatSeen = 0;
+  let settings = loadSettings();
+
+  function loadSettings() {
+    try { return cleanSettings({ ...ONLINE_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }); }
+    catch (_) { return { ...ONLINE_DEFAULTS }; }
+  }
+  function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (_) { /* önemsiz */ } }
+
+  const isHost = () => !!lobby && lobby.host === lobby.you;
+
+  // ------------------------------------------------------------ görünümler
+  function view(name) {
+    $('olEntry').hidden = name !== 'entry';
+    $('olLobby').hidden = name !== 'lobby';
+    $('onlineTitle').textContent = name === 'lobby' ? 'Savaş Odası' : 'Çevrimiçi Sefer';
+    $('onlineEyebrow').textContent = name === 'lobby' ? 'Arkadaşlarla' : 'Kod ile birlikte oyna';
+  }
+  function entryMsg(text, bad) {
+    const el = $('entryMsg');
+    el.textContent = text || '';
+    el.classList.toggle('bad', !!bad);
+  }
+  function setBusy(b, label) {
+    busy = b;
+    $('createLobbyBtn').disabled = b;
+    $('joinBtn').disabled = b;
+    if (label !== undefined) entryMsg(label);
+  }
+
+  function open() {
+    if (lobby && conn) { view('lobby'); render(); return; }
+    view('entry');
+    if (!serverBase()) entryMsg('Çevrimiçi sunucu bu sürümde ayarlanmamış.', true);
+    else entryMsg('');
+    setTimeout(() => { if (!$('olEntry').hidden && window.innerWidth > 860) $('joinCode').focus(); }, 350);
+  }
+
+  // ------------------------------------------------------------ bağlan
+  async function create() {
+    if (busy) return;
+    sfx.unlock(); sfx.select();
+    setBusy(true, 'Lobi kuruluyor…');
+    try {
+      const code = await requestCode();
+      start(code, true);
+    } catch (err) {
+      console.error('[decoy] lobi kurulamadı:', err && err.message);
+      setBusy(false);
+      entryMsg('Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip yeniden dene.', true);
+    }
+  }
+
+  function join(raw) {
+    if (busy) return;
+    const code = normalizeCode(raw);
+    if (!isValidCode(code)) { entryMsg('Lobi kodu 5 karakter olmalı.', true); sfx.deny(); return; }
+    sfx.unlock(); sfx.select();
+    setBusy(true, 'Lobiye bağlanılıyor…');
+    start(code, false);
+  }
+
+  function start(code, create) {
+    if (conn) conn.close();
+    lobby = null;
+    chatSeen = 0;
+    $('chatLog').textContent = '';
+    // connect() ilk durumu eşzamanlı bildirir: c önce tanımlı olsun.
+    let c = null;
+    c = connect({
+      code, create,
+      name: host.identity.name, color: host.identity.color,
+      onMessage: (msg) => { if (conn === c) onMessage(msg); },
+      onStatus: (s, info) => { if (c === null || conn === c) onStatus(s, info); }
+    });
+    conn = c;
+  }
+
+  function leave() {
+    if (conn) { conn.close(); conn = null; }
+    lobby = null;
+    inMatch = false;
+    setBusy(false);
+    view('entry');
+    try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (_) { /* önemsiz */ }
+  }
+
+  // ------------------------------------------------------------ mesajlar
+  function onMessage(msg) {
+    switch (msg.t) {
+      case 'lobby': {
+        const first = !lobby;
+        const prevCount = lobby ? lobby.members.length : 0;
+        lobby = msg;
+        if (first) {
+          setBusy(false, '');
+          // Kurucu kendi kayıtlı ayarlarıyla açar.
+          if (isHost() && msg.phase === 'lobby') conn.send({ t: 'settings', settings });
+          try {
+            const url = location.pathname + '?lobi=' + msg.code + location.hash;
+            history.replaceState(history.state, '', url);
+          } catch (_) { /* önemsiz */ }
+          if (!inMatch) host.showLobby();
+        } else if (msg.members.length > prevCount && !inMatch) sfx.tick();
+        if (!inMatch) view('lobby');
+        render();
+        break;
+      }
+      case 'start':
+        inMatch = true;
+        host.onStart(msg);
+        break;
+      case 'd':
+        host.onFrame(msg);
+        break;
+      case 'chat':
+        addChat(msg);
+        host.onChat(msg);
+        break;
+      case 'err':
+        if (msg.fatal) {
+          const wasIn = inMatch;
+          conn = null; lobby = null; inMatch = false;
+          setBusy(false);
+          view('entry');
+          entryMsg(msg.msg, true);
+          sfx.deny();
+          host.onFatal(msg.msg, wasIn);
+        } else host.onNotice(msg.msg);
+        break;
+    }
+  }
+
+  function onStatus(s, info) {
+    host.onStatus(s, info);
+    const pill = $('lobbyNet');
+    if (s === 'open') { pill.className = 'net-pill ok'; pill.innerHTML = svgIcon('signal') + 'Bağlı'; }
+    else if (s === 'reconnecting' || s === 'connecting') { pill.className = 'net-pill warn'; pill.innerHTML = svgIcon('signal') + 'Bağlanıyor'; }
+    else if (s === 'closed') {
+      pill.className = 'net-pill bad'; pill.innerHTML = svgIcon('signal') + 'Koptu';
+      if (!lobby || info === 'unreachable' || info === 'timeout') {
+        const wasIn = inMatch;
+        const reason = lobby ? 'Sunucuyla bağlantı koptu.' : 'Sunucuya bağlanılamadı. Kodu ve internet bağlantını kontrol et.';
+        if (conn) { conn = null; lobby = null; inMatch = false; }
+        setBusy(false);
+        view('entry');
+        entryMsg(reason, true);
+        if (wasIn) host.onFatal(reason, true);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ çizim
+  function render() {
+    if (!lobby) return;
+    const host_ = isHost();
+    $('lobbyCode').textContent = lobby.code;
+    const members = lobby.members;
+    $('lobbyCount').textContent = `${members.length}/${MAX_HUMANS}`;
+    const s = lobby.settings;
+    const bots = s.nations;
+    $('lobbyRoster').innerHTML = members.map((m) => {
+      const me = m.id === lobby.you;
+      const crest = crestUrl({ color: m.color, crest: 8, kind: 'human' }, 64);
+      const tags = (m.id === lobby.host ? '<span class="rs-tag host">Kurucu</span>' : '') + (me ? '<span class="rs-tag me">Sen</span>' : '');
+      const kick = host_ && !me ? `<button class="rs-kick" type="button" data-kick="${m.id}" aria-label="Lobiden çıkar">${svgIcon('close')}</button>` : '';
+      return `<li class="rs${me ? ' me' : ''}${m.online ? '' : ' off'}" style="--c:${m.color}">` +
+        `<img class="rs-crest" src="${crest}" alt=""><span class="rs-name">${escapeHtml(m.name)}</span>${tags}` +
+        `<span class="rs-state">${m.online ? '' : 'bağlantı yok'}</span>${kick}</li>`;
+    }).join('') + (members.length < MAX_HUMANS
+      ? `<li class="rs empty"><span class="rs-slot">${svgIcon('link')}</span><span class="rs-name">Davet bağlantısını gönder</span></li>`
+      : '') +
+      `<li class="rs bots"><span class="rs-slot">${svgIcon('crown')}</span><span class="rs-name">${bots} bot ulus · ${s.tribes} kabile</span><span class="rs-state">${DIFFICULTY[s.difficulty].label}</span></li>`;
+
+    // Ayarlar: kurucu düzenler, diğerleri izler.
+    const box = $('lobbySettings');
+    box.classList.toggle('readonly', !host_);
+    for (const seg of box.querySelectorAll('.seg')) {
+      const key = seg.dataset.key;
+      for (const b of seg.querySelectorAll('button')) {
+        b.classList.toggle('on', String(s[key]) === b.dataset.v);
+        b.disabled = !host_;
+      }
+    }
+    for (const [id, key] of [['olNations', 'nations'], ['olTribes', 'tribes']]) {
+      const input = $(id);
+      if (document.activeElement !== input) input.value = s[key];
+      input.disabled = !host_;
+      paintRange(input, $(id + 'Out'));
+    }
+
+    const over = lobby.phase !== 'lobby';
+    $('lobbyStartBtn').hidden = !host_;
+    $('lobbyStartBtn').disabled = over;
+    $('lobbyStartBtn').querySelector('.bh-meta').textContent =
+      `${MAP_SIZES[s.size].label} harita · ${members.length} kumandan + ${bots} bot · ${s.minutes} dk`;
+    $('lobbyWait').hidden = host_;
+    $('lobbyWait').textContent = over ? 'Önceki maç kapanıyor…' : 'Kurucu maçı başlatınca harita açılır. Bu sırada lobiye yazabilirsin.';
+  }
+
+  function paintRange(input, out) {
+    out.textContent = input.value;
+    const p = (input.value - input.min) / (input.max - input.min) * 100;
+    input.style.setProperty('--p', p + '%');
+  }
+
+  function pushSettings(patch) {
+    if (!isHost() || !conn) return;
+    settings = cleanSettings({ ...lobby.settings, ...patch });
+    saveSettings();
+    lobby.settings = settings;
+    render();
+    conn.send({ t: 'settings', settings });
+  }
+
+  // ------------------------------------------------------------ sohbet
+  function addChat(msg) {
+    const log = $('chatLog');
+    const li = document.createElement('li');
+    li.innerHTML = `<b style="color:${msg.color}">${escapeHtml(msg.name)}</b> ${escapeHtml(msg.text)}`;
+    log.appendChild(li);
+    while (log.children.length > 60) log.firstChild.remove();
+    log.scrollTop = log.scrollHeight;
+    if (msg.from !== (lobby && lobby.you) && !inMatch) sfx.tick();
+    chatSeen++;
+  }
+  function sendChat(text) {
+    const t = String(text || '').trim();
+    if (!t || !conn) return false;
+    return conn.send({ t: 'chat', text: t });
+  }
+
+  // ------------------------------------------------------------ olaylar
+  $('createLobbyBtn').addEventListener('click', create);
+  $('joinForm').addEventListener('submit', (e) => { e.preventDefault(); join($('joinCode').value); });
+  $('joinCode').addEventListener('input', (e) => {
+    const v = normalizeCode(e.target.value);
+    if (e.target.value !== v) e.target.value = v;
+    entryMsg('');
+  });
+  $('lobbyRoster').addEventListener('click', (e) => {
+    const k = e.target.closest('[data-kick]');
+    if (k && conn) { conn.send({ t: 'kick', id: Number(k.dataset.kick) }); sfx.click(); return; }
+    if (e.target.closest('.rs.empty')) copy('link');
+  });
+  for (const seg of document.querySelectorAll('#lobbySettings .seg')) {
+    seg.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button');
+      if (!b || !isHost()) return;
+      const key = seg.dataset.key;
+      sfx.tick();
+      pushSettings({ [key]: (key === 'victory' || key === 'minutes') ? Number(b.dataset.v) : b.dataset.v });
+    });
+  }
+  for (const [id, key] of [['olNations', 'nations'], ['olTribes', 'tribes']]) {
+    $(id).addEventListener('input', (e) => { paintRange(e.target, $(id + 'Out')); sfx.tick(); });
+    $(id).addEventListener('change', (e) => pushSettings({ [key]: Number(e.target.value) }));
+  }
+  $('lobbyStartBtn').addEventListener('click', () => {
+    if (!isHost() || !conn) return;
+    sfx.select();
+    $('lobbyStartBtn').disabled = true;
+    conn.send({ t: 'start' });
+    setTimeout(() => { if (lobby && lobby.phase === 'lobby') $('lobbyStartBtn').disabled = false; }, 4000);
+  });
+  $('chatForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (sendChat($('chatInput').value)) $('chatInput').value = '';
+  });
+
+  function inviteUrl() {
+    const base = location.origin && location.origin !== 'null' ? location.origin + location.pathname : 'https://ardekostudios.com/decoy/';
+    return base + '?lobi=' + (lobby ? lobby.code : '');
+  }
+  async function copy(what) {
+    if (!lobby) return;
+    const text = what === 'link' ? inviteUrl() : lobby.code;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (_) { ok = false; }
+    if (!ok && what === 'link' && navigator.share) {
+      try { await navigator.share({ title: 'Decoy: Cephe', text: 'Savaş odama katıl: ' + lobby.code, url: text }); ok = true; } catch (_) { /* vazgeçti */ }
+    }
+    const btn = what === 'link' ? $('copyLinkBtn') : $('copyCodeBtn');
+    const old = btn.dataset.label || btn.innerHTML;
+    btn.dataset.label = old;
+    btn.innerHTML = svgIcon('copy') + (ok ? 'Kopyalandı' : text);
+    btn.classList.add('done');
+    sfx.click();
+    setTimeout(() => { btn.innerHTML = btn.dataset.label; btn.classList.remove('done'); }, 1800);
+  }
+  $('copyLinkBtn').addEventListener('click', () => copy('link'));
+  $('copyCodeBtn').addEventListener('click', () => copy('code'));
+  $('copyLinkBtn').innerHTML = svgIcon('link') + 'Daveti kopyala';
+  $('copyCodeBtn').innerHTML = svgIcon('copy') + 'Kodu kopyala';
+
+  return {
+    open, join, leave,
+    get connected() { return !!conn; },
+    get lobby() { return lobby; },
+    get isHost() { return isHost(); },
+    get rtt() { return conn ? conn.rtt : 0; },
+    /** Maç bitti ya da oyuncu lobiye döndü. */
+    backToLobby() {
+      inMatch = false;
+      if (!conn) { view('entry'); return; }
+      view('lobby');
+      render();
+    },
+    send(obj) { return conn ? conn.send(obj) : false; },
+    sendChat,
+    sendCommand(cmd) { return conn ? conn.send({ t: 'cmd', cmd }) : false; }
+  };
+}
+
+return { createOnline };
+})();
+
 const __m_src_client_boot_js = (function(){
 /**
  * Uygulama kabuğu — ekranlar, menü, kurulum, oturum yaşam döngüsü.
@@ -6240,7 +7503,9 @@ const { createGame } = __m_src_core_game_js;
 const { sfx } = __m_src_client_audio_js;
 const { svgIcon, loadSheets } = __m_src_client_icons_js;
 const { randomSeed, seedFromString } = __m_src_core_rng_js;
-const { DIFFICULTY, MAP_SIZES, TICKS_PER_SEC } = __m_src_core_constants_js;
+const { DIFFICULTY, MAP_SIZES, TICKS_PER_SEC, TICK_MS } = __m_src_core_constants_js;
+const { createOnline } = __m_src_client_online_js;
+const { createMirror, applyFrame, normalizeCode, isValidCode } = __m_src_net_protocol_js;
 const $ = (id) => document.getElementById(id);
 const SETTINGS_KEY = 'decoy.v6.settings';
 const DEFAULTS = { size: 'medium', difficulty: 'normal', nations: 6, tribes: 30, victory: 0.65, minutes: 15, seed: '' };
@@ -6327,7 +7592,7 @@ function bootApp() {
 
   // ------------------------------------------------------------ ekranlar
   // Geri tuşu: kurulumdan menüye döner; maçtaysa maçı öldürmez, duraklatır.
-  const ROUTES = { menu: '', setup: '#/sefer', game: '#/oyun' };
+  const ROUTES = { menu: '', setup: '#/sefer', online: '#/cevrimici', game: '#/oyun' };
   function showScreen(name) {
     document.body.dataset.screen = name;
     const want = ROUTES[name];
@@ -6345,11 +7610,15 @@ function bootApp() {
     } else if (cur === 'setup') {
       saveSettings(settings); paintQuickMeta();
       document.body.dataset.screen = 'menu';
+    } else if (cur === 'online') {
+      online.leave();
+      document.body.dataset.screen = 'menu';
     }
   });
 
   function toMenu() {
     if (session) { session.destroy(); session = null; }
+    if (online.connected) online.leave();
     $('helpModal').hidden = true;
     showScreen('menu');
     paintQuickMeta();
@@ -6374,8 +7643,77 @@ function bootApp() {
 
   const host = {
     restart: () => startGame(),
-    toMenu: () => toMenu()
+    toMenu: () => toMenu(),
+    toLobby: () => toLobby()
   };
+
+  // ------------------------------------------------------------ çevrimiçi
+  // Kare saati: son sunucu karesinin tick'i + o kareden bu yana geçen süre.
+  let netTick = 0, netAt = 0;
+  const netClock = () => netTick + Math.min(1, (performance.now() - netAt) / TICK_MS);
+
+  const online = createOnline({
+    identity,
+    showLobby() { showScreen('online'); },
+    onStart(msg) { startOnline(msg); },
+    onFrame(msg) {
+      if (!session || !session.net) return;
+      // Sekme arka plandayken birikmiş olayları sesle, akışla boğma.
+      if (document.hidden && msg.v && msg.v.e) msg.v.e = msg.v.e.filter(e => e.type === 'win' || e.type === 'war' || e.type === 'eliminated');
+      applyFrame(session.game, session.game.netPid, msg);
+      netTick = msg.s.k; netAt = performance.now();
+    },
+    onChat(msg) { if (session && session.net) session.chat(msg); },
+    onStatus(s) { if (session && session.net) session.netStatus(s); },
+    onNotice(text) { if (session && session.toast) session.toast(text); },
+    onFatal(text, inMatch) {
+      if (inMatch && session) {
+        session.destroy(); session = null;
+        showScreen('online');
+        startAttract();
+      }
+    }
+  });
+
+  function startOnline(msg) {
+    sfx.unlock();
+    // Yeniden bağlanmada kamera yerinde kalsın; yeni maçta harita sığdırılır.
+    const reconnect = !!(session && session.net && session.game.netSeed === msg.world.seed);
+    const cam = reconnect ? { ...stage.camera.state } : null;
+    if (session) { session.destroy(); session = null; }
+    attract = null;
+    const game = createMirror(msg);
+    game.netPid = msg.pid;
+    game.netSeed = msg.world.seed;
+    netTick = game.state.tick; netAt = performance.now();
+    const lobby = online.lobby;
+    const build = () => {
+      session = createSession(stage, host, {
+        net: {
+          game, pid: msg.pid, clock: netClock,
+          memberId: lobby ? lobby.you : 0,
+          send: (cmd) => online.sendCommand(cmd),
+          chat: (text) => online.sendChat(text)
+        }
+      });
+      if (cam) {
+        const c = stage.camera.state;
+        c.x = c.tx = cam.x; c.y = c.ty = cam.y; c.zoom = c.tz = cam.zoom;
+      }
+      showScreen('game');
+      requestAnimationFrame(() => document.body.classList.remove('world-fading'));
+    };
+    if (reconnect) build();
+    else { document.body.classList.add('world-fading'); setTimeout(build, 380); }
+  }
+
+  function toLobby() {
+    if (session) { session.destroy(); session = null; }
+    $('helpModal').hidden = true;
+    online.backToLobby();
+    showScreen('online');
+    startAttract();
+  }
 
   // ------------------------------------------------------------ menü
   function paintQuickMeta() {
@@ -6388,15 +7726,19 @@ function bootApp() {
   $('customBtn').addEventListener('click', () => { sfx.unlock(); sfx.click(); paintSetup(); showScreen('setup'); });
   $('helpBtn').addEventListener('click', () => { sfx.unlock(); sfx.click(); $('helpModal').hidden = false; });
   $('onlineBtn').addEventListener('click', () => {
-    sfx.unlock(); sfx.deny();
-    const d = $('onlineBtn').querySelector('.bt-desc');
-    d.textContent = 'Kilit-adım sunucusu hazırlanıyor';
-    setTimeout(() => { d.textContent = 'Yakında · yeni cephe sistemi'; }, 2400);
+    sfx.unlock(); sfx.click();
+    showScreen('online');
+    online.open();
+  });
+  $('onlineBack').addEventListener('click', () => {
+    sfx.click();
+    online.leave();
+    showScreen('menu');
   });
 
   // ------------------------------------------------------------ kurulum
   function paintSetup() {
-    for (const seg of document.querySelectorAll('.seg')) {
+    for (const seg of document.querySelectorAll('#screenSetup .seg')) {
       const key = seg.dataset.key;
       for (const b of seg.querySelectorAll('button')) b.classList.toggle('on', String(settings[key]) === b.dataset.v);
     }
@@ -6410,7 +7752,7 @@ function bootApp() {
     const p = (input.value - input.min) / (input.max - input.min) * 100;
     input.style.setProperty('--p', p + '%');
   }
-  for (const seg of document.querySelectorAll('.seg')) {
+  for (const seg of document.querySelectorAll('#screenSetup .seg')) {
     seg.addEventListener('click', (ev) => {
       const b = ev.target.closest('button');
       if (!b) return;
@@ -6436,6 +7778,7 @@ function bootApp() {
     if (e.key === 'Escape') {
       if (!help.hidden) help.hidden = true;
       else if (document.body.dataset.screen === 'setup') { saveSettings(settings); showScreen('menu'); }
+      else if (document.body.dataset.screen === 'online' && document.activeElement?.tagName !== 'INPUT') { online.leave(); showScreen('menu'); }
     }
     if (e.key === 'Enter' && document.body.dataset.screen === 'menu' && document.activeElement === document.body) startGame();
   });
@@ -6462,7 +7805,14 @@ function bootApp() {
   window.addEventListener('pointerdown', () => sfx.unlock(), { once: true });
 
   // ------------------------------------------------------------ başla
-  showScreen('menu');
+  // Davet bağlantısı: ?lobi=KOD → doğrudan lobiye.
+  const invite = normalizeCode(new URLSearchParams(location.search).get('lobi') || '');
+  if (isValidCode(invite)) {
+    showScreen('online');
+    online.open();
+    $('joinCode').value = invite;
+    online.join(invite);
+  } else showScreen('menu');
   startAttract();
   const reveal = () => bootEl.classList.add('done');
   if (document.fonts && document.fonts.ready) {
@@ -6470,7 +7820,7 @@ function bootApp() {
   } else requestAnimationFrame(reveal);
 
   // Hata ayıklama ve ekran görüntüsü aracı için.
-  window.__decoy = { stage, get session() { return session; }, startGame, toMenu, settings: () => settings };
+  window.__decoy = { stage, get session() { return session; }, startGame, toMenu, online, settings: () => settings };
 }
 
 return { bootApp };
