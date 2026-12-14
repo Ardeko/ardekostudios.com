@@ -25,3 +25,14 @@ Godot 4.7.2 ile oyun projesinin bağımsız geçici kopyasından alındı. Geli�
 | varlik | lookdev_forest / sahne_04_varlik_yakin |
 
 `public/games/koncolos/zemheri.mp4` Köy, Mezarlık, Bent ve Santral sahnelerinde kamera ve fener hareketiyle kaydedildi. 960 × 540, 24 kare/sn, 14 sn. Ses içermez.
+
+## Karakterler (2026-12-14)
+
+`karakterler/` altındaki dört çizim Codex imagegen ile üretildi. Referanslar Koncolos ve Arda konseptleriyle Tripo 3B modelleri, ayrıca `encounter`, `varlik` ve `koy`. İstemlerin tamamı `karakterler/istemler/` altında. Sayfada "Karakterler" bölümünde (`GamePage.jsx` → `Cast`) tanıtım çizimi etiketiyle duruyorlar.
+
+| Kaynak | Web | Not |
+| --- | --- | --- |
+| 01-yan-yana | olcek, olcek-hd | Ölçek: Koncolos ~2,8 m, Arda ~1,8 m |
+| 02-koncolos-yakin | koncolos, koncolos-sm | |
+| 03-arda | arda, arda-sm | |
+| 04-ates | ates, ates-sm | Koncolos ateşe yaklaşamıyor |

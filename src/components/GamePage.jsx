@@ -7,6 +7,7 @@ import LanguageSwitch from './LanguageSwitch';
 import KoncolosFeature from './KoncolosFeature';
 
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const focus = { koncolos: '58% 30%', arda: '22% 40%', ates: '56% 50%' };
 
 function Chapters() {
   const [index, select] = useState(0);
@@ -61,6 +62,40 @@ function Chapters() {
   );
 }
 
+function Cast() {
+  const { t: { koncolos: k } } = useLang();
+  const c = k.cast;
+  const [leadTitle, leadBody, leadAlt] = c.lead;
+  return (
+    <section id="karakterler" className="cast" aria-labelledby="cast-title">
+      <div className="valley-intro">
+        <div><span className="kg-status">{c.label}</span><h2 id="cast-title">{c.title}</h2></div>
+        <p>{c.intro}</p>
+      </div>
+      <figure className="cast-lead">
+        <img src="/games/koncolos/olcek.webp" loading="lazy" width="1000" height="563" alt={leadAlt}
+          srcSet="/games/koncolos/olcek.webp 1000w, /games/koncolos/olcek-hd.webp 1672w"
+          sizes="(max-width: 1260px) 90vw, 1134px" />
+        <small className="kg-label">{k.artwork}</small>
+        <figcaption><h3>{leadTitle}</h3><p>{leadBody}</p></figcaption>
+      </figure>
+      <div className="cast-grid">
+        {c.items.map(([file, title, body, alt]) => (
+          <figure key={file}>
+            <div className="cast-art">
+              <img src={`/games/koncolos/${file}.webp`} loading="lazy" width="1000" height="563" alt={alt}
+                srcSet={`/games/koncolos/${file}-sm.webp 640w, /games/koncolos/${file}.webp 1000w`}
+                sizes="(max-width: 760px) 90vw, 30vw" style={{ objectPosition: focus[file] }} />
+              <small className="kg-label">{k.artwork}</small>
+            </div>
+            <figcaption><h3>{title}</h3><p>{body}</p></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function GamePage() {
   const { t: { koncolos: k, nav, footer } } = useLang();
   return (
@@ -72,6 +107,7 @@ export default function GamePage() {
       <main>
         <KoncolosFeature detail />
         <Chapters />
+        <Cast />
         <figure className="diary">
           <img src="/games/koncolos/varlik.webp" loading="lazy" width="1000" height="563" alt="" />
           <small className="kg-label">{k.still}</small>

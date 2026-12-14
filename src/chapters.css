@@ -31,6 +31,22 @@
 .chapter-frame h3 { font-size: 26px; font-weight: 750; }
 .chapter-frame p { color: #c7d2db; line-height: 1.7; max-width: 660px; min-height: 3.4em; margin-top: 8px; }
 .chapter-switch { display: flex; gap: 10px; }
+.cast { margin: auto; padding: 20px 5% 110px; max-width: 1260px; }
+.cast figure { position: relative; }
+.cast img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease-soft); }
+.cast-lead { margin-top: 55px; border-radius: 18px; overflow: hidden; border: 1px solid #ffffff17; isolation: isolate; }
+.cast-lead img { aspect-ratio: 16/8; }
+.cast-lead::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #060a10e6, #060a1000 48%); pointer-events: none; }
+.cast-lead figcaption { position: absolute; left: 5%; bottom: 9%; max-width: 380px; z-index: 1; }
+.cast h3 { font-size: 22px; font-weight: 750; }
+.cast-lead h3 { font: 600 30px Cinzel, Georgia, serif; color: #efc291; }
+.cast figcaption p { color: #c7d2db; line-height: 1.7; margin-top: 8px; }
+.cast-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 22px; }
+.cast-art { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #ffffff17; aspect-ratio: 4/3; }
+.cast-grid figcaption { padding: 20px 4px 0; }
+.cast-grid figcaption p { font-size: 15px; }
+.cast-art .kg-label { top: 12px; right: 12px; font-size: 8px; }
+.cast figure:hover img { scale: 1.04; }
 .diary { position: relative; text-align: center; padding: clamp(120px, 14vw, 300px) 5%; isolation: isolate; }
 .diary img, .diary::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .diary::before { content: ''; z-index: -1; background: linear-gradient(#060a10, #060a106b 50%, #060a10); }
@@ -50,4 +66,15 @@
   .chapter-frame h3 { font-size: 18px; min-height: 34px; max-width: calc(100% - 98px); }
   .chapter-frame p { font-size: 15px; min-height: 6.8em; }
   .chapter-switch button { width: 42px; height: 42px; }
+  .cast { padding: 0 5% 70px; }
+  .cast-lead { margin-top: 25px; }
+  .cast-lead img { aspect-ratio: 16/10; }
+  .cast-lead { background: #0d141c; }
+  .cast-lead::after { display: none; }
+  .cast-lead figcaption { position: static; padding: 18px 16px 20px; max-width: none; }
+  .cast-lead h3 { font-size: 22px; }
+  .cast-lead figcaption p { font-size: 15px; }
+  .cast-lead .kg-label { top: 10px; right: 10px; font-size: 8px; }
+  .cast-grid { grid-template-columns: 1fr; gap: 30px; }
+  .cast-art { aspect-ratio: 16/10; }
 }

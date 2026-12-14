@@ -25,6 +25,17 @@ export const KONCOLOS = {
     choose: 'Mekânı seç',
     alt: 'Fener taşıyan iki arkadaşın karşısında, ağaçların arasında kabuk derili Koncolos beliriyor.',
     variant: 'Ayazlı’ya bakan karlı yolda bir gezgin fenerini ağaçların arasına tutuyor.',
+    cast: {
+      label: 'Karakterler',
+      title: 'Ormandan biri',
+      intro: 'Kabuk derili, başı hep bir yana eğik, kolları dizlerinin altına sarkan bir varlık. Ve onu ilk gören gezgin.',
+      lead: ['Ölçek', 'Kamburuna rağmen bir insandan neredeyse bir metre uzun.', 'Karlı orman yolunda fenerli bir genç adam yanında dikilen uzun, kabuk derili Koncolos’a bakıyor.'],
+      items: [
+        ['koncolos', 'Koncolos', 'Kabuğunun çatlaklarından kuru çam iğneleri çıkıyor. Yüzü yok, yalnızca iki göz çukuru var.', 'Kabuk derili, gözsüz Koncolos’un yakın çekimi. Uzun parmaklarını yüzüne doğru kaldırmış.'],
+        ['arda', 'Arda', 'Oyuncu karakterlerinden biri. Karanlıkta elinde bir fenerden başka bir şey yok.', 'Kıvırcık saçlı, bıyıklı, deri ceketli Arda fenerini tutarak omzunun üstünden geriye bakıyor.'],
+        ['ates', 'Ateş', 'Alevlerin çevresi güvenli. Koncolos ateşe yaklaşamıyor, ışığın ötesinden izliyor.', 'Arda köy meydanında bir varilde yanan ateşte ellerini ısıtıyor. Arkada Koncolos onu izliyor.'],
+      ],
+    },
     scenes: [
       ['Yol', 'Arabanın farları söndü. Bekçi kulübesine çıkan patikada, ayak seslerinize bir çift daha karışıyor.', 'Ormanda ağaçların arasında kıvrılan toprak yol'],
       ['Köy', 'Ayazlı’nın evlerini ararken meydandaki ateşi gözden kaybetmeyin. Koncolos alevlere yaklaşamıyor.', 'Sisli köy meydanında bir ahır ve taş evler'],
@@ -58,6 +69,17 @@ export const KONCOLOS = {
     choose: 'Choose a location',
     alt: 'Two friends with flashlights face the bark-skinned Koncolos among the trees.',
     variant: 'A traveller shines a flashlight into the trees on a snowy road overlooking Ayazlı.',
+    cast: {
+      label: 'Characters',
+      title: 'Something from the forest',
+      intro: 'Bark-skinned, head always tilted to one side, arms hanging below its knees. And the traveller who sees it first.',
+      lead: ['Scale', 'Even hunched over, it stands almost a metre taller than a man.', 'A young man with a flashlight on a snowy forest road looks up at the tall, bark-skinned Koncolos standing beside him.'],
+      items: [
+        ['koncolos', 'Koncolos', 'Dry pine needles push out through the cracks in its bark. It has no face, only two hollow sockets.', 'A close-up of the eyeless, bark-skinned Koncolos raising its long fingers towards its face.'],
+        ['arda', 'Arda', 'One of the playable characters. In the dark, all he has is a flashlight.', 'Arda, with curly hair, a moustache and a leather jacket, holds his flashlight and looks back over his shoulder.'],
+        ['ates', 'The Fire', 'You’re safe near the flames. Koncolos can’t come close to the fire, so it watches from beyond the light.', 'Arda warms his hands over a fire burning in a barrel in the village square while Koncolos watches from behind.'],
+      ],
+    },
     scenes: [
       ['The Road', 'The headlights go out. On the trail to the ranger’s cabin, another set of footsteps joins yours.', 'A dirt road through the pines'],
       ['The Village', 'Keep the fire in the square in sight while you search the houses of Ayazlı. Koncolos stays clear of the flames.', 'A barn and stone houses in the misty village square'],

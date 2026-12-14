@@ -1,0 +1,22 @@
+Use your BUILT-IN IMAGE GENERATION TOOL (image_gen). Generate exactly THREE separate images, one tool call each, and save them in the current folder as:
+out/02-koncolos-yakin.png
+out/03-arda.png
+out/04-ates.png
+(create out/ if needed). Do not write code, do not draw them yourself, do not edit any other file.
+
+Reference images attached:
+- koncolos-konsept.png and koncolos-tripo.png: the creature KONCOLOS. Match its design exactly: bark-skinned, skeletal, ribbed chest, head tilted heavily to one side, smooth eyeless skull with recessed dark sockets and a faint seam where a mouth would be, small tufts of dry pine needles growing out of the bark, arms hanging below the knees, very long spidery fingers, slightly hunched, about 2.8 metres tall. NO horns, NO antlers, NO suit, NO tentacles, NO glowing eyes.
+- arda-konsept.png and arda-tripo.png: the player character ARDA. Match him exactly: young Turkish man in his twenties, short dark curly hair, thin moustache and light stubble, black leather bomber jacket, plain white t-shirt, thin silver chain necklace, dark slim jeans, black leather boots.
+- encounter-hd.png, varlik.png, koy.png: the mood, lighting and world of the game KONCOLOS, an original Turkish folklore co-op horror game set on a winter night in the eastern Black Sea mountains of Turkey (misty pine forest, wooden and stone village houses, muddy snow-dusted roads, wooden power poles).
+
+Shared style for all three: widescreen 16:9, photorealistic, like a 35mm film still from a premium survival horror game, realistic chiaroscuro, cold desaturated steel-blue palette with small warm accents, near-black vignette, quiet dread, no gore.
+Shared rules for all three: absolutely NO text, letters, typography, logo, watermark, border, frame, UI, weapons, blood. No extra people unless stated.
+
+IMAGE 1 — out/02-koncolos-yakin.png
+Close-up portrait of KONCOLOS from the chest up, filling the right two thirds of the frame, against a dark misty pine forest. Its eyeless skull is tilted almost horizontal, leaning slightly towards the camera, as if curious. One long spidery hand is raised near its face, fingers half curled. A narrow warm flashlight beam from off-frame bottom left grazes the bark texture of the skull, the deep fissures of the ribbed chest and the pine-needle tufts; a cold pale-blue moonlight rim-lights the edge of the skull and shoulders from behind. Fine snow flakes in the air catch the light. Very sharp detail on the bark, shallow depth of field, background soft and almost black. Left third of the frame mostly dark negative space.
+
+IMAGE 2 — out/03-arda.png
+Medium shot of ARDA from the waist up, three-quarter view, standing on a snow-dusted village road at night. He holds a small flashlight in his right hand, pointing it down, and looks back over his shoulder with a tense, alert expression, as if someone just called his name. His breath is visible as vapour; snowflakes on the leather jacket and in his curly hair. Warm flashlight spill lights his face from below, cold moonlight rim-lights his hair and shoulders. Behind him, out of focus, a few old wooden and stone Black Sea village houses with one warm amber window, a leaning wooden power pole, and between dark pine trunks deep in the fog a barely visible tall thin silhouette with a tilted head (Koncolos), so faint that it is only noticed on a second look. Arda placed on the left half, background depth on the right.
+
+IMAGE 3 — out/04-ates.png
+Wide shot in the misty square of a remote Black Sea mountain village at night. In the centre foreground, ARDA sits on a low stone wall next to a small burning fire in an old rusty metal barrel, warming his hands, the fire light making a warm orange circle on the muddy snowy ground around him. Just beyond the edge of the firelight, at the right side of the frame, on the dark border where the orange glow fades into blue fog, KONCOLOS stands still, full body, towering, head tilted, watching Arda but not stepping into the light. Old wooden and stone houses with dark windows and a barn around the square, a leaning wooden power pole with sagging wires, falling snow. Strong contrast between the warm safe circle of firelight and the cold blue darkness. Arda has not noticed it.
