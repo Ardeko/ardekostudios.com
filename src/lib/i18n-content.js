@@ -1,27 +1,34 @@
+import { KONCOLOS } from './koncolos';
 /* ------------------------------------------------------------------
    i18n içerik verisi — TR / EN.
 
-   `i18n.jsx`'ten ayrı: o dosya sadece component/hook export ediyor
+   `LanguageProvider.jsx`'ten ayrı: o dosya sadece component/hook export ediyor
    (react-refresh/fast-refresh bunu ister), içerik burada.
 ------------------------------------------------------------------- */
 
 export const CONTENT = {
   tr: {
+    koncolos: KONCOLOS.tr,
+    nav: {
+      skip: 'İçeriğe atla', menu: 'Ana menü', toggle: 'Menüyü aç veya kapat',
+      home: 'Ana sayfa', games: 'Projeler', engine: 'Deneyim alanı', about: 'Stüdyo', contact: 'İletişim',
+      founder: 'Kurucu', prev: 'Önceki', next: 'Sonraki',
+    },
     hero: {
-      badge: 'Games & Interactive Media',
-      lead: 'WE CRAFT',
-      desc: 'Ardeko Studios olarak, fizik tabanlı mekanikleri ve bağımlılık yaratan minimalist bulmacaları sıra dışı görsellikle harmanlıyoruz.',
-      primary: 'Oyunları Keşfet',
-      secondary: 'Hakkımızda',
+      desc: 'İstanbul merkezli bağımsız bir stüdyoyuz. Mobil, web ve masaüstü için oyunlar ve uygulamalar geliştiriyoruz.',
+      primary: 'Projeleri keşfet',
+      pause: 'Dönen yazıyı durdur', resume: 'Dönen yazıyı oynat',
+      featured: 'Öne çıkanlar',
+      art: 'Tanıtım çizimi',
       stats: [
         { value: '9', label: 'Yayında' },
         { value: '5★', label: 'App Store Puanı' },
         { value: '4,6★', label: 'Google Play Puanı' },
       ],
-      scroll: 'Kaydır',
     },
 
     viewport: {
+      title: 'Deneyim alanı', lead: 'Metroray’da ilk yükünü taşı veya Ardio’nun ses kontrollerini dene.',
       tabs: { game: 'OYUN', app: 'UYGULAMA' },
       hint: 'Sekmeyi değiştir',
       // Metroray Mini (MetrorayMini.jsx). Canvas'a çizilen etiketler
@@ -62,11 +69,11 @@ export const CONTENT = {
     about: {
       eyebrow: 'KİM OLDUĞUMUZ',
       title: 'Hakkımızda',
-      quotePre: '"Mobil oyun yapmak değil, ',
-      quoteHighlight: 'deneyim tasarlamak',
-      quotePost: ' için buradayız."',
-      p1: 'Ardeko Studios, İstanbul merkezli bağımsız bir oyun ve etkileşimli medya stüdyosudur. Mobil, web ve masaüstünde; fizik tabanlı mekanikler, minimalist estetik ve bağımlılık yaratan döngüler üzerine uzmanlaşıyoruz.',
-      p2: 'Küçük ama odaklıyız. Her projede "bu gerçekten gerekli mi?" sorusunu soruyoruz ve cevap hayır ise çıkarıyoruz. Geri kalan her şeyi mükemmelleştiriyoruz.',
+      quotePre: '“En sevdiğimiz an, ',
+      quoteHighlight: 'arkadaşına dönüp',
+      quotePost: ' ‘Sen de gördün mü?’ dediğin an.”',
+      p1: 'Ardeko Studios, 2023’te İstanbul’da kurulan bağımsız bir oyun ve yazılım stüdyosu. İlk oyunlarımızdan Legend of Rey’i itch.io’da yayımladık. Switch Master ile mobil mağazalara adım attık.',
+      p2: 'Bugün Decoy’da arkadaşlarınla blöf yapabilir, Ardio’da aynı odaya bağlanabilirsin. Yeni oyunumuz Koncolos’ta ise seni Karadeniz’in sisli ormanlarına götürüyoruz.',
       values: [
         { key: 'speed', icon: '⚡', title: 'Hız & Yalınlık', desc: 'Her mekanik sezgisel, her piksel kasıtlı. Gürültüyü çıkar, özü bırak.' },
         { key: 'player', icon: '🎮', title: 'Oyuncu Odaklı', desc: 'Her kararı gerçek oyuncularla test ederiz. Eğlence asla pazarlamaya kurban edilmez.' },
@@ -78,7 +85,8 @@ export const CONTENT = {
       localTime: 'Yerel saat',
       cityAlt: 'Gece İstanbul siluetinin piksel sanat çizimi: Galata Kulesi, Sultanahmet Camii, Ayasofya ve Boğaz Köprüsü, önde vapurlar.',
       journey: 'Yolculuğumuz',
-      journeyLead: '2023\'ten bugüne yayınlanan oyunlar, uygulamalar, kurumsal işler ve AR-GE projeleri. Listeyi süz, detay için bir karta dokun.',
+      journeyLead: 'İlk denemelerimizden bugünkü projelerimize kadar stüdyonun hikâyesi.',
+      journeyMore: 'Daha eski projeler',
       journeyStatProjects: 'kilometre taşı',
       journeyStatYears: 'yıl',
       journeyStatShipped: 'yayında',
@@ -101,7 +109,7 @@ export const CONTENT = {
         rnd: 'AR-GE',
       },
       journeyLinks: {
-        github: 'Kaynak kodu',
+        github: 'Kaynak kodu', promo: 'Tanıtım',
         live: 'Canlı',
         appStore: 'App Store',
         googlePlay: 'Google Play',
@@ -131,7 +139,7 @@ export const CONTENT = {
           desc: 'Eğlenceli bir kelime tahmin oyunu.',
         },
         legendOfRey: {
-          title: 'REY - Rey Efsanesi: Yankılar',
+          title: 'Legend of Rey',
           desc: 'Python tabanlı macera platform oyunu. itch.io\'da yayınlanan ilk oyunumuz.',
         },
         renault: {
@@ -178,27 +186,36 @@ export const CONTENT = {
           title: 'Torpidodan',
           desc: 'İkinci el araba alım-satım simülasyonu. Aracın gerçek değerini asla göremezsin — ekspertize öde, gürültüyü azalt.',
         },
-        growth: {
-          title: 'Büyüme dönemi',
-          desc: 'Ekip genişliyor, vizyon büyüyor. Decoy geliştirme aşamasında, yeni nesil mekanikler test ediliyor.',
-        },
+        kafa: { title: 'Kafa Kafaya', desc: 'İki oyunculu, fizik tabanlı kafa topu oyunu.' },
+        rushville: { title: 'Rushville', desc: 'Mahalleleri yollarla birbirine bağlayıp şehrin trafiğini yönettiğin mobil bulmaca.' },
+        skyline: { title: 'Skyline Swinger', desc: 'Şehirde binaların arasından sarkaç hareketiyle ilerlediğin sonsuz koşu oyunu.' },
+        forza: { title: 'Forza Orbit', desc: 'Halkaların dönüşünü takip et ve doğru anda diğer halkaya sıçra.' },
+        apex: { title: 'Apex Shift', desc: 'Pist editörü, çevrimiçi yarışlar ve takım yönetimiyle tarayıcıda oynanan yarış oyunu.' },
+        erafront: { title: 'Erafront', desc: 'Beş çağ boyunca üssünü savunduğun Windows strateji oyunu.' },
+        metroray: { title: 'Metroray', desc: 'Vagonları bağla ve engebeli arazide yükünü kaybetmeden istasyona ulaş.' },
+        mobileKit: { title: 'Ardeko Mobile Kit', desc: 'Mobil oyunlarımızın iOS ve Android sürümlerini hazırlamak için ortak derleme araçları.' },
+        boya: { title: 'Boya Ligi', desc: 'Canlı yayın izleyicilerinin renk takımlarına katıldığı bir arena prototipi.' },
+        beglobal: { title: 'Be Global Packaging', desc: 'Ambalaj seçeneklerini malzeme ve biçime göre sunan yedi dilli ürün kataloğu.' },
+        koncolos: { title: 'Koncolos', desc: 'Türk mitolojisinden beslenen psikolojik korku oyunumuzda 2–6 arkadaş Ayazlı Vadisi’ni birlikte geçiyor.' },
       },
     },
 
     games: {
-      eyebrow: 'Neler Yapıyoruz?',
+      eyebrow: 'Oyunlar ve uygulamalar',
+      filter: 'Platforma göre filtrele', superShot: 'SÜPER ŞUT HAZIR!',
+      platforms: { all: 'Tümü', mobile: 'Mobil', web: 'Web', desktop: 'Masaüstü' },
       title: 'PROJELERİMİZ',
       statusLive: '● Yayında',
       statusSoon: 'Çok Yakında',
       hintBrowser: 'Tarayıcıda aç ya da masaüstüne kur',
-      hintOneClick: 'Tek tıkla bağlan, kurulum gerekmez',
+      hintOneClick: 'Kurulum gerekmez',
       comingToStores: 'Mağazalarda çok yakında',
       reviewsSuffix: 'değerlendirme',
       secret: {
-        codename: 'Project Codename: ERAFRONT',
-        title: 'YENİ PROJE',
-        desc: 'Sınırları zorlayan yeni nesil bir deneyim için AR-GE süreçlerimiz devam ediyor. Çok yakında burada listelenecek — takipte kal.',
-        soon: 'Yakında...',
+        codename: 'WINDOWS · STRATEJİ',
+        title: 'ERAFRONT',
+        desc: 'Taş Devri’nden geleceğe uzanan beş çağ boyunca üssünü savun. Yeni birimlerle ordunu güçlendir ve bir sonraki çağa ne zaman geçeceğine karar ver.',
+        soon: 'Geliştiriliyor',
         folderLabel: 'Gizli proje dosyası — aç/kapat',
       },
       items: {
@@ -208,7 +225,7 @@ export const CONTENT = {
         },
         ardio: {
           subtitle: 'Arkadaşlarınla aynı frekansta buluş',
-          desc: 'Hesap gerektirmeyen, düşük gecikmeli sesli sohbet. Odanı saniyeler içinde kur ve linki paylaş; Opus 48/64/128 kbps ses, RNNoise ve DeepFilterNet3 gürültü engelleme, otomatik ses dengesi, kamera, ekran paylaşımı ve şifreli odalar hazır gelir. Ses ve görüntü şifreli bağlantıyla, mümkün olduğunda doğrudan katılımcılar arasında iletilir; mesajlar saklanmaz.',
+          desc: 'Hesap açmadan bir oda kur. Bağlantıyı paylaş, sesli konuş veya ekranını göster. Ses ve görüntü şifreli bağlantıyla, mümkün olduğunda doğrudan katılımcılar arasında iletilir. Mesajlar saklanmaz.',
           linkPrimary: 'SOHBETE BAŞLA',
           linkSecondary: 'WINDOWS için indir',
           linkSecondaryNote: 'WINDOWS 10/11 · 64-BIT · Kurulum dosyası',
@@ -218,11 +235,11 @@ export const CONTENT = {
           linkPrimary: 'OYNA',
         },
         apex: {
-          desc: 'Sınırları zorlayan, yüksek tempoya ve anlık kararlara dayanan yeni nesil arcade deneyimi.',
+          desc: 'Kendi pistini çiz, en iyi turunu geçmeye çalış veya oda koduyla arkadaşlarını yarışa çağır. Menajer modunda takımın kararlarını sen ver.',
           linkPrimary: 'OYNA',
         },
         lore: {
-          title: 'REY - Rey Efsanesi: Yankılar',
+          title: 'Legend of Rey',
           subtitle: 'Her yankı, unutulmuş bir gerçeği fısıldar.',
           desc: 'Yıkık sütunların arasında hâlâ yankılanan bir geçmişin izini sür. Elde işlenmiş piksel bir dünyada keşif, dövüş ve hikâyeyi birleştiren karanlık fantezi macerası.',
         },
@@ -230,8 +247,8 @@ export const CONTENT = {
           // Ortak rozet "Çok Yakında"; bu projenin tarihi belirsiz, o yüzden
           // bir tık geri çekildi. EN tarafında karşılığı zaten "Coming Soon",
           // yani orada "çok" vurgusu hiç yoktu — override gerekmiyor.
-          statusLabel: 'Yakında',
-          soonNote: 'Mağazalarda yakında',
+          statusLabel: 'Geliştiriliyor',
+          soonNote: 'iOS ve Android',
           desc: 'İki oyuncunun kıyasıya çarpıştığı, fizik tabanlı hızlı bir kafa topu oyunu. Kupalar, yetenek kartları ve çevrimiçi sıralamayla rekabetçi mobil deneyim.',
         },
         rushville: {
@@ -242,7 +259,7 @@ export const CONTENT = {
         },
         decoy: {
           subtitle: 'Gücünü gizle, düşmanını yanılt',
-          desc: 'Yedi ulus, tek harita. Bir bölgenin yayınladığı güç ile gerçek gücü aynı şey değildir. Kazanmak için düşmanını kuşatman ve yalanı doğru anda yakalaman gerekir — gerçek zamanlı alan hakimiyeti stratejisi.',
+          desc: 'Çevrimiçi bir strateji oyununda yedi ulus aynı haritayı paylaşıyor. Rakibin görünen gücüne ne kadar güvenirsin? Blöfü çöz, kuşatmayı tamamla.',
           linkPrimary: 'OYNA',
         },
         torpidodan: {
@@ -278,18 +295,18 @@ export const CONTENT = {
     contact: {
       eyebrow: 'Ulaşın',
       title: 'İLETİŞİM',
-      lead: 'İş birliği fırsatları, basın sorguları veya sadece merhaba demek için — her türlü mesajı bekliyoruz.',
+      lead: 'Bir oyunla ilgili geri bildirimini, basın sorularını veya iş birliği fikrini bize yaz.',
       cards: [
         { kind: 'email', icon: '✉️', label: 'E-posta', value: 'info@ardekostudios.com', href: 'mailto:info@ardekostudios.com' },
         { kind: 'instagram', icon: '📸', label: 'INSTAGRAM', value: '@ardekostudios', href: 'https://www.instagram.com/ardekostudios/' },
         { kind: 'location', icon: '📍', label: 'Konum', value: 'İstanbul, Türkiye' },
       ],
-      responseNote: 'Genellikle 24 saat içinde yanıt veriyoruz',
+      responseNote: 'Türkçe ve İngilizce yazabilirsiniz',
       form: {
         nameLabel: 'Adınız',
-        namePlaceholder: 'Arda GÜNER',
+        namePlaceholder: 'Adınız ve soyadınız',
         emailLabel: 'E-posta',
-        emailPlaceholder: 'info@ardekostudios.com',
+        emailPlaceholder: 'ad@ornek.com',
         messageLabel: 'Mesajınız',
         messagePlaceholder: 'Merhaba, sizinle iletişime geçmek istiyorum...',
         send: 'Gönder →',
@@ -308,7 +325,7 @@ export const CONTENT = {
     },
 
     footer: {
-      desc: 'İstanbul merkezli bağımsız oyun ve etkileşimli medya stüdyosu. Minimalist mekanikler, maksimum eğlence.',
+      desc: '2023’ten beri İstanbul’da oyunlar ve yazılım geliştiriyoruz. Mobilde, tarayıcıda ve masaüstünde.',
       social: 'Sosyal',
       legal: 'Hukuki',
       privacy: 'Gizlilik Politikası',
@@ -318,21 +335,27 @@ export const CONTENT = {
   },
 
   en: {
+    koncolos: KONCOLOS.en,
+    nav: {
+      skip: 'Skip to content', menu: 'Main navigation', toggle: 'Toggle navigation',
+      home: 'Home', games: 'Projects', engine: 'Playground', about: 'Studio', contact: 'Contact',
+      founder: 'Founder', prev: 'Previous', next: 'Next',
+    },
     hero: {
-      badge: 'Games & Interactive Media',
-      lead: 'WE CRAFT',
-      desc: 'At Ardeko Studios, we blend physics-based mechanics and addictive minimalist puzzles with visuals that stand out.',
-      primary: 'Explore Games',
-      secondary: 'About Us',
+      desc: 'We’re an independent studio in Istanbul building games and apps for mobile, web and desktop.',
+      primary: 'Explore projects',
+      pause: 'Pause rotating text', resume: 'Resume rotating text',
+      featured: 'Featured',
+      art: 'Promotional art',
       stats: [
         { value: '9', label: 'Live' },
         { value: '5★', label: 'App Store Rating' },
         { value: '4.6★', label: 'Google Play Rating' },
       ],
-      scroll: 'Scroll',
     },
 
     viewport: {
+      title: 'Playground', lead: 'Haul your first load in Metroray or try the voice controls in Ardio.',
       tabs: { game: 'GAME', app: 'APP' },
       hint: 'Switch tab',
       game: {
@@ -370,11 +393,11 @@ export const CONTENT = {
     about: {
       eyebrow: 'WHO WE ARE',
       title: 'About Us',
-      quotePre: '"We\'re not here to make mobile games, we\'re here to ',
-      quoteHighlight: 'design experiences',
-      quotePost: '."',
-      p1: 'Ardeko Studios is an independent games and interactive media studio based in Istanbul. Across mobile, web and desktop we specialize in physics-based mechanics, minimalist aesthetics, and addictive loops.',
-      p2: 'We\'re small but focused. On every project we ask "is this actually necessary?" — if the answer is no, it goes. We polish everything that\'s left.',
+      quotePre: '“Our favourite moment is when you ',
+      quoteHighlight: 'turn to a friend',
+      quotePost: ' and ask, ‘Did you see that too?’”',
+      p1: 'Ardeko Studios is an independent game and software studio founded in Istanbul in 2023. We released one of our first games, Legend of Rey, on itch.io. Switch Master took us to the mobile stores.',
+      p2: 'Today you can bluff your friends in Decoy and catch up in an Ardio room. Our next game, Koncolos, takes you into the misty forests of the Black Sea coast.',
       values: [
         { key: 'speed', icon: '⚡', title: 'Speed & Simplicity', desc: 'Every mechanic intuitive, every pixel deliberate. Cut the noise, keep the core.' },
         { key: 'player', icon: '🎮', title: 'Player First', desc: 'We test every decision with real players. Fun is never sacrificed for marketing.' },
@@ -386,7 +409,8 @@ export const CONTENT = {
       localTime: 'Local time',
       cityAlt: 'Pixel art of the Istanbul skyline at night: Galata Tower, the Blue Mosque, Hagia Sophia and the Bosphorus Bridge, with ferries in front.',
       journey: 'Our Journey',
-      journeyLead: 'Games, apps, client work and R&D shipped from 2023 to today. Filter the list, tap a card for the details.',
+      journeyLead: 'The story of the studio, from our first experiments to our latest work.',
+      journeyMore: 'Earlier projects',
       journeyStatProjects: 'milestones',
       journeyStatYears: 'years',
       journeyStatShipped: 'shipped',
@@ -409,7 +433,7 @@ export const CONTENT = {
         rnd: 'R&D',
       },
       journeyLinks: {
-        github: 'Source',
+        github: 'Source', promo: 'Overview', 'Görüntü İşleme': 'Computer Vision', Kurumsal: 'Enterprise', Mobil: 'Mobile',
         live: 'Live',
         appStore: 'App Store',
         googlePlay: 'Google Play',
@@ -439,7 +463,7 @@ export const CONTENT = {
           desc: 'A fun word guessing game.',
         },
         legendOfRey: {
-          title: 'LORE - Legend of Rey: Echoes',
+          title: 'Legend of Rey',
           desc: 'A Python-based adventure platformer. Our first game shipped on itch.io.',
         },
         renault: {
@@ -486,27 +510,36 @@ export const CONTENT = {
           title: 'Torpidodan',
           desc: 'A used-car trading simulation. You never see a car\'s true value — pay for an inspection to cut the noise.',
         },
-        growth: {
-          title: 'Growth phase',
-          desc: 'The team is expanding, the vision is growing. Decoy is in development, next-gen mechanics in testing.',
-        },
+        kafa: { title: 'Kafa Kafaya', desc: 'A two-player football game built around physics and headers.' },
+        rushville: { title: 'Rushville', desc: 'A mobile puzzle about building roads between neighbourhoods and keeping traffic moving.' },
+        skyline: { title: 'Skyline Swinger', desc: 'An endless runner that puts you in the swing of a pendulum above the city.' },
+        forza: { title: 'Forza Orbit', desc: 'Follow each ring’s rotation and time your jump to the next one.' },
+        apex: { title: 'Apex Shift', desc: 'A browser racing game with a track editor, online races and team management.' },
+        erafront: { title: 'Erafront', desc: 'A strategy game for Windows where you defend your base across five ages.' },
+        metroray: { title: 'Metroray', desc: 'Couple the wagons and cross uneven terrain without losing your cargo.' },
+        mobileKit: { title: 'Ardeko Mobile Kit', desc: 'Shared tools for building the iOS and Android versions of our games.' },
+        boya: { title: 'Boya Ligi', desc: 'An arena prototype where livestream viewers join teams by colour.' },
+        beglobal: { title: 'Be Global Packaging', desc: 'A seven-language packaging catalogue organised by material and format.' },
+        koncolos: { title: 'Koncolos', desc: 'A co-op psychological horror game rooted in Turkish mythology. Two to six friends cross Ayazlı Valley together.' },
       },
     },
 
     games: {
-      eyebrow: 'What We Do',
+      eyebrow: 'Games and applications',
+      filter: 'Filter by platform', superShot: 'SUPER SHOT READY!',
+      platforms: { all: 'All', mobile: 'Mobile', web: 'Web', desktop: 'Desktop' },
       title: 'OUR PROJECTS',
       statusLive: '● Live',
       statusSoon: 'Coming Soon',
       hintBrowser: 'Open in browser or install on desktop',
-      hintOneClick: 'One-click connect, no install needed',
+      hintOneClick: 'No installation required',
       comingToStores: 'Coming soon to app stores',
       reviewsSuffix: 'reviews',
       secret: {
-        codename: 'Project Codename: ERAFRONT',
-        title: 'NEW PROJECT',
-        desc: 'We\'re deep in R&D on a boundary-pushing, next-gen experience. It\'ll be listed here soon — stay tuned.',
-        soon: 'Coming soon...',
+        codename: 'WINDOWS · STRATEGY',
+        title: 'ERAFRONT',
+        desc: 'Defend your base across five ages, from the Stone Age to the future. Recruit new units and choose when to advance.',
+        soon: 'In development',
         folderLabel: 'Classified project folder — open/close',
       },
       items: {
@@ -516,7 +549,7 @@ export const CONTENT = {
         },
         ardio: {
           subtitle: 'Meet your friends on the same frequency',
-          desc: 'No-account, low-latency voice chat. Spin up a room in seconds and share the link — Opus audio at 48/64/128 kbps, RNNoise and DeepFilterNet3 noise suppression, auto level balancing, camera, screen sharing and encrypted rooms come built in. Audio and video travel over encrypted connections, directly between participants whenever possible; messages are not stored.',
+          desc: 'Start a room without an account. Share the link, talk or show your screen. Audio and video travel over encrypted connections, directly between participants when possible. Messages are never stored.',
           linkPrimary: 'START CHATTING',
           linkSecondary: 'Download for Windows',
           linkSecondaryNote: 'Windows 10/11 · 64-bit · Installer',
@@ -526,15 +559,17 @@ export const CONTENT = {
           linkPrimary: 'PLAY',
         },
         apex: {
-          desc: 'A next-gen arcade experience built on pushing limits, high tempo, and split-second decisions.',
+          desc: 'Draw a track, beat your best lap or invite friends with a room code. Switch to manager mode to make the calls for your team.',
           linkPrimary: 'PLAY',
         },
         lore: {
-          title: 'LORE - Legend of Rey: Echoes',
+          title: 'Legend of Rey',
           subtitle: 'Every echo whispers a forgotten truth.',
           desc: 'Follow the echoes of a past that still lingers among the broken pillars. A dark fantasy adventure weaving exploration, combat and story through a handcrafted pixel world.',
         },
         kafa: {
+          statusLabel: 'In development',
+          soonNote: 'iOS and Android',
           desc: 'A fast, physics-based head-to-head ball game where two players collide head-on. A competitive mobile experience with trophies, skill cards, and online ranking.',
         },
         rushville: {
@@ -545,7 +580,7 @@ export const CONTENT = {
         },
         decoy: {
           subtitle: 'Hide your strength, mislead your enemy',
-          desc: 'Seven nations, one map. What a region broadcasts is never what it actually holds. To win you have to surround your enemy and call the bluff at exactly the right moment — real-time area control strategy.',
+          desc: 'Seven nations share one map in this online strategy game. Can you trust the strength your rival broadcasts? Read the bluff and close the encirclement.',
           linkPrimary: 'PLAY',
         },
         torpidodan: {
@@ -578,18 +613,18 @@ export const CONTENT = {
     contact: {
       eyebrow: 'Reach Out',
       title: 'CONTACT',
-      lead: 'For collaboration opportunities, press inquiries, or just to say hello — we\'re open to any kind of message.',
+      lead: 'Get in touch with feedback on a game, a press enquiry or an idea for working together.',
       cards: [
         { kind: 'email', icon: '✉️', label: 'Email', value: 'info@ardekostudios.com', href: 'mailto:info@ardekostudios.com' },
         { kind: 'instagram', icon: '📸', label: 'INSTAGRAM', value: '@ardekostudios', href: 'https://www.instagram.com/ardekostudios/' },
         { kind: 'location', icon: '📍', label: 'Location', value: 'Istanbul, Turkey' },
       ],
-      responseNote: 'We usually reply within 24 hours',
+      responseNote: 'We welcome messages in Turkish and English',
       form: {
         nameLabel: 'Your name',
-        namePlaceholder: 'Arda GÜNER',
+        namePlaceholder: 'Your full name',
         emailLabel: 'Email',
-        emailPlaceholder: 'info@ardekostudios.com',
+        emailPlaceholder: 'name@example.com',
         messageLabel: 'Your message',
         messagePlaceholder: 'Hi, I\'d like to get in touch...',
         send: 'Send →',
@@ -608,7 +643,7 @@ export const CONTENT = {
     },
 
     footer: {
-      desc: 'Independent games and interactive media studio based in Istanbul. Minimalist mechanics, maximum fun.',
+      desc: 'Building games and software in Istanbul since 2023. On mobile, in the browser and on desktop.',
       social: 'Social',
       legal: 'Legal',
       privacy: 'Privacy Policy',

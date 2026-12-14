@@ -1,20 +1,9 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CONTENT, LANGS } from './i18n-content';
 
-/* ------------------------------------------------------------------
-   i18n — dil context'i.
-
-   İçerik verisi `i18n-content.js`'te (bu dosya sadece component/hook
-   export etsin diye ayrıldı, react-refresh bunu ister). Bileşenler
-   `useLang()` ile `{ lang, setLang, t }` alır, `t` o an aktif dilin
-   içerik ağacıdır. Nav etiketleri (GAMES/ABOUT/CONTACT), kurucu adı,
-   "FOUNDER", "Made with ♥ in Istanbul" gibi zaten İngilizce/marka olan
-   şeyler bilerek CONTENT dışında, bileşenin kendi içinde sabit kalıyor.
-------------------------------------------------------------------- */
+import { LanguageContext } from './i18n';
 
 const STORAGE_KEY = 'ardeko-lang';
-
-const LanguageContext = createContext(null);
 
 function detectInitialLang() {
   if (typeof window === 'undefined') return 'tr';
@@ -37,6 +26,16 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    const detail = window.location.pathname.startsWith('/koncolos');
+    const title = document.querySelector('meta[property="og:title"]');
+    const description = document.querySelector('meta[name="description"]');
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (title) document.title = lang === 'tr' ? title.content : detail
+      ? 'Koncolos — Co-op Psychological Horror | Ardeko Studios'
+      : 'Ardeko Studios — Independent Game and Software Studio';
+    if (description && ogDescription) description.content = lang === 'tr'
+      ? ogDescription.content
+      : detail ? CONTENT.en.koncolos.description : CONTENT.en.hero.desc;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
@@ -47,10 +46,4 @@ export function LanguageProvider({ children }) {
   const value = useMemo(() => ({ lang, setLang, t: CONTENT[lang] }), [lang]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
-}
-
-export function useLang() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error('useLang, LanguageProvider içinde kullanılmalı');
-  return ctx;
 }

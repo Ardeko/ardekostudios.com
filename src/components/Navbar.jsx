@@ -1,21 +1,38 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLenis } from 'lenis/react';
+import { House, Layers3, Gamepad2, Users, Mail, Moon, ArrowUpRight } from 'lucide-react';
+import { useLang } from '../lib/i18n';
 import LanguageSwitch from './LanguageSwitch';
 
-const NAV_ITEMS = ['GAMES', 'ABOUT', 'CONTACT'];
+const NAV_ITEMS = ['home', 'koncolos', 'games', 'engine', 'about', 'contact'];
+const ICONS = { home: House, koncolos: Moon, games: Layers3, engine: Gamepad2, about: Users, contact: Mail };
+const destination = item => item === 'koncolos' ? '/koncolos/' : '#' + item;
 
 export default function Navbar() {
+  const { t } = useLang();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [activeSection, setActiveSection] = useState('home');
   const lenis = useLenis();
 
   // Mobil menü açıkken arkadaki sayfa kaymasın (Lenis + native, ikisi de).
   useEffect(() => {
     if (!isOpen) return undefined;
+    const close = () => setIsOpen(false);
+    const keys = (e) => {
+      if (e.key === 'Escape') { close(); document.getElementById('menu-toggle')?.focus(); }
+    };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    desktop.addEventListener('change', close);
+    window.addEventListener('keydown', keys);
+    const main = document.getElementById('main');
+    main.inert = true;
     lenis?.stop();
     document.body.style.overflow = 'hidden';
     return () => {
+      desktop.removeEventListener('change', close);
+      window.removeEventListener('keydown', keys);
+      main.inert = false;
       lenis?.start();
       document.body.style.overflow = '';
     };
@@ -23,16 +40,17 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = NAV_ITEMS.map(item => item.toLowerCase());
+      const sections = NAV_ITEMS.filter(item => item !== 'koncolos');
       for (const section of [...sections].reverse()) {
         const el = document.getElementById(section);
-        if (el && window.scrollY >= el.offsetTop - 200) {
+        if (el && el.getBoundingClientRect().top <= 190) {
           setActiveSection(section);
           return;
         }
       }
-      setActiveSection('');
+      setActiveSection('home');
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -44,8 +62,8 @@ export default function Navbar() {
         initial={{ x: -200, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        aria-label="Ana menü"
-        className="hidden lg:flex fixed top-0 left-0 h-screen w-64 bg-[#05070F]/80 backdrop-blur-2xl border-r border-white/5 flex-col justify-between items-center py-12 px-8 z-50"
+        aria-label={t.nav.menu}
+        className="hidden lg:flex fixed top-0 left-0 studio-rail h-screen w-56 bg-[#05070F]/80 backdrop-blur-2xl border-r border-white/5 flex-col justify-between items-center py-9 px-5 z-50"
       >
         {/* Sıvı cam kenar: sağ kenarda ışığın vurduğu ince bir şerit +
             logonun arkasından sızan indigo. Sidebar zaten blur'lu, sabit
@@ -62,15 +80,15 @@ export default function Navbar() {
         />
         <div className="relative w-full flex flex-col items-center gap-4">
           <motion.a
-            href="#"
+            href="#home"
             whileHover={{ scale: 1.05 }}
             data-cursor="ring"
-            className="w-28 h-28 flex items-center justify-center"
+            className="w-24 h-24 flex items-center justify-center"
           >
             <img
               src="/ardeko.png"
               alt="Ardeko Studios"
-              className="w-full h-full object-contain drop-shadow-[0_0_25px_rgba(99,102,241,0.3)]"
+              width={512} height={512} className="w-full h-full object-contain drop-shadow-[0_0_25px_rgba(99,102,241,0.3)]"
             />
           </motion.a>
           {/* Vaktiyle <h1>'di. Sayfada iki <h1> oluyordu (diğeri Hero'nun
@@ -78,7 +96,7 @@ export default function Navbar() {
               başlığı nav logosuyla yarışıyordu. Logotip bir başlık değil. */}
           <div className="text-center mt-1">
             <p className="text-sm font-black tracking-label-wide text-white">ARDEKO</p>
-            <p className="text-[9px] font-medium tracking-label-x text-gray-500 mt-1">STUDIOS</p>
+            <p className="text-[9px] font-medium tracking-label-x uppercase text-slate-400 mt-1">STUDIOS</p>
           </div>
 
           <LanguageSwitch className="mt-2" />
@@ -91,11 +109,12 @@ export default function Navbar() {
             sekmeleri. */}
         <div className="relative flex flex-col gap-2 w-full">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.toLowerCase();
+            const Icon = ICONS[item];
+            const isActive = activeSection === item;
             return (
               <motion.a
                 key={item}
-                href={`#${item.toLowerCase()}`}
+                href={destination(item)}
                 whileTap={{ scale: 0.97 }}
                 data-cursor="ring"
                 aria-current={isActive ? 'location' : undefined}
@@ -111,25 +130,26 @@ export default function Navbar() {
                   </motion.span>
                 )}
 
+                <Icon size={17} aria-hidden="true" className={isActive ? "relative text-indigo-300" : "text-slate-400 group-hover:text-indigo-300"} />
                 <span
-                  className={`relative z-10 text-[11px] font-black tracking-label-wide transition-colors duration-300 ${
-                    isActive ? 'text-white' : 'text-gray-500 group-hover:text-gray-200'
+                  className={`relative z-10 text-[10px] uppercase font-extrabold tracking-[.14em] transition-colors duration-300 ${
+                    isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'
                   }`}
                 >
-                  {item}
+                  {item === 'koncolos' ? 'Koncolos' : t.nav[item]}
                 </span>
 
-                <span
+                {item === 'koncolos' ? <ArrowUpRight className="ml-auto text-indigo-300" size={15} /> : <span
                   className={`relative z-10 ml-auto h-1 w-1 rounded-full bg-indigo-400 transition-opacity duration-300 ${
                     isActive ? 'opacity-100 shadow-[0_0_8px_rgba(129,140,248,0.9)]' : 'opacity-0'
                   }`}
-                />
+                />}
               </motion.a>
             );
           })}
         </div>
 
-        {/* BOTTOM AREA (FOUNDER & SOCIALS) */}
+        {/* FOUNDER & SOCIALS */}
         <div className="relative w-full flex flex-col items-center gap-4">
           
           {/* Kişisel Web Sitesi Linki (Modern & Minimal Yerleşim) */}
@@ -142,8 +162,8 @@ export default function Navbar() {
             data-cursor="ring"
             className="group flex flex-col items-center gap-0.5 cursor-pointer select-none"
           >
-            <span className="text-[8px] font-bold tracking-label-x text-gray-500 group-hover:text-indigo-400 transition-colors duration-300">
-              FOUNDER
+            <span className="text-[9px] font-bold tracking-label-x uppercase text-slate-400 group-hover:text-indigo-400 transition-colors duration-300">
+              {t.nav.founder}
             </span>
             <span className="text-[10px] font-black tracking-label text-gray-400 group-hover:text-white transition-colors duration-300">
               ARDA GÜNER
@@ -165,9 +185,7 @@ export default function Navbar() {
               INSTAGRAM
             </motion.a>
           </div>
-          <div lang="en" className="text-[9px] font-medium text-gray-400 tracking-widest uppercase">
-            info@ardekostudios.com
-          </div>
+          <a href="mailto:info@ardekostudios.com" className="text-[11px] font-medium text-gray-400 hover:text-white">info@ardekostudios.com</a>
         </div>
       </motion.nav>
 
@@ -178,20 +196,20 @@ export default function Navbar() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-indigo-400/0 via-indigo-300/35 to-indigo-400/0"
         />
-        <a href="#">
+        <a href="#home">
           <img
             src="/ardeko.png"
             alt="Ardeko Studios"
             width={512}
             height={512}
-            className="h-8 w-auto object-contain"
+            className="h-11 w-auto object-contain"
           />
         </a>
         <div className="flex items-center gap-3">
           <LanguageSwitch />
           <button
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            id="menu-toggle" aria-label={t.nav.toggle} aria-controls={isOpen ? "mobile-links" : undefined}
             aria-expanded={isOpen}
             className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 -mr-2"
           >
@@ -210,28 +228,28 @@ export default function Navbar() {
             animate={{ opacity: 1, clipPath: 'circle(150% at 95% 5%)' }}
             exit={{ opacity: 0, clipPath: 'circle(0% at 95% 5%)' }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            aria-label="Mobil menü"
-            className="fixed inset-0 bg-[#05070F] z-40 flex flex-col justify-center items-center gap-8 lg:hidden"
+            aria-label={t.nav.menu} id="mobile-links"
+            className="fixed inset-0 bg-[#05070F] z-40 flex flex-col justify-center items-center gap-5 overflow-y-auto pt-16 lg:hidden"
           >
             <img
               src="/ardeko.png"
               alt=""
               width={512}
               height={512}
-              className="h-20 w-auto mb-6 opacity-80"
+              className="h-14 w-auto opacity-80"
             />
             
             {NAV_ITEMS.map((item, i) => (
               <motion.a
                 key={item}
-                href={`#${item.toLowerCase()}`}
+                href={destination(item)}
                 onClick={() => setIsOpen(false)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + i * 0.07 }}
-                className="text-2xl font-black tracking-label text-gray-400 hover:text-white transition-colors"
+                className="text-xl uppercase font-black tracking-label text-gray-400 hover:text-white transition-colors"
               >
-                {item}
+                {item === 'koncolos' ? 'Koncolos' : t.nav[item]}
               </motion.a>
             ))}
 
@@ -246,7 +264,7 @@ export default function Navbar() {
               className="flex flex-col items-center gap-0.5 mt-8 group"
               onClick={() => setIsOpen(false)}
             >
-              <span className="text-[9px] font-bold tracking-label-x text-gray-400">FOUNDER</span>
+              <span className="text-[9px] font-bold tracking-label-x text-gray-400">{t.nav.founder}</span>
               <span className="text-sm font-black tracking-label text-gray-400 group-hover:text-indigo-400 transition-colors duration-300">
                 ARDA GÜNER
               </span>

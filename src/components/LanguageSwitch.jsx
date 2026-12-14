@@ -31,7 +31,7 @@ export default function LanguageSwitch({ className = '', showFlag = true }) {
       type="button"
       onClick={handleClick}
       data-cursor="ring"
-      aria-label={lang === 'tr' ? 'Switch language to English' : 'Dili Türkçe olarak değiştir'}
+      data-language-toggle=""
       className={`lg group inline-flex cursor-pointer items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3 ${className}`}
     >
       {/* Neumorphic glass (2026-11-25): ray içe basık bir kuyu (`.well`),
@@ -60,7 +60,7 @@ export default function LanguageSwitch({ className = '', showFlag = true }) {
             lang === 'tr' ? 'text-white' : 'text-gray-500 group-hover:text-gray-300'
           }`}
         >
-          TR
+          TR{' '}
         </span>
         <span
           className={`relative z-10 flex-1 text-center text-[9px] font-black tracking-widest transition-colors duration-300 ${
@@ -88,6 +88,7 @@ export default function LanguageSwitch({ className = '', showFlag = true }) {
           </AnimatePresence>
         </span>
       )}
+      <span className="sr-only">{lang === 'tr' ? 'Switch language to English' : 'Dili Türkçe olarak değiştir'}</span>
     </button>
   );
 }

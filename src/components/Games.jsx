@@ -1,5 +1,8 @@
-import { motion } from 'framer-motion';
+import { PROJECT_LINKS, storeUrl } from '../lib/projects';
+import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import KoncolosFeature from './KoncolosFeature';
+import NumberTicker from './NumberTicker';
 import ArdioScene from './ArdioScene';
 import { SplitWords } from './Reveal';
 import Spotlight from './Spotlight';
@@ -66,12 +69,7 @@ const cardVariants = {
   },
 };
 
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.18, delayChildren: 0.1 },
-  },
-};
+
 
 /* ------------------------------------------------------------------
    Sahneler ekran dışındayken dursun.
@@ -416,6 +414,7 @@ const KK_CSS = `
 `;
 
 function KafaKafayaScene() {
+  const { t } = useLang();
   return (
     <div className="kk">
       <style>{KK_CSS}</style>
@@ -455,7 +454,7 @@ function KafaKafayaScene() {
       <div className="kk-ball" />
 
       <div className="kk-charge">
-        <div className="kk-charge-txt">SÜPER ŞUT HAZIR!</div>
+        <div className="kk-charge-txt">{t.games.superShot}</div>
         <div className="kk-charge-bar">
           <div className="kk-charge-fill" />
           <div className="kk-charge-shine" />
@@ -1577,12 +1576,12 @@ const SURFACE =
 function GameCard({ game }) {
   const [sceneRef, sceneIdle] = useSceneIdle();
   const [replay, setReplay] = useState(0);
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const Scene = game.scene;
 
   if (game.status === 'secret') {
     return (
-      <motion.div ref={sceneRef} variants={cardVariants} className={`h-full ${sceneIdle ? 'gc-idle' : ''}`}>
+      <motion.div ref={sceneRef} variants={cardVariants} initial="hidden" whileInView="show" viewport={{ once: true, margin: "60px" }} className={`h-full ${sceneIdle ? 'gc-idle' : ''}`}>
         <div className="group relative h-full" onPointerEnter={() => setReplay((n) => n + 1)}>
         <div className={`${SURFACE} border border-dashed border-white/10 bg-white/[0.012] group-hover:border-white/20`}>
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
@@ -1627,7 +1626,7 @@ function GameCard({ game }) {
               className="text-[9px] font-black tracking-label-x text-indigo-300/80 uppercase mb-2"
             />
             <h3 className="text-xl font-black text-white mb-4 tracking-wider uppercase">{t.games.secret.title}</h3>
-            <p className="text-gray-500 max-w-xs text-xs font-light leading-relaxed">
+            <p className="text-gray-300 max-w-xs text-sm font-normal leading-relaxed">
               {t.games.secret.desc}
             </p>
             <div className="mt-8 w-full h-px bg-white/5 rounded-full overflow-hidden">
@@ -1649,15 +1648,12 @@ function GameCard({ game }) {
 
   const isLive = game.status === 'live';
   const words = t.games.items[game.id] || {};
-  const displayTitle =
-  game.id === 'lore'
-    ? words.title || game.title
-    : game.title;
+  const displayTitle = game.title;
   return (
     <motion.div
       ref={sceneRef}
       id={`game-${game.id}`}
-      variants={cardVariants}
+      variants={cardVariants} initial="hidden" whileInView="show" viewport={{ once: true, margin: "60px" }}
       className={`h-full scroll-mt-24 ${sceneIdle ? 'gc-idle' : ''}`}
     >
       <div
@@ -1691,7 +1687,7 @@ function GameCard({ game }) {
           </div>
         )}
 
-        <div className="relative z-10 flex flex-col flex-1 p-8">
+        <div className="relative z-10 flex flex-col flex-1 p-6 sm:p-8">
           <div className="flex items-center justify-between mb-5">
             <StatusBadge status={game.status} label={words.statusLabel} />
             <span className="text-[9px] text-gray-400 font-bold tracking-widest">{game.platforms}</span>
@@ -1704,7 +1700,7 @@ function GameCard({ game }) {
               {words.subtitle}
             </p>
           )}
-          <p className="text-gray-400 text-sm font-light leading-relaxed mb-8 flex-1">
+          <p className="text-slate-300 text-sm font-normal leading-relaxed mb-7 flex-1">
             {words.desc}
           </p>
 
@@ -1774,7 +1770,7 @@ function GameCard({ game }) {
                 {STORES.filter((s) => game[s.key]).map((s, i) => (
                   <ActionLink
                     key={s.key}
-                    href={game[s.key]}
+                    href={storeUrl(game[s.key], lang)}
                     target="_blank"
                     rel="noreferrer"
                     className={`flex-1 inline-flex items-center justify-center gap-2 whitespace-nowrap px-5 py-3.5 rounded-control text-[10px] font-black tracking-widest uppercase ${
@@ -1833,7 +1829,9 @@ function ActionLink({ href, className, children, target, rel, cursorColor }) {
   );
 }
 
-export default function Games() {
+export default function Games({ platform, setPlatform }) {
+  const stats = useRef(null);
+  const visible = useInView(stats, { once: true });
   const { t } = useLang();
   // Vitrin sırası kullanıcının kendi seçimi (2026-09-27): en yeni çıkan
   // dördü önde, sonra eski yayındakiler.
@@ -1842,47 +1840,43 @@ export default function Games() {
       id: 'torpidodan',
       status: 'live',
       title: 'Torpidodan',
-      platforms: 'IOS · ANDROID',
+      platforms: 'iOS · ANDROID',
       scene: TorpidodanScene,
       accent: '#F7BD3F',
-      appStore: 'https://apps.apple.com/tr/app/torpidodan/id6807162427?l=tr',
-      googlePlay: 'https://play.google.com/store/apps/details?id=com.ardeko.torpidodan',
+      ...PROJECT_LINKS.torpidodan,
     },
     {
       id: 'lore',
       status: 'live',
-      title: 'LORE - Legend of Rey: Echoes',
+      title: 'Legend of Rey',
       platforms: 'WINDOWS · PC',
       scene: LoreScene,
       accent: '#A78BFA',
-      itch: 'https://ardeko.itch.io/legend-of-rey',
+      itch: PROJECT_LINKS.lore.itch,
     },
     {
       id: 'rushville',
       status: 'live',
       title: 'Rushville',
-      platforms: 'IOS · ANDROID',
+      platforms: 'iOS · ANDROID',
       scene: RushvilleScene,
-      appStore: 'https://apps.apple.com/tr/app/rushville/id6808291839?l=tr',
-      googlePlay: 'https://play.google.com/store/apps/details?id=com.ardeko.rushville',
+      ...PROJECT_LINKS.rushville,
     },
     {
       id: 'skyline',
       status: 'live',
       title: 'Skyline Swinger',
-      platforms: 'IOS · ANDROID',
+      platforms: 'iOS · ANDROID',
       scene: SkylineSwingerScene,
-      appStore: 'https://apps.apple.com/tr/app/skyline-swinger/id6807957503?l=tr',
-      googlePlay: 'https://play.google.com/store/apps/details?id=com.ardeko.skylineswinger',
+      ...PROJECT_LINKS.skyline,
     },
     {
       id: 'switch',
       status: 'live',
       title: 'Switch Master: Railway',
-      platforms: 'IOS · ANDROID',
+      platforms: 'iOS · ANDROID',
       scene: TrainScene,
-      appStore: 'https://apps.apple.com/tr/app/switch-master-railway/id6770972534?l=tr',
-      googlePlay: 'https://play.google.com/store/apps/details?id=com.ardeko.switchmaster&pcampaignid=web_share',
+      ...PROJECT_LINKS.switch,
     },
     {
       id: 'ardio',
@@ -1892,9 +1886,7 @@ export default function Games() {
       platforms: 'WEB · WINDOWS',
       scene: ArdioScene,
       links: {
-        primary: 'https://ardio.space',
-        // Doğrudan indirme: kullanıcı sürüm sayfasına düşmez, tıklar tıklamaz
-        // dosya inmeye başlar. Kalıcı adres — yeni sürümde değiştirmen gerekmez.
+        primary: PROJECT_LINKS.ardio.live,
         secondary: 'https://github.com/Ardeko/Revo/releases/latest/download/Ardio-Setup.exe',
       },
     },
@@ -1904,7 +1896,7 @@ export default function Games() {
       title: 'Apex Shift',
       platforms: 'WEB · BROWSER',
       scene: ApexShiftScene,
-      links: { primary: 'https://ardaguner.com/apex-shift' },
+      links: { primary: PROJECT_LINKS.apex.live },
     },
     {
       id: 'decoy',
@@ -1915,7 +1907,7 @@ export default function Games() {
       accent: '#F43F5E',
       // Oyun sitenin KENDI icinde barinir (public/decoy/index.html), disarida
       // degil. Guncellemek icin decoy projesinde: npm run deploy:site
-      links: { primary: '/decoy/' },
+      links: { primary: PROJECT_LINKS.decoy.live },
     },
     {
       id: 'forza',
@@ -1923,7 +1915,7 @@ export default function Games() {
       title: 'Forza Orbit',
       platforms: 'WEB · BROWSER',
       scene: ForzaShiftScene,
-      links: { primary: 'https://ardaguner.com/forza-orbit' },
+      links: { primary: PROJECT_LINKS.forza.live },
     },
     // Kafa Kafaya listenin sonunda: proje rafa kalkma yolunda, yakın
     // zamanda çıkmayacak. Diğer "soon" yapımların önünde durup onların
@@ -1933,47 +1925,54 @@ export default function Games() {
       id: 'kafa',
       status: 'soon',
       title: 'Kafa Kafaya',
-      platforms: 'IOS · ANDROID',
+      platforms: 'iOS · ANDROID',
       scene: KafaKafayaScene,
     },
     {
+      id: 'erafront',
+      platforms: 'WINDOWS',
       status: 'secret',
     },
   ];
+  const shown = platform === 'all' ? games : games.filter(game =>
+    game.platforms?.includes({ mobile: 'ANDROID', desktop: 'WINDOWS', web: 'WEB' }[platform])
+  );
+
+  useEffect(() => {
+    // The grid loads asynchronously. Restore a bookmarked project only after it exists.
+    const id = window.location.hash.slice(1);
+    if (['games', 'about', 'contact', 'engine', 'koncolos'].includes(id) || id.startsWith('game-')) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, []);
+
   return (
-    <section id="games" className="py-32 px-6 max-w-[1280px] mx-auto overflow-hidden">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.8 }}
-        className="mb-20 text-center lg:text-left"
-      >
-        <p className="text-[11px] font-black tracking-label-x text-indigo-400 uppercase mb-3">
-          {t.games.eyebrow}
-        </p>
-        <SplitWords
-          as="h2"
-          className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
-          text={t.games.title}
-        />
-      </motion.div>
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: '-60px' }}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 w-full"
-      >
-        {games.map((game, i) => (
-          <GameCard key={i} game={game} />
+    <section id="games" className="project-section px-6 max-w-[1320px] mx-auto">
+      <div className="project-heading">
+        <div>
+          <p className="eyeline">{t.games.eyebrow}</p>
+          <SplitWords as="h2" className="section-title" text={t.games.title} />
+        </div>
+        <dl ref={stats}>
+          {t.hero.stats.map(stat => (
+            <div key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd><NumberTicker value={stat.value} start={visible} duration={0.75} /></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <KoncolosFeature />
+      <div className="platform-bar" role="group" aria-label={t.games.filter}>
+        {Object.entries(t.games.platforms).map(([id, label]) => (
+          <button type="button" key={id} aria-pressed={platform === id} onClick={() => setPlatform(id)}>
+            {label}
+          </button>
         ))}
-      </motion.div>
-      {/* HoverPreviewList (dev tipografili oyun listesi) burada duruyordu —
-          2026-11-25'te KALDIRILDI. Aynı 10 oyunu kartların hemen altında
-          ikinci kez gösteriyordu: yeni bilgi yoktu, sayfaya ~1700px tekrar
-          ekliyordu. Kullanıcı da "kendini tekrar eden bir yapı" dedi.
-          Geri getirme; oyunlar sayfada BİR kez, kartlarda. */}
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
+        {shown.map(game => <GameCard key={game.id} game={game} />)}
+      </div>
     </section>
   );
 }

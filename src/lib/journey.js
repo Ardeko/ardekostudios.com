@@ -1,3 +1,4 @@
+import { PROJECT_LINKS } from './projects';
 /* ------------------------------------------------------------------
    Yolculuk — kilometre taşlarının YAPISAL verisi.
 
@@ -62,14 +63,14 @@ export const MILESTONES = [
     month: 4,
     category: 'game',
     tech: ['JavaScript', 'Web'],
-    links: { github: `${GH}/wordeko`, live: 'https://ardaguner.com' },
+    links: { github: `${GH}/wordeko` },
   },
   {
     id: 'legendOfRey',
     year: 2024,
     category: 'game',
     tech: ['Python', 'Pygame'],
-    links: { github: `${GH}/Legend-Of-Rey`, itch: 'https://ardeko.itch.io/legend-of-rey' },
+    links: { github: `${GH}/Legend-Of-Rey`, ...PROJECT_LINKS.lore },
   },
   {
     id: 'renault',
@@ -101,7 +102,7 @@ export const MILESTONES = [
     month: 7,
     category: 'app',
     tech: ['SignalR', 'WebRTC', 'React'],
-    links: { github: `${GH}/Revo`, live: 'https://ardio.space' },
+    links: { github: `${GH}/Revo`, ...PROJECT_LINKS.ardio },
   },
   {
     id: 'nebula',
@@ -109,19 +110,14 @@ export const MILESTONES = [
     month: 7,
     category: 'game',
     tech: ['React', 'Phaser 3', 'FastAPI', 'MongoDB'],
-    links: { github: `${GH}/Nebula`, live: 'https://ardaguner.com' },
+    links: { github: `${GH}/Nebula` },
   },
   {
     id: 'switchMaster',
     year: 2026,
     category: 'game',
     tech: ['Unity', 'iOS', 'Android'],
-    links: {
-      appStore:
-        'https://apps.apple.com/tr/app/switch-master-railway/id6770972534?l=tr',
-      googlePlay:
-        'https://play.google.com/store/apps/details?id=com.ardeko.switchmaster&pcampaignid=web_share',
-    },
+    links: PROJECT_LINKS.switch,
     highlight: true,
   },
   {
@@ -131,6 +127,15 @@ export const MILESTONES = [
     category: 'web',
     tech: ['React 19', 'Vite 8', 'Tailwind v4'],
     links: { github: `${GH}/ardekostudios.com`, live: 'https://ardekostudios.com' },
+  },
+  {
+    id: 'kafa', year: 2026, month: 6, category: 'game', tech: ['Godot'], inProgress: true,
+  },
+  {
+    id: 'rushville', year: 2026, month: 6, category: 'game', tech: ['Godot'], links: PROJECT_LINKS.rushville,
+  },
+  {
+    id: 'skyline', year: 2026, month: 6, category: 'game', tech: ['Phaser 3', 'Capacitor'], links: PROJECT_LINKS.skyline,
   },
   {
     id: 'sarteks',
@@ -146,7 +151,13 @@ export const MILESTONES = [
     month: 8,
     category: 'corporate',
     tech: ['HTML', 'CSS', 'SEO'],
-    links: { github: `${GH}/dny-bilisim` },
+    links: { github: `${GH}/dny-bilisim`, live: 'https://dny.com.tr/' },
+  },
+  {
+    id: 'forza', year: 2026, month: 8, category: 'game', tech: ['JavaScript', 'Canvas'], links: PROJECT_LINKS.forza,
+  },
+  {
+    id: 'apex', year: 2026, month: 8, category: 'game', tech: ['JavaScript', 'Canvas', 'Firebase'], links: PROJECT_LINKS.apex,
   },
   {
     id: 'decoy',
@@ -154,8 +165,7 @@ export const MILESTONES = [
     month: 8,
     category: 'game',
     tech: ['JavaScript', 'Firebase', 'Firestore'],
-    links: {},
-    inProgress: true,
+    links: PROJECT_LINKS.decoy,
   },
   {
     id: 'torpidodan',
@@ -163,17 +173,26 @@ export const MILESTONES = [
     month: 8,
     category: 'game',
     tech: ['React', 'TypeScript', 'Capacitor'],
-    links: {
-      appStore: 'https://apps.apple.com/tr/app/torpidodan/id6807162427?l=tr',
-      googlePlay: 'https://play.google.com/store/apps/details?id=com.ardeko.torpidodan',
-    },
+    links: PROJECT_LINKS.torpidodan,
   },
   {
-    id: 'growth',
-    year: 2026,
-    category: 'studio',
-    tech: [],
-    links: {},
+    id: 'erafront', year: 2026, month: 8, category: 'game', tech: ['Delphi', 'FireMonkey'], inProgress: true,
+  },
+  {
+    id: 'metroray', year: 2026, month: 8, category: 'game', tech: ['Phaser 3', 'Matter.js'], inProgress: true,
+  },
+  {
+    id: 'mobileKit', year: 2026, month: 9, category: 'rnd', tech: ['GitHub Actions', 'Capacitor', 'Godot'],
+  },
+  {
+    id: 'boya', year: 2026, month: 11, category: 'rnd', tech: ['WebGPU', 'Three.js'], inProgress: true,
+  },
+  {
+    id: 'beglobal', year: 2026, month: 12, category: 'corporate', tech: ['JavaScript', 'CSS'], links: { live: 'https://beglobalpackaging.com/' },
+  },
+  {
+    id: 'koncolos', year: 2026, month: 12, category: 'game', tech: ['Godot', 'GDScript'],
+    inProgress: true, links: { promo: '/koncolos/' },
   },
 ];
 

@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { motion, useMotionValue, useSpring, useScroll, useTransform } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -8,15 +8,19 @@ import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import SmoothScroll from './components/SmoothScroll';
 import Preloader from './components/Preloader';
-import { LanguageProvider } from './lib/i18n';
+import { LanguageProvider } from './lib/LanguageProvider';
+import { useLang } from './lib/i18n';
+import StudioLab from './components/StudioLab';
 
-// Games ~1300 satır ve ArdioScene'in elle çizilmiş SVG sahnesini de içine
-// alıyor. Ayrı chunk'a çekilince ilk bundle küçülüyor, dolayısıyla preloader
-// daha erken boyanıyor. Ekranın altında kaldığı için kullanıcı chunk'ın
-// indiğini fark etmiyor; aşağıda intro biter bitmez ayrıca prefetch ediyoruz.
 const Games = lazy(() => import('./components/Games'));
 
 export default function App() {
+  return <LanguageProvider><Studio /></LanguageProvider>;
+}
+
+function Studio() {
+  const { t } = useLang();
+  const [platform, setPlatform] = useState('all');
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
   const springConfig = { damping: 40, stiffness: 300, mass: 0.5 };
@@ -27,6 +31,7 @@ export default function App() {
   const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   useEffect(() => {
+    if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
     const moveCursor = (e) => {
       cursorX.set(e.clientX - 150);
       cursorY.set(e.clientY - 150);
@@ -35,22 +40,7 @@ export default function App() {
     return () => window.removeEventListener('mousemove', moveCursor);
   }, [cursorX, cursorY]);
 
-  // Games chunk'ını ana thread boşa çıkar çıkmaz indir; kullanıcı oraya
-  // kaydırdığında zaten hazır olsun. requestIdleCallback Safari'de yok,
-  // o yüzden setTimeout'a düşüyoruz.
-  useEffect(() => {
-    const warm = () => import('./components/Games');
-    const idle = window.requestIdleCallback;
-    if (idle) {
-      const id = idle(warm, { timeout: 2500 });
-      return () => window.cancelIdleCallback?.(id);
-    }
-    const t = setTimeout(warm, 1200);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
-    <LanguageProvider>
     <SmoothScroll>
     <div className="relative antialiased bg-[#05070F] overflow-x-clip">
       {/* Klavyeyle gezenler sabit sidebar'daki bütün bağlantıları her
@@ -59,7 +49,7 @@ export default function App() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-chip focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-xs focus:font-black focus:tracking-widest focus:text-white focus:uppercase"
       >
-        İçeriğe atla
+        {t.nav.skip}
       </a>
 
       <Preloader />
@@ -107,13 +97,14 @@ export default function App() {
 
       <div className="relative z-10">
         <Navbar />
-        <main id="main" className="w-full lg:pl-64">
-          <Hero />
+        <main id="main" className="w-full lg:pl-56">
+          <Hero resetFilter={() => setPlatform('all')} />
           {/* Yer tutucunun yüksekliği önemli: boş bir fallback verirsen chunk
               inince sayfa yüksekliği sıçrar ve Lenis'in scroll konumu kayar. */}
-          <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-            <Games />
+          <Suspense fallback={<div id="games" className="min-h-screen" aria-hidden="true" />}>
+            <Games platform={platform} setPlatform={setPlatform} />
           </Suspense>
+          <StudioLab />
           <About />
           <Contact />
           <Footer />
@@ -121,6 +112,5 @@ export default function App() {
       </div>
     </div>
     </SmoothScroll>
-    </LanguageProvider>
   );
 }

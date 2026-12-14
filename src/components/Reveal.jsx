@@ -50,7 +50,7 @@ export function SplitWords({
                     Maske ekranda olduğu için tetikleyici olarak doğru eleman o;
                     kelime variant üzerinden sürülüyor. */}
                 <motion.span
-                  className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
+                  className="inline-block overflow-hidden align-bottom px-[0.09em] -mx-[0.09em] pt-[0.2em] -mt-[0.2em] pb-[0.14em] -mb-[0.14em]"
                   aria-hidden="true"
                   initial="hidden"
                   whileInView="show"

@@ -1,5 +1,5 @@
 import { ReactLenis, useLenis } from 'lenis/react';
-import { useMotionValue, useSpring } from 'framer-motion';
+import { useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import { ScrollVelocityContext } from '../lib/scrollVelocity';
 
 /**
@@ -17,8 +17,7 @@ import { ScrollVelocityContext } from '../lib/scrollVelocity';
  * index.css'ten `html { scroll-behavior: smooth }` SATIRINI SİL —
  * native smooth scroll Lenis ile kavga eder.
  *
- * prefers-reduced-motion açıksa Lenis kendi kendine sadeleşir
- * (respectReducedMotion varsayılan olarak true).
+ * Hareketi azaltma tercihinde tarayıcının doğal kaydırması kullanılır.
  */
 
 function VelocityBridge({ children }) {
@@ -39,6 +38,8 @@ function VelocityBridge({ children }) {
 }
 
 export default function SmoothScroll({ children }) {
+  const reduce = useReducedMotion();
+  if (reduce) return children;
   return (
     <ReactLenis
       root
@@ -48,9 +49,7 @@ export default function SmoothScroll({ children }) {
         wheelMultiplier: 0.9,
         touchMultiplier: 1.4,
         // #games gibi anchor linkleri Lenis devralsın.
-        // offset: Lenis `scroll-margin-top`'u okumaz — mobildeki 64px'lik
-        // sabit header'ın altına düşmemek için hedefi yukarı kaydırıyoruz.
-        anchors: { offset: -80 },
+        anchors: true,
       }}
     >
       <VelocityBridge>{children}</VelocityBridge>

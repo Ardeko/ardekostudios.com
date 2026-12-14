@@ -32,7 +32,8 @@ export default function CustomCursor() {
 
     const dot = dotRef.current;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const follow = reduceMotion ? 1 : 0.2;
+    if (reduceMotion) return undefined;
+    const follow = 0.2;
 
     let mouseX = 0;
     let mouseY = 0;

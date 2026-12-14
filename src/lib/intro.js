@@ -39,10 +39,10 @@ export function markIntroDone() {
   }
 }
 
-// Preloader'ın kendi sert tavanı 4.7 sn (MAX_DURATION + 1500). Bu ondan
+// Preloader'ın kendi sert tavanı 3 sn (MAX_DURATION + 1500). Bu ondan
 // sonra çalışan son güvenlik ağı: Preloader herhangi bir sebeple sinyali
 // hiç göndermezse Hero sonsuza kadar görünmez kalmasın.
-const FAILSAFE_MS = 6000;
+const FAILSAFE_MS = 4000;
 
 let opened = false;
 const listeners = new Set();
@@ -53,7 +53,7 @@ export function introPlays() {
     plays =
       typeof window !== 'undefined' &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      !readIntroDone();
+      !window.location.hash && !readIntroDone();
     if (plays) setTimeout(markIntroOpened, FAILSAFE_MS);
   }
   return plays;

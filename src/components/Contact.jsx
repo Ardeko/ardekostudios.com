@@ -194,7 +194,7 @@ export default function Contact() {
     'well w-full border rounded-control px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-gray-500 outline-none transition-colors duration-300';
 
   return (
-    <section id="contact" className="relative py-32 px-6 overflow-hidden">
+    <section id="contact" className="relative py-20 md:py-28 px-6 overflow-hidden">
       {/* Final ışığı — hero'daki Aurora'nın sayfanın sonundaki yankısı.
           Statik radial-gradient: animasyon yok, filtre yok. */}
       <div
@@ -211,22 +211,22 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.8 }}
-          className="mb-20 text-center lg:text-left"
+          className="mb-12"
         >
-          <p className="text-[11px] font-black tracking-label-x text-indigo-400 uppercase mb-3">
+          <p className="eyeline">
             {t.contact.eyebrow}
           </p>
           <SplitWords
             as="h2"
-            className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
+            className="section-title"
             text={t.contact.title}
           />
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9 }}
           >
@@ -395,8 +395,8 @@ export default function Contact() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.1 }}
             className="flex flex-col justify-center gap-5"

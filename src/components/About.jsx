@@ -176,21 +176,21 @@ function CityTile({ className }) {
 export default function About() {
   const { t } = useLang();
   return (
-    <section id="about" className="py-32 px-6 overflow-hidden">
+    <section id="about" className="py-20 md:py-28 px-6 overflow-hidden">
       <div className="max-w-[1280px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.8 }}
-          className="mb-16 text-center lg:text-left"
+          className="mb-12"
         >
-          <p className="text-[11px] font-black tracking-label-x text-indigo-400 uppercase mb-3">
+          <p className="eyeline">
             {t.about.eyebrow}
           </p>
           <SplitWords
             as="h2"
-            className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase"
+            className="section-title"
             text={t.about.title}
           />
         </motion.div>
@@ -206,7 +206,7 @@ export default function About() {
           <Tile className="col-span-2" surface="flex flex-col justify-between p-7 sm:p-10">
             <div className="relative z-10">
               <blockquote>
-                <p className="text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl xl:text-[2.15rem]">
+                <p className="text-2xl font-black leading-tight tracking-tight text-balance text-white sm:text-3xl xl:text-[2.15rem]">
                   {t.about.quotePre}
                   <span className="bg-gradient-to-r from-indigo-300 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
                     {t.about.quoteHighlight}

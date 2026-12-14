@@ -7,16 +7,21 @@ import react from '@vitejs/plugin-react'
  * isteğini o dosyaya yönlendir ki karttaki `/decoy/` hem dev'de hem
  * `vite preview`'da gerçek oyunu açsın.
  */
-function decoyDirectoryIndex() {
-  const rewrite = (req, _res, next) => {
+function projectDirectories() {
+  const rewrite = (req, res, next) => {
     const [path, query] = (req.url || '').split('?')
-    if (path === '/decoy' || path === '/decoy/') {
+    if (path === '/koncolos' || path === '/decoy') {
+      res.writeHead(308, { Location: path + '/' + (query ? '?' + query : '') })
+      res.end()
+      return
+    }
+    if (path === '/decoy/') {
       req.url = '/decoy/index.html' + (query ? '?' + query : '')
     }
     next()
   }
   return {
-    name: 'decoy-directory-index',
+    name: 'project-directories',
     configureServer(server) {
       server.middlewares.use(rewrite)
     },
@@ -28,5 +33,6 @@ function decoyDirectoryIndex() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), decoyDirectoryIndex()],
+  build: { rolldownOptions: { input: ['index.html', 'koncolos/index.html'] } },
+  plugins: [react(), projectDirectories()],
 })

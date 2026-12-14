@@ -1,3 +1,4 @@
+import { storeUrl } from '../lib/projects';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useLenis } from 'lenis/react';
 import { ArrowUp } from 'lucide-react';
@@ -37,7 +38,7 @@ function Wordmark() {
         {'ARDEKO'.split('').map((ch, i) => (
           <motion.span
             key={i}
-            className="inline-block bg-gradient-to-b from-white/[0.16] via-indigo-300/[0.07] to-transparent bg-clip-text text-transparent"
+            className="inline-block px-[0.08em] -mx-[0.08em] bg-gradient-to-b from-white/[0.16] via-indigo-300/[0.07] to-transparent bg-clip-text text-transparent"
             variants={{ hidden: { y: '70%', opacity: 0 }, show: { y: '0%', opacity: 1 } }}
             transition={{ duration: 1.2, ease: EASE }}
           >
@@ -50,13 +51,13 @@ function Wordmark() {
 }
 
 export default function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const lenis = useLenis();
 
   const toTop = (e) => {
     e.preventDefault();
     if (lenis) lenis.scrollTo(0, { duration: 1.6 });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   return (
@@ -95,7 +96,7 @@ export default function Footer() {
               {STORE_LINKS.map((s) => (
                 <a
                   key={s.kind}
-                  href={s.href}
+                  href={storeUrl(s.href, lang)}
                   target="_blank"
                   rel="noreferrer"
                   data-cursor="ring"

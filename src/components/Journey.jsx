@@ -1,3 +1,4 @@
+import { storeUrl } from '../lib/projects';
 import { useMemo, useRef, useState } from 'react';
 import {
   motion,
@@ -70,6 +71,7 @@ function LinkIcon({ kind }) {
 }
 
 function Milestone({ item, words, months, linkWords, badges, expandLabel, reduce }) {
+  const { lang } = useLang();
   const [open, setOpen] = useState(false);
   const color = CATEGORY_COLOR[item.category] ?? '#818CF8';
   const isStudio = item.category === 'studio';
@@ -104,7 +106,7 @@ function Milestone({ item, words, months, linkWords, badges, expandLabel, reduce
         >
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-black tracking-label text-gray-500">
+              <span className="text-[10px] font-black tracking-label text-slate-400">
                 {date}
               </span>
               <span
@@ -167,7 +169,7 @@ function Milestone({ item, words, months, linkWords, badges, expandLabel, reduce
                         `tr`, CSS büyütmesi i -> İ yapar ve "iOS" -> "İOS" olur. */}
                     {item.tech.map((tech) => (
                       <span
-                        key={tech}
+                        key={linkWords[tech] || tech}
                         className="rounded-chip border border-white/8 bg-white/[0.04] px-2.5 py-1 text-[10px] font-bold text-gray-400"
                       >
                         {tech}
@@ -181,8 +183,8 @@ function Milestone({ item, words, months, linkWords, badges, expandLabel, reduce
                     {links.map(([kind, href]) => (
                       <a
                         key={kind}
-                        href={href}
-                        target="_blank"
+                        href={storeUrl(href, lang)}
+                        target={href.startsWith('/') ? undefined : '_blank'}
                         rel="noreferrer"
                         data-cursor="soft"
                         onClick={(e) => e.stopPropagation()}
@@ -212,6 +214,7 @@ function Milestone({ item, words, months, linkWords, badges, expandLabel, reduce
 export default function Journey() {
   const { t } = useLang();
   const [filter, setFilter] = useState('all');
+  const [limit, setLimit] = useState(6);
   const railRef = useRef(null);
   const reduce = useReducedMotion();
 
@@ -238,7 +241,7 @@ export default function Journey() {
     [filter]
   );
 
-  const years = useMemo(() => groupByYear(visible), [visible]);
+  const years = useMemo(() => groupByYear(visible.slice(-limit).reverse()), [visible, limit]);
 
   const stats = useMemo(() => {
     const shipped = MILESTONES.filter(
@@ -246,7 +249,7 @@ export default function Journey() {
     ).length;
     const all = MILESTONES.map((m) => m.year);
     return {
-      projects: MILESTONES.filter((m) => m.category !== 'studio').length,
+      projects: MILESTONES.length,
       years: Math.max(...all) - Math.min(...all) + 1,
       shipped,
     };
@@ -256,7 +259,7 @@ export default function Journey() {
     <div>
       <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-xl">
-          <p className="mb-3 text-[11px] font-black uppercase tracking-label-x text-indigo-400">
+          <p className="mb-3 text-2xl font-black tracking-tight text-white sm:text-3xl">
             {t.about.journey}
           </p>
           <p className="text-sm font-light leading-relaxed text-gray-400">
@@ -294,7 +297,7 @@ export default function Journey() {
             <button
               key={key}
               type="button"
-              onClick={() => setFilter(key)}
+              onClick={() => { setLimit(6); setFilter(key); }}
               aria-pressed={active}
               data-cursor="soft"
               className={`relative inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-black tracking-label transition-colors duration-300 ${
@@ -373,6 +376,12 @@ export default function Journey() {
         </motion.div>
         </AnimatePresence>
       </div>
+      {visible.length > limit && (
+        <button type="button" className="studio-button lg shine mt-8 ml-12 sm:ml-16"
+          onClick={() => setLimit(n => n + 6)}>
+          {t.about.journeyMore} <ChevronDown size={16} />
+        </button>
+      )}
     </div>
   );
 }

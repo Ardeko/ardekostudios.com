@@ -348,3 +348,88 @@ input:focus, textarea:focus {
   .adk-ping, .adk-caret { animation: none !important; }
   .adk-ping { opacity: 0; }
 }
+
+/* Studio sections */
+@view-transition { navigation: auto; }
+@keyframes boot-dismiss { to { visibility: hidden; } }
+button:not(:disabled) { cursor: pointer; }
+#engine, #koncolos, #zemheri { scroll-margin-top: 78px; }
+.section-title, .lab-caption h2 {
+  margin-top: 14px;
+  font-size: clamp(34px, 4.3vw, 66px);
+  font-weight: 900;
+  letter-spacing: -.052em;
+  text-transform: uppercase;
+  line-height: 1.07;
+}
+.project-section { padding-block: clamp(72px, 9vw, 150px) 70px; }
+.project-heading { display: flex; gap: 28px; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+.project-heading dl { display: flex; }
+.project-heading dl > div {
+  display: flex; flex-direction: column-reverse; align-items: flex-start;
+  padding: 0 clamp(16px, 1.8vw, 28px);
+}
+.project-heading dl > div + div { border-left: 1px solid #ffffff25; }
+.project-heading dl > div:last-child { padding-right: 0; }
+.project-heading dt { font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: #bdbed5; font-weight: 650; }
+.project-heading dd { font-size: 26px; font-weight: 850; color: #f2f0ff; }
+.platform-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 48px 0 28px; }
+.platform-bar button {
+  font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
+  color: #bec0d4; padding: 0 22px; border-radius: 10px; min-height: 44px;
+  border: 1px solid transparent; transition: color .25s, background .3s;
+}
+.platform-bar button:hover { background: #8277ea17; color: white; }
+.platform-bar button[aria-pressed=true] {
+  border-color: #998eff66; background: linear-gradient(120deg, #6450e85e, #8079fb16);
+  box-shadow: inset 0 1px 1px #cbc5ff29; color: #fff;
+}
+.studio-lab {
+  margin: 20px auto; display: grid; gap: 32px; align-items: center;
+  padding: 6% 5%; max-width: 1320px;
+  background: radial-gradient(ellipse at 70% 50%, #503aa930, transparent 71%);
+}
+.lab-caption p:last-child { color: #c2c4d7; margin-top: 18px; max-width: 520px; line-height: 1.65; }
+#about, #contact { background: radial-gradient(80% 550px at 22% 20%,#4323871a,transparent); }
+#contact form { padding: clamp(18px,3vw,38px); border: 1px solid #c4c7ff20; border-radius: 20px; background: linear-gradient(135deg, #191932ab, #0e101888); }
+#contact form textarea { resize: vertical; }
+#contact :is(input,textarea)::placeholder { color: #959ab1; }
+@media (min-width: 1250px) {
+  .studio-lab { grid-template-columns: 32% minmax(0,1fr); padding-inline: 24px; }
+  .lab-caption h2 { font-size: clamp(40px,3.4vw,58px); }
+}
+@media (min-width: 1024px) {
+  #games, #about, #contact, #engine, main > footer { padding-inline: clamp(32px,4vw,80px); }
+  .studio-rail { overflow-y: auto; scrollbar-width: thin; }
+  .studio-rail > div { flex-shrink: 0; }
+}
+@media (max-height: 800px) and (min-width: 1024px) {
+  .studio-rail { padding-block: 20px; gap: 16px; }
+  .studio-rail > div { gap: 6px; }
+  .studio-rail > div:first-of-type > a { height: 70px; }
+  .studio-rail > div:nth-of-type(2) { gap: 1px; }
+}
+@media (max-height: 640px) {
+  #mobile-links { justify-content: flex-start; padding-top: 92px; padding-bottom: 24px; }
+  #mobile-links > img { display: none; }
+}
+@media (max-width: 1150px) {
+  .project-heading { align-items: flex-start; flex-direction: column; }
+  .project-heading dl > div:first-child { padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .studio-lab { padding-inline: 18px; }
+  .project-heading { margin-bottom: 30px; }
+  .project-heading dd { font-size: 22px; }
+  .project-heading dt { font-size: 9px; }
+  .project-heading dl > div { padding-inline: 12px; }
+  .platform-bar { gap: 2px; margin-block: 26px 18px; justify-content: space-between; }
+  .platform-bar button { padding-inline: 10px; flex-grow: 1; font-size: 10px; letter-spacing: .03em; }
+}
+@media (max-width: 375px) {
+  .platform-bar button { padding-inline: 6px; }
+  #games, #about, #contact { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

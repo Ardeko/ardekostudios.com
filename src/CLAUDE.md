@@ -1,7 +1,15 @@
 # Ardeko Studios — proje bağlamı
 
-Bu dosya repo kökünde durur ve Claude Code her oturumda otomatik okur.
+Bu dosya `src/` içinde durur ve Claude Code her oturumda otomatik okur.
 Yeni kararlar aldıkça buraya ekle; sohbet geçmişi kaybolur, bu dosya kalmaz.
+
+## Güncel tasarım kararı (2026-12-14)
+
+- Açılışta sabit ARDEKO STUDIOS ve altında dönen WE CRAFT satırı var. BOLD GAMES ve CYBER PLAY korunacak. Logo yazısını harf harf gradyanlı kutulara bölme. Negatif aralık, özellikle S ve O’nun sağını kesiyor. Gradyan her satırın tamamına uygulanıyor.
+- Vitrin sırası Koncolos, Legend of Rey, Torpidodan. Seçimi ziyaretçi yapıyor. Masaüstünde bulanık göründüğü için bu büyük sahneler ve Koncolos kapakları eski 1000 px kuralının istisnası. Orijinal 1672 px çizimlerden üretilmiş HD WebP ile daha küçük WebP sürümünü srcSet üzerinden sun. Önizlemeler ayrı. Geri kalanda mobil görsel bütçesi sürüyor.
+- Koncolos geliştirme aşamasında ve 2–6 oyuncu için. Nihai bölüm sayısı belirsiz. Mekânları gösterebilirsin. Türkçe ve İngilizce sayfalarda, SEO ve paylaşım metinlerinde sabit bölüm sayısı ya da tarih yazma. Steam bağlantısı henüz yok. Tanıtım çizimleriyle Godot’tan alınan kareleri ve sessiz videoyu ayrı etiketle.
+- `koncolos/index.html` ve `index.html` iki ayrı Vite girişi. Decoy, `public/decoy/` altında. Kaynak görseller ve üretim istemleri `assets-src/games/` içinde. Mağaza ve oyun bağlantıları `src/lib/projects.js` dosyasından geliyor. Decoy yayında. Ürün adı Ardio, indirme adresinde GitHub depo adı Revo olarak kalıyor.
+- Yeni sıra Hero, Games (Koncolos, platform filtreleri ve animasyonlu kartlar), StudioLab (Metroray ve Ardio), About, Contact ve Footer. Tarihçe en yeniden başlıyor. Dil sağlayıcısı `src/lib/LanguageProvider.jsx`, kanca `src/lib/i18n.js`, metinler `src/lib/i18n-content.js` ve `src/lib/koncolos.js` içinde. Navigasyon artık iki dilde. Eski notlar tarihsel bağlamdır.
 
 ## Proje
 
@@ -783,8 +791,5 @@ mesajlar saklanmaz".
    ağırlığı — `LazyMotion` + `m` bileşenlerine geçiş ayrı bir iş.
 3. Lighthouse'u yeniden çalıştır (kontrast ve logo CLS'i düzeltildi,
    LCP ölçülmedi).
-4. Kalan 1 eslint hatası: `i18n.jsx`'in react-refresh uyarısı (bilerek
-   böyle, bkz. i18n bölümü). `TypewriterWords`'ün effect-içi setState
-   hatası bileşenle birlikte gitti (yerine `KineticWord`).
-5. Metroray Mini'nin metni "geliştiriliyor" diyor — Metroray yayına
+4. Metroray Mini'nin metni "geliştiriliyor" diyor — Metroray yayına
    çıkınca `viewport.game.caption`'ı ve Games/Journey listelerini güncelle.

@@ -18,11 +18,11 @@ import { introPlays, markIntroDone, markIntroOpened } from '../lib/intro';
  */
 
 const PANELS = 6;
-const MIN_DURATION = 1600; // ms — sayacın en hızlı bitebileceği süre
+const MIN_DURATION = 540; // ms — sayacın en hızlı bitebileceği süre
 // ms — sayacın EN GEÇ bitebileceği süre. Intro `window.load` + tüm
 // görsellerin inmesini bekliyordu; mobil bağlantıda bu 10+ saniyelik siyah
 // ekran demek ("site açılmıyor"). Bu tavan, ağ ne olursa olsun siteyi açar.
-const MAX_DURATION = 3200;
+const MAX_DURATION = 1500;
 // Son güvenlik ağı. requestAnimationFrame durursa (iOS Safari düşük güç modunda,
 // arka plana atılan sekmede ya da bellek baskısı altında rAF'ı boğuyor) yukarıdaki
 // mantığın tamamı ölür ve perde ekranda kalır. setTimeout bu koşullarda da tetiklenir.
@@ -31,17 +31,19 @@ const HARD_STOP = MAX_DURATION + 1500;
 // sessionStorage okuma/yazma ve "intro oynuyor mu" kararı `lib/intro.js`'te:
 // Hero da aynı kararı okuyup girişini perdenin kalktığı ana bağlıyor.
 
-function useLoadProgress() {
+function useLoadProgress(skip) {
   const [value, setValue] = useState(0);
   const [complete, setComplete] = useState(false);
 
   // rAF'tan bağımsız kesin çıkış.
   useEffect(() => {
+    if (skip) return;
     const t = setTimeout(() => setComplete(true), HARD_STOP);
     return () => clearTimeout(t);
-  }, []);
+  }, [skip]);
 
   useEffect(() => {
+    if (skip) return;
     const start = performance.now();
     let raf;
     let ready = document.readyState === 'complete';
@@ -106,7 +108,7 @@ function useLoadProgress() {
       cancelAnimationFrame(raf);
       window.removeEventListener('load', onLoad);
     };
-  }, []);
+  }, [skip]);
 
   return { value, complete };
 }
@@ -117,7 +119,7 @@ export default function Preloader({ onDone }) {
   const [skip] = useState(() => !introPlays());
 
   const [visible, setVisible] = useState(!skip);
-  const { value, complete } = useLoadProgress();
+  const { value, complete } = useLoadProgress(skip);
 
   // Intro boyunca scroll kilitli
   useEffect(() => {
@@ -142,7 +144,7 @@ export default function Preloader({ onDone }) {
       markIntroOpened();
       onDone?.();
       markIntroDone();
-    }, 320);
+    }, 90);
     return () => clearTimeout(t);
   }, [complete, skip, onDone]);
 
@@ -157,7 +159,7 @@ export default function Preloader({ onDone }) {
           className="fixed inset-0 z-[999]"
           initial={false}
           exit={{ opacity: 1 }}
-          transition={{ duration: 1.3 }}
+          transition={{ duration: 0.87 }}
           aria-hidden="true"
         >
           {/* Panjur panelleri — çıkışta sırayla yukarı kayar */}
@@ -168,7 +170,7 @@ export default function Preloader({ onDone }) {
                 className="h-full flex-1 bg-[#05070F]"
                 initial={{ y: '0%' }}
                 exit={{ y: '-100%' }}
-                transition={{ duration: 0.9, delay: i * 0.06, ease: [0.76, 0, 0.24, 1] }}
+                transition={{ duration: 0.65, delay: i * 0.04, ease: [0.76, 0, 0.24, 1] }}
               />
             ))}
           </div>

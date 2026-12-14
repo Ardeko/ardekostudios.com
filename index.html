@@ -3,49 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- favicon: stüdyonun mavi D-pad ikonu (favicon.png).
-         SVG etiketi YOK ve public/favicon.svg SİLİNDİ — o dosya
-         `npm create vite` iskeletinden kalan Vite logosuydu (mor şimşek).
-         SVG etiketi PNG'den önce durduğu için tarayıcılar onu tercih
-         ediyor ve sekmede Vite'ın logosu çıkıyordu. Buraya tekrar bir
-         SVG eklemeden önce dosyanın gerçekten Ardeko ikonu olduğunu gör. -->
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
-
-    <!-- Mobil tarayıcı arayüzü site zeminiyle aynı renge boyansın -->
-    <meta name="theme-color" content="#05070F" />
-
-    <title>Ardeko Studios — Oyun ve Etkileşimli Medya Stüdyosu</title>
-    <meta
-      name="description"
-      content="İstanbul merkezli bağımsız oyun ve etkileşimli medya stüdyosu. Mobil, web ve masaüstü için fizik tabanlı mekanikler ve minimalist tasarımla oyunlar ve uygulamalar geliştiriyoruz."
-    />
+    <link rel="preload" as="image" href="/games/koncolos/ayazli.webp" imagesrcset="/games/koncolos/ayazli.webp 1000w, /games/koncolos/ayazli-hd.webp 1672w" imagesizes="(max-width: 700px) max(100vw, 88svh), max(100vw - 224px, 178vh)" fetchpriority="high" />
+    <meta name="theme-color" content="#05070f" />
+    <title>Ardeko Studios — Bağımsız Oyun ve Yazılım Stüdyosu</title>
+    <meta name="description" content="İstanbul merkezli bağımsız oyun ve yazılım stüdyosu. Koncolos, Decoy, Torpidodan, Ardio ve diğer mobil, web ve masaüstü projelerimizi keşfedin." />
     <link rel="canonical" href="https://ardekostudios.com/" />
-
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ardeko Studios" />
     <meta property="og:url" content="https://ardekostudios.com/" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:title" content="Ardeko Studios — Oyun ve Etkileşimli Medya Stüdyosu" />
-    <meta
-      property="og:description"
-      content="İstanbul merkezli bağımsız oyun ve etkileşimli medya stüdyosu. Mobil, web ve masaüstü için oyunlar ve uygulamalar."
-    />
-    <meta property="og:image" content="https://ardekostudios.com/ardeko.png" />
-    <meta property="og:image:alt" content="Ardeko Studios logosu" />
-
-    <!-- logo kare (2490x2490), bu yüzden geniş kart değil 'summary' -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Ardeko Studios — Oyun ve Etkileşimli Medya Stüdyosu" />
-    <meta
-      name="twitter:description"
-      content="İstanbul merkezli bağımsız oyun ve etkileşimli medya stüdyosu. Mobil, web ve masaüstü için oyunlar ve uygulamalar."
-    />
-    <meta name="twitter:image" content="https://ardekostudios.com/ardeko.png" />
+    <meta property="og:title" content="Ardeko Studios — Bağımsız Oyun ve Yazılım Stüdyosu" />
+    <meta property="og:description" content="İstanbul merkezli bağımsız oyun ve yazılım stüdyosu. Koncolos, Decoy, Torpidodan, Ardio ve diğer mobil, web ve masaüstü projelerimizi keşfedin." />
+    <meta property="og:image" content="https://ardekostudios.com/share/studio.jpg" />
+    <meta property="og:image:width" content="1000" />
+    <meta property="og:image:height" content="525" />
+    <meta property="og:image:alt" content="Ardeko Studios ve Koncolos’un Ayazlı vadisi tanıtım çizimi." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ardeko Studios — Bağımsız Oyun ve Yazılım Stüdyosu" />
+    <meta name="twitter:description" content="İstanbul merkezli bağımsız oyun ve yazılım stüdyosu. Koncolos, Decoy, Torpidodan, Ardio ve diğer mobil, web ve masaüstü projelerimizi keşfedin." />
+    <meta name="twitter:image" content="https://ardekostudios.com/share/studio.jpg" />
+    <meta name="twitter:image:alt" content="Ardeko Studios ve Koncolos’un Ayazlı vadisi tanıtım çizimi." />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ardeko Studios","logo":"https://ardekostudios.com/ardeko.png","email":"info@ardekostudios.com","sameAs":["https://www.instagram.com/ardekostudios/"],"founder":{"@type":"Person","name":"Arda Güner","url":"https://ardaguner.com/"},"url":"https://ardekostudios.com/","image":"https://ardekostudios.com/share/studio.jpg","description":"İstanbul merkezli bağımsız oyun ve yazılım stüdyosu. Koncolos, Decoy, Torpidodan, Ardio ve diğer mobil, web ve masaüstü projelerimizi keşfedin."}</script>
   </head>
-  <body>
+  <body style="background:#05070f">
     <!-- Boot ekranı.
          <Preloader> React içinde yaşıyor, yani bundle inip parse edilip tüm
          ağaç render olana kadar kullanıcı bomboş bir sayfaya bakıyor. Bu blok
@@ -58,7 +41,7 @@
       style="
         position: fixed;
         inset: 0;
-        z-index: 998;
+        z-index: 998; animation: boot-dismiss 0s 5s forwards;
         background: #05070f;
         display: flex;
         flex-direction: column;
@@ -68,7 +51,7 @@
         font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       "
     >
-      <span
+      <span lang="en"
         style="
           font-size: 10px;
           font-weight: 900;
@@ -101,6 +84,7 @@
       ></div>
     </div>
 
+    <noscript><style>#boot{display:none}</style><h1>Ardeko Studios — Bağımsız Oyun ve Yazılım Stüdyosu</h1><p>İstanbul merkezli bağımsız oyun ve yazılım stüdyosu. Koncolos, Decoy, Torpidodan, Ardio ve diğer mobil, web ve masaüstü projelerimizi keşfedin.</p><a href="/koncolos/">Koncolos</a></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
