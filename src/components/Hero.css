@@ -103,8 +103,6 @@
 .kinetic-slot { display: grid; color: #b2a2ff; width: 8.4em; }
 .kinetic-slot > span { display: inline-flex; align-items: center; grid-area: 1 / 1; }
 .kinetic-slot i { display: inline-block; background: currentColor; width: .085em; height: .82em; margin-left: .12em; }
-.kinetic button { flex-shrink: 0; width: 34px; height: 34px; border-radius: 100%; border: 1px solid #ffffff30; color: #e5e3ff; display: grid; place-items: center; }
-.kinetic button:hover { background: #ffffff20; }
 .studio-intro p {
   font-size: clamp(16px, 1.5cqw, 21px);
   font-weight: 430;
@@ -217,7 +215,6 @@
 @media (prefers-reduced-motion: reduce) {
   .studio-intro.is-open h1 > span, .studio-intro.is-open > :not(h1) { opacity: 1; animation: none; }
 }
-.kinetic[data-paused="true"] i { animation: none; }
 @media (max-width: 365px) {
   .kinetic { font-size: 5.2cqw; }
 }

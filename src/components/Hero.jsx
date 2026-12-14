@@ -1,7 +1,7 @@
 import { flushSync } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLang } from '../lib/i18n';
 import { useIntroOpened } from '../lib/intro';
 import Atmosphere from './Atmosphere';
@@ -20,14 +20,12 @@ const WORDS = [
 ];
 
 function KineticWord({ active }) {
-  const { t } = useLang();
   const box = useRef(null);
   const reduce = useReducedMotion();
-  const [paused, setPaused] = useState(false);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (!active || reduce || paused) return;
+    if (!active || reduce) return;
     let timer;
     let inView = false;
     const sync = () => {
@@ -47,10 +45,10 @@ function KineticWord({ active }) {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [active, reduce, paused]);
+  }, [active, reduce]);
 
   return (
-    <div ref={box} className="kinetic" data-paused={paused}>
+    <div ref={box} className="kinetic">
       <div lang="en" aria-hidden="true">
         WE CRAFT
         <span className="kinetic-slot">
@@ -70,12 +68,6 @@ function KineticWord({ active }) {
           </AnimatePresence>
         </span>
       </div>
-      {!reduce && (
-        <button type="button" aria-label={paused ? t.hero.resume : t.hero.pause}
-          onClick={() => setPaused(value => !value)}>
-          {paused ? <Play size={13} /> : <Pause fill="currentColor" size={13} />}
-        </button>
-      )}
     </div>
   );
 }
