@@ -194,6 +194,10 @@ export const MILESTONES = [
     id: 'koncolos', year: 2026, month: 12, category: 'game', tech: ['Godot', 'GDScript'],
     inProgress: true, links: { promo: '/koncolos/' },
   },
+  {
+    id: 'baranmakine', year: 2026, month: 12, category: 'corporate', tech: ['Next.js', 'TypeScript', 'PHP'],
+    links: { live: 'https://www.baranmakine.com/' },
+  },
 ];
 
 // 'web' kategorisi filtre çubuğunda 'app' altında toplanıyor: ziyaretçi için
