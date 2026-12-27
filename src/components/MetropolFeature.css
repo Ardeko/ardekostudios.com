@@ -1,0 +1,214 @@
+/* METROPOL: OMEGA. Kart değil: Boğaz karesi ana sütunun tamamına yayılır, göğü bölüm başlığının
+   arkasına kadar çıkar, suyu sayfanın zeminine karışır. Metin suyun üstünde durur. */
+.mf {
+  --main: 100vw;
+  --plate: max(var(--main), 1290px);
+  --tall: calc(var(--plate) * .5625);
+  --rise: clamp(150px, 13vw, 250px);
+  --water: .581;
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--tall) * .67 - var(--rise));
+  margin-bottom: clamp(60px, 6.5vw, 110px);
+  scroll-margin-top: 190px;
+}
+.mf-scene {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--rise) * -1);
+  left: 50%;
+  width: var(--main);
+  height: var(--tall);
+  margin-left: calc(var(--main) / -2);
+  overflow: hidden;
+  --fade: linear-gradient(#0000 0, #000000a6 18%, #000 34%, #000 68%, #0000 99%);
+  -webkit-mask: var(--fade);
+  mask: var(--fade);
+}
+.mf-plate, .mf-plate img, .mf-plate canvas, .mf-plate::after, .mf-scene::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mf-plate { left: 50%; width: var(--plate); margin-left: calc(var(--plate) / -2); }
+.mf-plate img { object-fit: cover; }
+/* Çekim mavi-gri; stüdyonun moruna yaklaştırılır, sarı ışıklar sıcak kalır. */
+.mf-plate::after {
+  content: "";
+  background: linear-gradient(180deg, #6a4cff, #3a2fd0 60%, #2a2390);
+  mix-blend-mode: soft-light;
+  opacity: .5;
+}
+.mf-scene::after {
+  content: "";
+  background: linear-gradient(0deg, #05070fb8 4%, #05070f00 36%), linear-gradient(90deg, #05070fa0, #05070f00 46%);
+}
+.mf-empty { transition: opacity 1.4s; }
+.mf-empty.rising { opacity: 0; }
+.mf-bolt { opacity: 0; }
+/* Başlık ve puanlar göğün üstünde duruyor: şimşek orada kısık çakar, küçük yazılar da açılır.
+   İkisi birlikte, tepe anında bile yazının okunmasını sağlar. */
+.mf-plate .mf-bolt {
+  --calm: #0006 calc(var(--rise) - 30px), #000 calc(var(--rise) + 30px);
+  -webkit-mask: linear-gradient(var(--calm));
+  mask: linear-gradient(var(--calm));
+  filter: saturate(1.6) hue-rotate(28deg) brightness(1.2);
+}
+.project-heading:has(+ .mf) dt { color: #dedcf0; }
+/* Şehir kararmaya başladıktan sonra şimşek yalnız göğü, kütleyi ve suyun parlayan yerini açar;
+   yoksa çakınca bütün ışıklar geri gelirdi. */
+.mf[data-dark] .mf-plate .mf-bolt {
+  --cut: linear-gradient(var(--calm), #000 calc((var(--water) - .09) * 100%), #0000 calc((var(--water) - .06) * 100%)),
+    radial-gradient(ellipse 13% 16% at 48.5% 71%, #000 30%, #0000);
+  -webkit-mask: var(--cut);
+  mask: var(--cut);
+}
+.mf-sky, .mf-horizon { position: absolute; left: 0; right: 0; pointer-events: none; }
+.mf-sky { top: 31%; height: 19%; }
+.mf-horizon { top: 55%; height: 1px; }
+.mf-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 6px 10px;
+  border: 1px solid #ffffff24;
+  border-radius: 6px;
+  background: #05070fa6;
+  color: #dedcf0;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.mf-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(32px, 4vw, 72px);
+  align-items: end;
+}
+.mf-copy h3 img { width: clamp(230px, 25vw, 400px); height: auto; }
+.mf-copy p {
+  max-width: 480px;
+  margin: 22px 0 18px;
+  color: #e6e4f3;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 450;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+/* Ayraç her maddenin solunda; satır başına düşen ayraç kırpılır. */
+.mf-copy ul {
+  --gap: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  margin-left: calc(var(--gap) * -1);
+  clip-path: inset(0 0 0 var(--gap));
+  color: #c9c6e0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.mf-copy li { position: relative; padding-left: var(--gap); }
+.mf-copy li::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e3b778;
+}
+.mf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* Üç kare aynı yükseklikte durur, genişliği kendi oranından gelir. */
+.mf-strip { display: flex; gap: 12px; }
+/* Alt yazı iki satıra inerse kareler yine üstten hizalı kalır. */
+.mf-frame { display: flex; flex-direction: column; justify-content: flex-start; flex: var(--ratio) 1 0; min-width: 0; text-align: left; border-radius: 12px; }
+.mf-landing, .mf-door { --ratio: .78; }
+.mf-clip { --ratio: 1.7778; }
+.mf-shot {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0b0a16;
+  box-shadow: 0 0 0 1px #ffffff2b, 0 22px 44px -18px #000;
+  transition: box-shadow .35s;
+}
+.mf-shot img, .mf-shot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mf-landing img { object-position: 12% 50%; }
+.mf-door img { object-position: 66% 50%; }
+.mf-shot video { opacity: 0; transition: opacity .35s; }
+.mf-clip:is(:hover, :focus-visible) video { opacity: 1; }
+.mf-shot i {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding-left: 2px;
+  border: 1px solid #ffffff59;
+  border-radius: 50%;
+  background: #05070fb3;
+  color: #fff;
+}
+.mf-frame:hover .mf-shot { box-shadow: 0 0 0 1px #c0b0ff, 0 22px 44px -18px #000; }
+.mf-caption { position: relative; display: grid; gap: 3px; margin-top: 11px; }
+.mf-caption strong { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: #f3f1fd; }
+.mf-caption svg { color: #a99cff; }
+.mf-caption small { color: #b5b1cf; font-size: 11px; font-weight: 650; letter-spacing: .02em; text-transform: uppercase; }
+
+/* Klip penceresi .film kalıbını kullanır; yalnız seçici eklenir. */
+.film-panel > .mf-choose { justify-content: flex-start; gap: 6px; flex-wrap: wrap; }
+.mf-choose button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #bec0d4;
+  font-size: 12px;
+  font-weight: 700;
+  transition: color .25s, background .3s;
+}
+.mf-choose button:hover { background: #8277ea17; color: #fff; }
+.mf-choose button[aria-pressed=true] { border-color: #998eff66; background: linear-gradient(120deg, #6450e85e, #8079fb16); color: #fff; }
+
+@media (min-width: 1024px) { .mf { --main: calc(100vw - 224px); } }
+@media (max-width: 1240px) {
+  .mf-body { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+  .mf-strip { max-width: 760px; }
+}
+/* Tek satıra sığmayan yerde ikişerli iki satır: madde tek başına alta düşmez, ayraçlar aynı hizada durur. */
+@media (max-width: 700px), (min-width: 1241px) and (max-width: 1400px) {
+  .mf-copy ul { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .mf { --plate: 100vw; --tall: 133.33vw; --rise: 104px; scroll-margin-top: 230px; }
+  .mf-scene::after { background: linear-gradient(0deg, #05070fc4 6%, #05070f00 30%); }
+  .mf[data-dark] .mf-plate .mf-bolt {
+    --cut: linear-gradient(var(--calm), #000 calc((var(--water) - .09) * 100%), #0000 calc((var(--water) - .06) * 100%)),
+      radial-gradient(ellipse 28% 16% at 39% 71%, #000 30%, #0000);
+  }
+  .mf { padding-top: calc(var(--tall) * .84 - var(--rise)); }
+  .mf-copy h3 img { width: min(62vw, 300px); }
+  .mf-copy p { font-size: 16px; }
+  .mf-copy ul { letter-spacing: .07em; }
+  .mf-actions { gap: 10px; margin-top: 22px; }
+  .mf-actions .studio-button { flex: 1; padding: 0 10px; gap: 9px; min-height: 50px; font-size: 10px; letter-spacing: .06em; white-space: nowrap; }
+  .mf-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .mf-clip { grid-column: 1 / -1; }
+  .mf-landing, .mf-door { --ratio: .9; }
+}

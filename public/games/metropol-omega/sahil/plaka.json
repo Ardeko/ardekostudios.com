@@ -1,0 +1,29 @@
+{
+ "boy": [
+  2560,
+  1440
+ ],
+ "cisim": [
+  0.368359375,
+  0.3138888888888889,
+  0.67734375,
+  0.4979166666666667
+ ],
+ "cisimAlcak": [
+  0.272,
+  0.338,
+  0.755,
+  0.603
+ ],
+ "suUst": 0.581,
+ "mobilKesit": [
+  0.3469,
+  0.7688
+ ],
+ "kule": [
+  0.634,
+  0.795
+ ],
+ "kesintiSuresi": 6.2,
+ "not": "harita: R sonme sirasi (0 ilk, 1 son), G su, B cisim. su: 2x2 dort evre, deger = parlaklik orani / 2, yalniz suUst altini kapsar."
+}

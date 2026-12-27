@@ -19,7 +19,7 @@
   overflow: hidden;
   background: #070815;
 }
-.showcase-stage, .showcase-stage img, .showcase::after, .atmosphere {
+.showcase-stage, .showcase-stage > div, .showcase-stage img, .showcase::after, .atmosphere {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -31,6 +31,20 @@
   object-fit: cover;
   object-position: 95% 12%;
 }
+/* METROPOL: OMEGA. Katmanlar çizimin kendi en-boy oranındaki kutuya oturur ki cam katmanı her
+   ekranda pencereye denk gelsin. Yüzdeler, camın 1672×941 çizimdeki kesitidir (746, 12, 530×610). */
+.showcase-stage > div:has(> .landing) { container-type: size; }
+.landing {
+  --w: max(100cqw, 177.68cqh);
+  --at: .28;
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 1672 / 941;
+  left: calc((100cqw - var(--w)) * var(--at));
+  top: calc((100cqh - var(--w) / 1.7768) * .12);
+}
+.showcase-stage .landing-glass { inset: 1.2752% auto auto 44.6172%; width: 31.6986%; height: 64.8247%; }
+.landing-lit { opacity: 0; }
 .showcase::after {
   content: "";
   z-index: -2;
@@ -39,9 +53,13 @@
     radial-gradient(ellipse at 12% 42%, #20104666, transparent 53%),
     linear-gradient(90deg, #060715ed, #0707168f 33%, transparent 68%);
 }
-.showcase:not([data-slide="0"])::after {
+.showcase:not([data-slide="koncolos"])::after {
   background: linear-gradient(0deg, #05070f 0%, #05070fc9 10%, transparent 40%),
     linear-gradient(90deg, #060615fa 0%, #0c0823ba 35%, #12082015 75%);
+}
+.showcase[data-slide="metropol"]::after {
+  background: linear-gradient(0deg, #05070f 0%, #05070fc9 10%, transparent 34%),
+    linear-gradient(90deg, #070716 0%, #070716eb 26%, #0b0a208c 44%, #0b0a2000 58%);
 }
 .showcase .atmosphere { z-index: -1; }
 .studio-intro {
@@ -158,10 +176,10 @@
 .showcase-strip button:is([aria-pressed=true],:hover) img { opacity: 1; transform: scale(1.08); }
 .showcase-info { margin-left: 14px; display: grid; gap: 4px; }
 .showcase-info strong { letter-spacing: -.03em; font-size: 18px; }
-.showcase-info span { font-size: 9px; color: #bab5d3; letter-spacing: .12em; }
+.showcase-info span { font-size: 10px; color: #cfcbe6; letter-spacing: .12em; }
 .showcase-count { margin-left: auto; display: flex; align-items: center; gap: 14px; margin-right: 14px; font-variant-numeric: tabular-nums; }
 .showcase-count span { width: 80px; height: 2px; background: #ffffff30; }
-.showcase-count i { display: block; width: calc(100% / 3); height: 100%; background: #af91ff; transition: transform .4s; }
+.showcase-count i { display: block; width: calc(100% / 4); height: 100%; background: #af91ff; transition: transform .4s; }
 .round-action {
   width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
   border: 1px solid #ece8ff40; background: #11112480; color: white; flex-shrink: 0;
@@ -169,14 +187,13 @@
 }
 .round-action:hover { background: #ae9aff29; border-color: #e0d9ff; }
 @container (max-width: 840px) {
-  .showcase-count span { width: 36px; }
-  .showcase-info { margin-left: 6px; }
-  .showcase-info span { max-width: 160px; }
+  .showcase-count { display: none; }
+  .showcase-info { margin: 0 auto 0 6px; }
   .studio-button { gap: 10px; padding: 0 17px; }
 }
 @media (min-width: 701px) and (max-aspect-ratio: 1/1) {
   .showcase-stage { top: 64px; height: 63%; }
-  .showcase::after, .showcase:not([data-slide="0"])::after {
+  .showcase::after, .showcase:not([data-slide="koncolos"])::after {
     background: linear-gradient(0deg,#05070f 31%, transparent 52%),linear-gradient(90deg,#060715d9,transparent 75%);
   }
   .studio-intro { align-self: end; margin-bottom: 4.5vh; }
@@ -185,12 +202,14 @@
 @media (max-width: 700px) {
   .showcase { --inset: 6%; }
   .showcase-stage { top: 54px; height: clamp(290px, 49svh, 560px); }
+  .landing { --w: max(150cqw, 118cqh); --at: .452; top: 0; }
   .showcase-stage img { object-position: right center; }
-  .showcase:not([data-slide="0"]) .showcase-stage img { object-position: 94% center; }
-  .showcase::after, .showcase:not([data-slide="0"])::after {
+  .showcase:not([data-slide="koncolos"]) .showcase-stage img { object-position: 94% center; }
+  .showcase::after, .showcase:not([data-slide="koncolos"])::after {
     top: 54px; height: clamp(290px, 49svh, 560px);
     background: linear-gradient(0deg, #070815 0%, #070815db 11%, transparent 42%), linear-gradient(90deg,#07081544,transparent 80%);
   }
+  .showcase[data-slide="metropol"]::after { background: linear-gradient(0deg, #070815 21%, #070815b0 32%, transparent 56%); }
   .studio-intro { align-self: end; margin-block: clamp(230px, 41svh, 450px) 24px; }
   .studio-intro h1 { font-size: min(18.6cqw, 100px); margin-block: .22em .07em; }
   .kinetic { font-size: min(5.4cqw, 28px); margin: 10px 0; }
@@ -200,19 +219,21 @@
   .eyeline { font-size: 9px; }
   .showcase-controls { flex-wrap: wrap; padding-top: 17px; margin-bottom: 23px; gap: 8px; }
   .showcase-info { order: -1; margin: 0; flex: 1 0 100%; display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
-  .showcase-info span { font-size: 8px; text-align: right; max-width: none; }
+  .showcase-info span { font-size: 9px; text-align: right; max-width: none; }
   .showcase-info strong { font-size: 15px; }
-  .showcase-count { display: none; }
-  .showcase-strip { margin-right: auto; gap: 9px; }
-  .showcase-strip button { width: min(17.8vw, 94px); min-height: 42px; }
-  .showcase-controls .round-action { width: 42px; height: 42px; }
+  /* Dört küçük resim satırı doldurur; hepsi göründüğü için ok düğmesine gerek kalmaz. */
+  .showcase-strip { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .showcase-strip button { width: 100%; min-height: 44px; }
+  .showcase-controls .round-action { display: none; }
 }
 @media (max-width: 360px) {
-  .showcase-strip button { width: 16vw; }
-  .showcase-info span { max-width: 150px; }
-  .studio-actions .studio-button { font-size: 9px; }
+  .showcase-info strong { font-size: 14px; white-space: nowrap; }
+  .showcase-info span { letter-spacing: .02em; white-space: nowrap; }
+  .studio-actions .studio-button { font-size: 9px; gap: 4px; letter-spacing: .02em; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .landing-glass { display: none; }
+  .landing-lit { opacity: 1; }
   .studio-intro.is-open h1 > span, .studio-intro.is-open > :not(h1) { opacity: 1; animation: none; }
 }
 @media (max-width: 365px) {

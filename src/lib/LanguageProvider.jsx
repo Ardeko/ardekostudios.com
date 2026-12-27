@@ -5,6 +5,14 @@ import { LanguageContext } from './i18n';
 
 const STORAGE_KEY = 'ardeko-lang';
 
+// Sayfaların İngilizce başlığı ve açıklaması. Türkçesi her sayfanın kendi og etiketlerinde durur.
+const { hero, koncolos, metropol } = CONTENT.en;
+const HOME_EN = ['Ardeko Studios — Independent Game and Software Studio', hero.desc];
+const PAGES_EN = {
+  '/koncolos': ['Koncolos — Co-op Psychological Horror | Ardeko Studios', koncolos.description],
+  '/metropol-omega': [metropol.pageTitle, metropol.pageText],
+};
+
 function detectInitialLang() {
   if (typeof window === 'undefined') return 'tr';
   try {
@@ -26,16 +34,13 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    const detail = window.location.pathname.startsWith('/koncolos');
+    const page = Object.keys(PAGES_EN).find((path) => window.location.pathname.startsWith(path));
+    const [titleEn, textEn] = PAGES_EN[page] || HOME_EN;
     const title = document.querySelector('meta[property="og:title"]');
     const description = document.querySelector('meta[name="description"]');
     const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (title) document.title = lang === 'tr' ? title.content : detail
-      ? 'Koncolos — Co-op Psychological Horror | Ardeko Studios'
-      : 'Ardeko Studios — Independent Game and Software Studio';
-    if (description && ogDescription) description.content = lang === 'tr'
-      ? ogDescription.content
-      : detail ? CONTENT.en.koncolos.description : CONTENT.en.hero.desc;
+    if (title) document.title = lang === 'tr' ? title.content : titleEn;
+    if (description && ogDescription) description.content = lang === 'tr' ? ogDescription.content : textEn;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {

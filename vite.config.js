@@ -10,7 +10,7 @@ import react from '@vitejs/plugin-react'
 function projectDirectories() {
   const rewrite = (req, res, next) => {
     const [path, query] = (req.url || '').split('?')
-    if (path === '/koncolos' || path === '/decoy') {
+    if (['/metropol-omega', '/koncolos', '/decoy'].includes(path)) {
       res.writeHead(308, { Location: path + '/' + (query ? '?' + query : '') })
       res.end()
       return
@@ -33,6 +33,6 @@ function projectDirectories() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  build: { rolldownOptions: { input: ['index.html', 'koncolos/index.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'metropol-omega/index.html', 'koncolos/index.html'] } },
   plugins: [react(), projectDirectories()],
 })

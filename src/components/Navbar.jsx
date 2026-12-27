@@ -1,13 +1,19 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLenis } from 'lenis/react';
-import { House, Layers3, Gamepad2, Users, Mail, Moon, ArrowUpRight } from 'lucide-react';
+import { House, Layers3, Gamepad2, Users, Mail, Moon, CloudLightning, ArrowUpRight } from 'lucide-react';
 import { useLang } from '../lib/i18n';
+import { PROJECT_LINKS } from '../lib/projects';
 import LanguageSwitch from './LanguageSwitch';
 
-const NAV_ITEMS = ['home', 'koncolos', 'games', 'engine', 'about', 'contact'];
-const ICONS = { home: House, koncolos: Moon, games: Layers3, engine: Gamepad2, about: Users, contact: Mail };
-const destination = item => item === 'koncolos' ? '/koncolos/' : '#' + item;
+const NAV_ITEMS = ['home', 'metropol', 'koncolos', 'games', 'engine', 'about', 'contact'];
+const ICONS = { home: House, metropol: CloudLightning, koncolos: Moon, games: Layers3, engine: Gamepad2, about: Users, contact: Mail };
+// Kendi sayfası olan oyunlar. `short` kenar çubuğuna sığan addır; tam adı ekran okuyucu okur.
+const PAGES = {
+  metropol: { name: 'METROPOL: OMEGA', short: 'METROPOL', href: PROJECT_LINKS.metropol.promo },
+  koncolos: { name: 'Koncolos', short: 'Koncolos', href: '/koncolos/' },
+};
+const destination = item => PAGES[item]?.href || '#' + item;
 
 export default function Navbar() {
   const { t } = useLang();
@@ -40,7 +46,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = NAV_ITEMS.filter(item => item !== 'koncolos');
+      const sections = NAV_ITEMS.filter(item => !PAGES[item]);
       for (const section of [...sections].reverse()) {
         const el = document.getElementById(section);
         if (el && el.getBoundingClientRect().top <= 190) {
@@ -117,6 +123,7 @@ export default function Navbar() {
                 href={destination(item)}
                 whileTap={{ scale: 0.97 }}
                 data-cursor="ring"
+                aria-label={PAGES[item]?.name}
                 aria-current={isActive ? 'location' : undefined}
                 className="relative group flex items-center gap-3 px-4 py-3 rounded-control"
               >
@@ -136,10 +143,10 @@ export default function Navbar() {
                     isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'
                   }`}
                 >
-                  {item === 'koncolos' ? 'Koncolos' : t.nav[item]}
+                  {PAGES[item]?.short || t.nav[item]}
                 </span>
 
-                {item === 'koncolos' ? <ArrowUpRight className="ml-auto text-indigo-300" size={15} /> : <span
+                {PAGES[item] ? <ArrowUpRight className="ml-auto text-indigo-300" size={15} /> : <span
                   className={`relative z-10 ml-auto h-1 w-1 rounded-full bg-indigo-400 transition-opacity duration-300 ${
                     isActive ? 'opacity-100 shadow-[0_0_8px_rgba(129,140,248,0.9)]' : 'opacity-0'
                   }`}
@@ -247,9 +254,9 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + i * 0.07 }}
-                className="text-xl uppercase font-black tracking-label text-gray-400 hover:text-white transition-colors"
+                className="-my-2 py-2 text-xl uppercase font-black tracking-label text-gray-400 hover:text-white transition-colors"
               >
-                {item === 'koncolos' ? 'Koncolos' : t.nav[item]}
+                {PAGES[item]?.name || t.nav[item]}
               </motion.a>
             ))}
 

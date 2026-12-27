@@ -198,6 +198,10 @@ export const MILESTONES = [
     id: 'baranmakine', year: 2026, month: 12, category: 'corporate', tech: ['Next.js', 'TypeScript', 'PHP'],
     links: { live: 'https://www.baranmakine.com/' },
   },
+  {
+    id: 'metropol', year: 2026, month: 12, category: 'game', tech: ['Unreal Engine 5.9', 'C++'],
+    inProgress: true, links: PROJECT_LINKS.metropol,
+  },
 ];
 
 // 'web' kategorisi filtre çubuğunda 'app' altında toplanıyor: ziyaretçi için

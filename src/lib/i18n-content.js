@@ -1,4 +1,5 @@
 import { KONCOLOS } from './koncolos';
+import { METROPOL } from './metropol';
 /* ------------------------------------------------------------------
    i18n içerik verisi — TR / EN.
 
@@ -9,6 +10,7 @@ import { KONCOLOS } from './koncolos';
 export const CONTENT = {
   tr: {
     koncolos: KONCOLOS.tr,
+    metropol: METROPOL.tr,
     nav: {
       skip: 'İçeriğe atla', menu: 'Ana menü', toggle: 'Menüyü aç veya kapat',
       home: 'Ana sayfa', games: 'Projeler', engine: 'Deneyim alanı', about: 'Stüdyo', contact: 'İletişim',
@@ -73,7 +75,7 @@ export const CONTENT = {
       quoteHighlight: 'arkadaşına dönüp',
       quotePost: ' ‘Sen de gördün mü?’ dediğin an.”',
       p1: 'Ardeko Studios, 2023’te İstanbul’da kurulan bağımsız bir oyun ve yazılım stüdyosu. İlk oyunlarımızdan Legend of Rey’i itch.io’da yayımladık. Switch Master ile mobil mağazalara adım attık.',
-      p2: 'Bugün Decoy’da arkadaşlarınla blöf yapabilir, Ardio’da aynı odaya bağlanabilirsin. Yeni oyunumuz Koncolos’ta ise seni Karadeniz’in sisli ormanlarına götürüyoruz.',
+      p2: 'Bugün Decoy’da arkadaşlarınla blöf yapabilir, Ardio’da aynı odaya bağlanabilirsin. Yeni oyunumuz METROPOL: OMEGA, on iki gündür karanlıkta kalan bir İstanbul’da geçiyor. Koncolos’ta ise seni Karadeniz’in sisli ormanlarına götürüyoruz.',
       values: [
         { key: 'speed', icon: '⚡', title: 'Hız & Yalınlık', desc: 'Her mekanik sezgisel, her piksel kasıtlı. Gürültüyü çıkar, özü bırak.' },
         { key: 'player', icon: '🎮', title: 'Oyuncu Odaklı', desc: 'Her kararı gerçek oyuncularla test ederiz. Eğlence asla pazarlamaya kurban edilmez.' },
@@ -198,6 +200,7 @@ export const CONTENT = {
         beglobal: { title: 'Be Global Packaging', desc: 'Ambalaj seçeneklerini malzeme ve biçime göre sunan yedi dilli ürün kataloğu.' },
         baranmakine: { title: 'Baran Makine', desc: 'Baran Makine’nin Türkçe ve İngilizce sitesinde ziyaretçiler kuyumcu makinelerini ve el aletlerini inceleyip teklif isteyebiliyor.' },
         koncolos: { title: 'Koncolos', desc: 'Türk mitolojisinden beslenen psikolojik korku oyunumuzda 2–6 arkadaş Ayazlı Vadisi’ni birlikte geçiyor.' },
+        metropol: { title: 'METROPOL: OMEGA', desc: 'Karanlıkta kalan İstanbul’da geçen co‑op korku oyunumuzda 4–6 kişi, her katı aynı kapıya çıkan bir apartmandan inmeye çalışıyor.' },
       },
     },
 
@@ -337,6 +340,7 @@ export const CONTENT = {
 
   en: {
     koncolos: KONCOLOS.en,
+    metropol: METROPOL.en,
     nav: {
       skip: 'Skip to content', menu: 'Main navigation', toggle: 'Toggle navigation',
       home: 'Home', games: 'Projects', engine: 'Playground', about: 'Studio', contact: 'Contact',
@@ -398,7 +402,7 @@ export const CONTENT = {
       quoteHighlight: 'turn to a friend',
       quotePost: ' and ask, ‘Did you see that too?’”',
       p1: 'Ardeko Studios is an independent game and software studio founded in Istanbul in 2023. We released one of our first games, Legend of Rey, on itch.io. Switch Master took us to the mobile stores.',
-      p2: 'Today you can bluff your friends in Decoy and catch up in an Ardio room. Our next game, Koncolos, takes you into the misty forests of the Black Sea coast.',
+      p2: 'Today you can bluff your friends in Decoy and catch up in an Ardio room. Our next game, METROPOL: OMEGA, is set in an Istanbul that has been dark for twelve days. Koncolos takes you into the misty forests of the Black Sea coast.',
       values: [
         { key: 'speed', icon: '⚡', title: 'Speed & Simplicity', desc: 'Every mechanic intuitive, every pixel deliberate. Cut the noise, keep the core.' },
         { key: 'player', icon: '🎮', title: 'Player First', desc: 'We test every decision with real players. Fun is never sacrificed for marketing.' },
@@ -523,6 +527,7 @@ export const CONTENT = {
         beglobal: { title: 'Be Global Packaging', desc: 'A seven-language packaging catalogue organised by material and format.' },
         baranmakine: { title: 'Baran Makine', desc: 'Visitors can browse jewellery machinery and hand tools and request a quote on Baran Makine’s website in Turkish or English.' },
         koncolos: { title: 'Koncolos', desc: 'A co-op psychological horror game rooted in Turkish mythology. Two to six friends cross Ayazlı Valley together.' },
+        metropol: { title: 'METROPOL: OMEGA', desc: 'A co-op horror game set in a blacked-out Istanbul. Four to six players try to get down an apartment building where every floor leads to the same door.' },
       },
     },
 

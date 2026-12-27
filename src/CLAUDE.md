@@ -12,6 +12,21 @@ Yeni kararlar aldıkça buraya ekle; sohbet geçmişi kaybolur, bu dosya kalmaz.
 - `koncolos/index.html` ve `index.html` iki ayrı Vite girişi. Decoy, `public/decoy/` altında. Kaynak görseller ve üretim istemleri `assets-src/games/` içinde. Mağaza ve oyun bağlantıları `src/lib/projects.js` dosyasından geliyor. Decoy yayında. Ürün adı Ardio, indirme adresinde GitHub depo adı Revo olarak kalıyor.
 - Yeni sıra Hero, Games (Koncolos, platform filtreleri ve animasyonlu kartlar), StudioLab (Metroray ve Ardio), About, Contact ve Footer. Tarihçe en yeniden başlıyor. Dil sağlayıcısı `src/lib/LanguageProvider.jsx`, kanca `src/lib/i18n.js`, metinler `src/lib/i18n-content.js` ve `src/lib/koncolos.js` içinde. Navigasyon artık iki dilde. Eski notlar tarihsel bağlamdır.
 
+## METROPOL: OMEGA (2026-12-27)
+
+- Vitrin sırası artık METROPOL: OMEGA, Koncolos, Legend of Rey, Torpidodan. Games’te `MetropolFeature` Koncolos’un üstünde. Öteki yapımların metni ve kendi arasındaki sırası değişmedi.
+- Kesin bilgiler: 4–6 kişilik co-op korku, PC, Unreal Engine 5.9, geliştiriliyor. Tarih, fiyat, mağaza ve bölüm sayısı yazma. Çizimler “Tanıtım çizimi”, motor kareleri “Oyun motorundan”, klipler “Geliştirme sürümünden” etiketi taşır.
+- Vitrindeki çizim iki katman: altta `kapak-karanlik`, üstte şimşekli `kapak`. Boşta penceredeki silueti `src/lib/metropol-glass.webp` gösterir. Bu dosya kaynak PNG’nin pencere kesitidir (1672×941 çizimde 746, 12, 530×610) ve kodlanmadan önce aydınlatıldı. Karanlık WebP’yi CSS ile aydınlatma, sıkıştırma blokları görünüyor. Çizim değişirse kesiti yeniden üret.
+- Şimşek `src/lib/storm.js`: 60 ms açılır, 1,1 sn söner, sayfanın tamamında iki çakma arasında en az 6 sn var. Işığa duyarlı ziyaretçi için bu sınırı gevşetme.
+- Boğaz sahnesi kart değil. Ana sütunun tamamına yayılır, göğü bölüm başlığının arkasına çıkar; `.project-heading` bu yüzden `relative z-10`. Şimşek başlığın arkasında kısık çakar (`--calm`), puan etiketleri tepe anında da 4,5:1 karşıtlığın üstünde kalır.
+- Kaydırdıkça ışıklar soldan sağa semt semt, en son Kız Kulesi söner (`src/lib/blackout.js`). Su ve kule `sahil/*-harita.webp`den, su çizgisi `sahil/plaka.json`dan okunur. Yeni çekim aynı adlarla gelebilir, koda piksel konumu yazma.
+- Hareket azaltma açıkken vitrin aydınlık hâliyle, Boğaz kesintinin ortasındaki tek kareyle durur.
+- Ana sayfa metni `src/lib/metropol.js`, oyun sayfasının metni `src/metropol/icerik.js` içinde. Oyun sayfasının Türkçe sekme başlığı ve açıklaması `metropol-omega/index.html`’de, İngilizcesi `metropol.js`’teki `pageTitle` ve `pageText`’te durur.
+- Bölümdeki kareler oyun sayfasının `#ekip` ve `#apartman` bölümlerine gider. Orada kimlik değişirse `MetropolFeature.jsx` de güncellenir.
+- Tanıtımda yaratık gösterilmez: görüntüsü, silueti ya da onu andıran kare yok. Varlığı yalnız yazıyla sezdirilir (site sahibinin kararı).
+- Kendi sayfası olan yeni bir oyunda birlikte güncellenenler: `vite.config.js` (giriş ve yönlendirme), `sitemap.xml`, `index.html` açıklamaları, Navbar `PAGES`, LanguageProvider `PAGES_EN`, `journey.js`.
+- Yolculuk bölümündeki doğrulama komutu uzantısız import yüzünden düz node’da açılmıyor. Aynı döngüyü geliştirme sunucusu açıkken tarayıcı konsolunda `import('/src/lib/journey.js')` ile çalıştır.
+
 ## Proje
 
 `ardekostudios.com` — Ardeko Studios'un kendi sitesi. GitHub'daki gerçek

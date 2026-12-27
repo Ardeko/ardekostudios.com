@@ -2,6 +2,7 @@ import { PROJECT_LINKS, storeUrl } from '../lib/projects';
 import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import KoncolosFeature from './KoncolosFeature';
+import MetropolFeature from './MetropolFeature';
 import NumberTicker from './NumberTicker';
 import ArdioScene from './ArdioScene';
 import { SplitWords } from './Reveal';
@@ -1941,14 +1942,14 @@ export default function Games({ platform, setPlatform }) {
   useEffect(() => {
     // The grid loads asynchronously. Restore a bookmarked project only after it exists.
     const id = window.location.hash.slice(1);
-    if (['games', 'about', 'contact', 'engine', 'koncolos'].includes(id) || id.startsWith('game-')) {
+    if (['games', 'about', 'contact', 'engine', 'metropol', 'koncolos'].includes(id) || id.startsWith('game-')) {
       document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
     }
   }, []);
 
   return (
     <section id="games" className="project-section px-6 max-w-[1320px] mx-auto">
-      <div className="project-heading">
+      <div className="project-heading relative z-10">
         <div>
           <p className="eyeline">{t.games.eyebrow}</p>
           <SplitWords as="h2" className="section-title" text={t.games.title} />
@@ -1962,6 +1963,7 @@ export default function Games({ platform, setPlatform }) {
           ))}
         </dl>
       </div>
+      <MetropolFeature />
       <KoncolosFeature />
       <div className="platform-bar" role="group" aria-label={t.games.filter}>
         {Object.entries(t.games.platforms).map(([id, label]) => (

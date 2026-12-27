@@ -169,10 +169,10 @@ function Milestone({ item, words, months, linkWords, badges, expandLabel, reduce
                         `tr`, CSS büyütmesi i -> İ yapar ve "iOS" -> "İOS" olur. */}
                     {item.tech.map((tech) => (
                       <span
-                        key={linkWords[tech] || tech}
+                        key={tech}
                         className="rounded-chip border border-white/8 bg-white/[0.04] px-2.5 py-1 text-[10px] font-bold text-gray-400"
                       >
-                        {tech}
+                        {linkWords[tech] || tech}
                       </span>
                     ))}
                   </div>

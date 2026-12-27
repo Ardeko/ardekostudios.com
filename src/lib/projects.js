@@ -1,5 +1,8 @@
 // Store and product destinations shared by the catalogue and studio timeline.
 export const PROJECT_LINKS = {
+  metropol: {
+    promo: '/metropol-omega/'
+  },
   torpidodan: {
     appStore: 'https://apps.apple.com/tr/app/torpidodan-galerici-oyunu/id6807162427?l=tr',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.ardeko.torpidodan'
