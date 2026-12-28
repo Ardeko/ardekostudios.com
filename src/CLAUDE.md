@@ -625,8 +625,8 @@ ritim.
 
 ### Games sahneleri ekran dışındayken duruyor
 
-`Games.jsx`'te 85 adet CSS `infinite` animasyon var ve hepsi aynı anda
-dönüyordu. `useSceneIdle()` + tek CSS kuralı (`.gc-idle` →
+`Games.jsx`'te 85 adet CSS `infinite` animasyon vardı ve hepsi aynı anda
+dönüyordu (altı sahne artık canvas, bkz. "Kart sahneleri canvas'a geçti"). `useSceneIdle()` + tek CSS kuralı (`.gc-idle` →
 `animation-play-state: paused`) ile kart görünür alandan çıkınca
 sahnesi duruyor, geri gelince kaldığı yerden devam ediyor. Durdurmak
 sıfırlamak değil, bakarken hiçbir fark yok. `Journey.jsx`'teki
@@ -798,6 +798,30 @@ katılımcı noktaları halka düzleminde döner). Görseller `public/games/ardi
 şifreli" YAZMA — yazılı sohbet sunucudan geçiyor; doğrusu "ses ve görüntü
 şifreli bağlantıyla, mümkün olduğunda doğrudan katılımcılar arasında,
 mesajlar saklanmaz".
+
+## Kart sahneleri canvas'a geçti — 2026-12-28
+
+Oyunların grafikleri yenilendi; altı kartın eski CSS sahneleri kaldırıldı,
+yerlerine oyunun kendi çizimleriyle canvas sahneler geldi. Kart sırası,
+metinler ve kapak görselleri bilerek AYNI kaldı (kullanıcı: "üste taşıma").
+
+- Hepsi `src/lib/useSceneCanvas.js` üstünde: `SCENE = {sources, still,
+  draw(ctx, {w,h,t,images})}`. `draw` yalnızca `t`'nin fonksiyonu; kare
+  sayacı ya da `Math.random` koyma. Hook görselleri kart yaklaşınca yükler,
+  ekran dışında ve gizli sekmede durur, reduced-motion'da `still` karesini
+  bir kez çizer, DPR'yi 2'de tutar.
+- `SwitchScene` 24 sn, üç biyom. `SkylineScene` İstanbul'da sallanma.
+  `RushvilleScene` ve `ApexScene` tamamen kodla çizilir, görsel yok.
+  `DecoyScene` ve `KafaScene` oyunun kendi çizimlerini kullanır.
+- Görseller `public/games/{switch,skyline,decoy,kafa}/`. Skyline'ınkiler
+  çalışan oyundan `assets-src/games/skyline/capture.mjs` ile alındı (oyun
+  doku kaynaklarını boşalttığı için dosyadan okunamıyor). Kahraman levhası
+  1408 px, 1000 px kuralının bilinçli istisnası.
+- **Kafa Kafaya'da kaleler kartın kenarından dışarı akar** (`postX = w/2 -
+  34`). Arkalarında çim kalırsa ters duruyormuş gibi okunuyor.
+- **Apex'te takip aralığı** virajın iç şeridine göre büyür (`GAP`); sabit
+  yapılırsa arka araçlar virajda iç içe giriyor. Kerb kesiklerinde
+  `lineCap = 'butt'` şart, `round` kırmızıyı örtüyor.
 
 ## Yapılacak
 

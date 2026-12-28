@@ -11,7 +11,7 @@ import './Folder.css';
    görselleştirilmiş hâli.
 
    Sitenin geri kalanına yaymaya çalışma — diğer kartların hepsinde
-   elle çizilmiş, projeye özel CSS/SVG sahneler var (TrainScene,
+   elle çizilmiş, projeye özel CSS/SVG sahneler var (SwitchScene,
    ArdioScene, DecoyScene...). Genel amaçlı bir klasör ikonu onların
    yanında yavan kalır. Gizli projede işe yaramasının sebebi zaten
    projeye ait bir görselin OLMAMASI.
